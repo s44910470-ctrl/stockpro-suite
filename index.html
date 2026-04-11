@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockPro Suite — India's #1 Financial Calculator Platform</title>
+<meta name="description" content="Free professional stock, SIP, and investment calculators for Indian traders and investors. NSE/BSE aligned tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg0:#030d1a;--bg1:#061424;--bg2:#091c33;--bg3:#0d2545;--bg4:#112d52;
+  --cyan:#00d4ff;--cyan-dim:rgba(0,212,255,0.12);--cyan-glow:rgba(0,212,255,0.25);
+  --green:#05f0a0;--red:#ff4e6a;--amber:#ffc846;--purple:#9b6dff;
+  --border:rgba(0,212,255,0.12);--border2:rgba(0,212,255,0.28);
+  --t1:#e2f0fb;--t2:#8ab4d0;--t3:#4a7a99;--t4:#2a4a62;
+  --glass:rgba(255,255,255,0.032);--glass2:rgba(255,255,255,0.065);
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--t1);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+
+/* ─── ANIMATED BG GRID ─── */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 0%,black 0%,transparent 75%);
+  animation:gridFade 4s ease-out forwards}
+@keyframes gridFade{from{opacity:0}to{opacity:1}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(3,13,26,0.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);height:62px}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;gap:1.5rem}
+.logo{font-size:1.25rem;font-weight:900;letter-spacing:-0.5px;cursor:pointer;white-space:nowrap}
+.logo-stock{color:var(--cyan)}
+.logo-pro{color:var(--t1)}
+.logo-dot{color:var(--cyan);font-size:0.5rem;vertical-align:middle;margin:0 1px}
+.nav-links{display:flex;gap:2px;flex:1;justify-content:center}
+.nav-btn{background:none;border:none;color:var(--t3);font-size:0.82rem;font-weight:600;padding:0.42rem 0.9rem;border-radius:6px;cursor:pointer;transition:all 0.18s;font-family:'Outfit',sans-serif;letter-spacing:0.2px}
+.nav-btn:hover{color:var(--t1);background:var(--glass2)}
+.nav-btn.active{color:var(--cyan);background:var(--cyan-dim)}
+.nav-end{display:flex;gap:0.6rem;align-items:center}
+.badge-live{background:rgba(5,240,160,0.12);color:var(--green);border:1px solid rgba(5,240,160,0.25);font-size:0.65rem;font-weight:700;padding:0.22rem 0.6rem;border-radius:20px;letter-spacing:0.8px;display:flex;align-items:center;gap:4px}
+.badge-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.btn-nav-cta{background:var(--cyan);color:var(--bg0);font-weight:800;font-size:0.8rem;padding:0.4rem 1.1rem;border-radius:6px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.btn-nav-cta:hover{background:#fff;transform:translateY(-1px)}
+
+/* ─── SECTIONS ─── */
+.page{display:none;position:relative;z-index:1;padding-top:62px}
+.page.active{display:block}
+
+/* ─── HERO ─── */
+.hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18}
+.orb1{width:600px;height:600px;background:var(--cyan);top:-200px;left:50%;transform:translateX(-50%)}
+.orb2{width:400px;height:400px;background:#1a5eff;bottom:0;left:-100px}
+.orb3{width:300px;height:300px;background:var(--purple);bottom:100px;right:-50px}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--cyan-dim);border:1px solid var(--border2);color:var(--cyan);font-size:0.7rem;font-weight:700;padding:0.28rem 0.9rem;border-radius:20px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.8rem;animation:fadeUp 0.6s ease both}
+.hero h1{font-size:clamp(2.4rem,6vw,5.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:1.4rem;animation:fadeUp 0.6s 0.1s ease both}
+.hero h1 .line2{color:var(--cyan)}
+.hero-sub{font-size:clamp(0.95rem,2vw,1.15rem);color:var(--t2);max-width:560px;margin:0 auto 2.5rem;font-weight:400;animation:fadeUp 0.6s 0.2s ease both}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both}
+.btn-hero{padding:0.8rem 2.2rem;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.25s;border:none}
+.btn-cta{background:linear-gradient(135deg,var(--cyan),#1a9fff);color:var(--bg0)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--cyan-glow)}
+.btn-ghost{background:var(--glass);color:var(--t1);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--glass2);transform:translateY(-2px)}
+
+/* TICKER */
+.ticker{max-width:900px;margin:3rem auto 0;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 2rem;display:flex;gap:0;flex-wrap:wrap;justify-content:space-around;animation:fadeUp 0.6s 0.4s ease both}
+.t-item{text-align:center;padding:0.5rem 1rem}
+.t-name{font-size:0.65rem;font-weight:700;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px}
+.t-val{font-size:1.05rem;font-weight:800;color:var(--t1);font-family:'DM Mono',monospace}
+.t-chg{font-size:0.72rem;font-weight:700;margin-top:2px}
+.up{color:var(--green)}
+.dn{color:var(--red)}
+.t-sep{width:1px;background:var(--border);align-self:stretch;margin:0.5rem 0}
+
+/* STATS */
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;animation:fadeUp 0.6s 0.5s ease both}
+.h-stat .num{font-size:2.2rem;font-weight:900;color:var(--cyan);font-family:'DM Mono',monospace}
+.h-stat .lbl{font-size:0.7rem;color:var(--t3);font-weight:600;letter-spacing:0.8px;text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION HEADERS ─── */
+.sec-hdr{text-align:center;padding:4rem 2rem 2rem;max-width:1380px;margin:0 auto}
+.sec-hdr h2{font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin-bottom:0.5rem}
+.sec-hdr h2 span{color:var(--cyan)}
+.sec-hdr p{color:var(--t2);font-size:0.95rem}
+
+/* ─── CALC GRID ─── */
+.calc-grid{max-width:1380px;margin:0 auto;padding:0 2rem 5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.c-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.4rem;cursor:pointer;transition:all 0.28s;position:relative;overflow:hidden}
+.c-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity 0.3s}
+.c-card:hover{border-color:var(--border2);background:var(--glass2);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.4),0 0 0 1px var(--border2)}
+.c-card:hover::after{opacity:1}
+.c-icon{width:46px;height:46px;border-radius:10px;background:var(--cyan-dim);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem}
+.c-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.35rem;color:var(--t1)}
+.c-card p{font-size:0.76rem;color:var(--t3);line-height:1.5}
+.c-badge{position:absolute;top:0.75rem;right:0.75rem;font-size:0.58rem;font-weight:800;padding:0.2rem 0.5rem;border-radius:4px;letter-spacing:0.8px;text-transform:uppercase}
+.badge-free{background:rgba(5,240,160,0.1);color:var(--green);border:1px solid rgba(5,240,160,0.2)}
+.badge-pro{background:rgba(255,200,70,0.1);color:var(--amber);border:1px solid rgba(255,200,70,0.2)}
+
+/* ─── CALC PANELS ─── */
+.calc-panel{display:none;max-width:1380px;margin:0 auto;padding:1.5rem 2rem 5rem}
+.calc-panel.open{display:block}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--border);color:var(--t2);font-size:0.82rem;font-weight:600;padding:0.45rem 1rem;border-radius:7px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;margin-bottom:2rem}
+.back-btn:hover{border-color:var(--border2);color:var(--cyan)}
+.panel-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:800px){.panel-wrap{grid-template-columns:1fr}}
+.inp-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+.inp-title{font-size:1.5rem;font-weight:900;letter-spacing:-0.5px;margin-bottom:0.25rem}
+.inp-sub{font-size:0.8rem;color:var(--t3);margin-bottom:2rem}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:0.72rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px}
+.fg input,.fg select{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.65rem 1rem;color:var(--t1);font-size:0.92rem;font-family:'Outfit',sans-serif;outline:none;transition:border 0.2s}
+.fg input:focus,.fg select:focus{border-color:var(--cyan)}
+.fg input::placeholder{color:var(--t4)}
+.fg select option{background:var(--bg2)}
+.calc-submit{width:100%;background:linear-gradient(135deg,var(--cyan),#1a9fff);color:var(--bg0);font-weight:800;font-size:1rem;padding:0.85rem;border-radius:10px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.25s;margin-top:0.5rem}
+.calc-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--cyan-glow)}
+
+/* RESULTS */
+.res-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+.res-hdr{font-size:0.65rem;font-weight:800;color:var(--t4);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem}
+.big-res{text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.5rem;margin-bottom:1.5rem}
+.big-res-lbl{font-size:0.65rem;font-weight:700;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.big-res-val{font-size:2.6rem;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-1px}
+.big-res-val.c{color:var(--cyan)}
+.big-res-val.g{color:var(--green)}
+.big-res-val.r{color:var(--red)}
+.r-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.r-row:last-child{border-bottom:none}
+.r-lbl{font-size:0.82rem;color:var(--t2)}
+.r-val{font-size:0.95rem;font-weight:700;font-family:'DM Mono',monospace}
+.r-val.c{color:var(--cyan)}
+.r-val.g{color:var(--green)}
+.r-val.r{color:var(--red)}
+.chart-wrap{position:relative;width:100%;height:240px;margin-top:1.5rem}
+
+/* MULTI ENTRY */
+.me-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:0.75rem}
+.me-row{display:grid;grid-template-columns:1fr 1fr auto;gap:0.5rem;align-items:end}
+.rm-btn{background:rgba(255,78,106,0.1);border:1px solid rgba(255,78,106,0.25);color:var(--red);border-radius:6px;padding:0.62rem 0.75rem;cursor:pointer;font-size:0.82rem;white-space:nowrap;transition:all 0.2s}
+.rm-btn:hover{background:rgba(255,78,106,0.2)}
+.add-entry{background:var(--cyan-dim);border:1px solid var(--border2);color:var(--cyan);border-radius:6px;padding:0.5rem 1rem;cursor:pointer;font-size:0.82rem;font-family:'Outfit',sans-serif;font-weight:600;margin-top:0.5rem;transition:all 0.2s}
+.add-entry:hover{background:rgba(0,212,255,0.2)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg1);border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;position:relative;z-index:1}
+.footer-logo{font-size:1.5rem;font-weight:900;color:var(--cyan);margin-bottom:0.5rem}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
+.footer-links a{color:var(--t3);font-size:0.82rem;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--cyan)}
+.footer-copy{color:var(--t4);font-size:0.75rem}
+.disclaimer{max-width:680px;margin:1rem auto 0;font-size:0.72rem;color:var(--t4);line-height:1.6}
+
+/* ─── ABOUT / CONTACT ─── */
+.prose-page{max-width:860px;margin:0 auto;padding:4rem 2rem 6rem}
+.prose-page h2{font-size:2rem;font-weight:900;letter-spacing:-0.5px;margin-bottom:1rem}
+.prose-page h2 span{color:var(--cyan)}
+.prose-page p{color:var(--t2);margin-bottom:1rem;font-size:0.95rem;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin:2rem 0}
+.feat-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.feat-card h4{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;color:var(--cyan)}
+.feat-card p{font-size:0.78rem;color:var(--t3)}
+.contact-form{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-top:2rem}
+.contact-form .fg input,.contact-form .fg textarea{background:var(--bg2)}
+.contact-form .fg textarea{resize:vertical;min-height:120px;padding:0.65rem 1rem}
+.legal-block{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem}
+.legal-block h3{font-size:1.1rem;font-weight:700;color:var(--cyan);margin-bottom:0.75rem}
+.legal-block p,.legal-block li{font-size:0.85rem;color:var(--t2);line-height:1.7}
+.legal-block ul{padding-left:1.2rem}
+
+/* ─── BLOG ─── */
+.blog-grid{max-width:1380px;margin:0 auto;padding:0 2rem 5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.blog-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;cursor:pointer;transition:all 0.25s}
+.blog-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.blog-tag{display:inline-block;background:var(--cyan-dim);color:var(--cyan);font-size:0.65rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:4px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:0.75rem}
+.blog-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;line-height:1.4}
+.blog-card p{font-size:0.8rem;color:var(--t3);line-height:1.6}
+.blog-meta{font-size:0.7rem;color:var(--t4);margin-top:1rem}
+
+/* PRO TOOLS */
+.pro-banner{background:linear-gradient(135deg,rgba(155,109,255,0.1),rgba(0,212,255,0.08));border:1px solid rgba(155,109,255,0.25);border-radius:var(--radius);padding:2rem;margin:0 2rem 2rem;max-width:1380px;margin-left:auto;margin-right:auto;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.pro-banner h3{font-size:1.3rem;font-weight:800;color:var(--amber)}
+.pro-banner p{font-size:0.85rem;color:var(--t2);margin-top:0.25rem}
+.pro-btn{background:linear-gradient(135deg,var(--amber),#ff9800);color:var(--bg0);font-weight:800;padding:0.6rem 1.5rem;border-radius:8px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;white-space:nowrap}
+
+/* PIVOT TABLE */
+.pivot-table{width:100%;border-collapse:collapse;font-family:'DM Mono',monospace;font-size:0.82rem;margin-top:1rem}
+.pivot-table th{background:var(--bg3);color:var(--cyan);padding:0.6rem 0.8rem;text-align:center;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.8px;border:1px solid var(--border)}
+.pivot-table td{padding:0.55rem 0.8rem;text-align:center;border:1px solid var(--border);color:var(--t1)}
+.pivot-table tr:hover td{background:var(--glass)}
+.pivot-r{color:var(--red)}
+.pivot-g{color:var(--green)}
+.pivot-c{color:var(--cyan)}
+
+/* ANIMATIONS */
+.stagger > *{animation:fadeUp 0.5s ease both}
+.stagger > *:nth-child(1){animation-delay:0.05s}
+.stagger > *:nth-child(2){animation-delay:0.1s}
+.stagger > *:nth-child(3){animation-delay:0.15s}
+.stagger > *:nth-child(4){animation-delay:0.2s}
+.stagger > *:nth-child(5){animation-delay:0.25s}
+.stagger > *:nth-child(6){animation-delay:0.3s}
+.stagger > *:nth-child(7){animation-delay:0.35s}
+.stagger > *:nth-child(8){animation-delay:0.4s}
+.stagger > *:nth-child(9){animation-delay:0.45s}
+.stagger > *:nth-child(10){animation-delay:0.5s}
+.stagger > *:nth-child(11){animation-delay:0.55s}
+.stagger > *:nth-child(12){animation-delay:0.6s}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')"><span class="logo-stock">Stock</span><span class="logo-pro">Pro</span></div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" onclick="showPage('stock')">Stock Tools</button>
+      <button class="nav-btn" onclick="showPage('invest')">Investment</button>
+      <button class="nav-btn" onclick="showPage('trading')">Trading</button>
+      <button class="nav-btn" onclick="showPage('pro')">Pro Tools</button>
+      <button class="nav-btn" onclick="showPage('blog')">Blog</button>
+      <button class="nav-btn" onclick="showPage('about')">About</button>
+    </div>
+    <div class="nav-end">
+      <div class="badge-live">LIVE</div>
+      <button class="btn-nav-cta" onclick="showPage('stock')">Open Tools</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+    <div class="hero-tag">🇮🇳 India's #1 Financial Calculator Platform</div>
+    <h1>Professional Stock &amp;<br><span class="line2">SIP Calculator Suite</span></h1>
+    <p class="hero-sub">All-in-one financial tools for smart Indian traders and investors. NSE/BSE aligned. Free forever.</p>
+    <div class="hero-actions">
+      <button class="btn-hero btn-cta" onclick="showPage('stock')">Start Calculating →</button>
+      <button class="btn-hero btn-ghost" onclick="showPage('invest')">SIP & Investment</button>
+    </div>
+    <div class="ticker">
+      <div class="t-item"><div class="t-name">Nifty 50</div><div class="t-val" id="nifty-val">22,472</div><div class="t-chg up" id="nifty-chg">▲ +0.63%</div></div>
+      <div class="t-sep"></div>
+      <div class="t-item"><div class="t-name">Sensex</div><div class="t-val" id="sensex-val">73,961</div><div class="t-chg up">▲ +0.57%</div></div>
+      <div class="t-sep"></div>
+      <div class="t-item"><div class="t-name">Gold</div><div class="t-val">₹87,450</div><div class="t-chg up">▲ +0.42%</div></div>
+      <div class="t-sep"></div>
+      <div class="t-item"><div class="t-name">USD/INR</div><div class="t-val">83.94</div><div class="t-chg dn">▼ -0.11%</div></div>
+      <div class="t-sep"></div>
+      <div class="t-item"><div class="t-name">Bank Nifty</div><div class="t-val">48,230</div><div class="t-chg dn">▼ -0.18%</div></div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="num">18+</div><div class="lbl">Calculators</div></div>
+      <div class="h-stat"><div class="num">100%</div><div class="lbl">Free to Use</div></div>
+      <div class="h-stat"><div class="num">0</div><div class="lbl">Hidden Fees</div></div>
+      <div class="h-stat"><div class="num">NSE/BSE</div><div class="lbl">Aligned</div></div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h2>All <span>Calculators</span></h2><p>Professional grade tools built for Indian retail traders and investors</p></div>
+  <div class="calc-grid stagger">
+    <div class="c-card" onclick="openCalc('avg','stock')"><div class="c-icon">📊</div><h3>Stock Average</h3><p>Average cost across multiple buy entries</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('pl','stock')"><div class="c-icon">💹</div><h3>Profit / Loss</h3><p>Net P&L with percentage returns</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('broker','stock')"><div class="c-icon">🏦</div><h3>Brokerage</h3><p>Full NSE/BSE charges with STT, GST</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('margin','stock')"><div class="c-icon">🔥</div><h3>Intraday Margin</h3><p>Max position size by leverage</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('div','stock')"><div class="c-icon">💵</div><h3>Dividend Yield</h3><p>Annual dividend return percentage</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('sip','invest')"><div class="c-icon">📈</div><h3>SIP Calculator</h3><p>SIP corpus with visual projection chart</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('lump','invest')"><div class="c-icon">💰</div><h3>Lumpsum Return</h3><p>One-time investment growth</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('cagr','invest')"><div class="c-icon">🎯</div><h3>CAGR Calculator</h3><p>Compound annual growth rate</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('ci','invest')"><div class="c-icon">🧮</div><h3>Compound Interest</h3><p>CI with compounding frequency</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('rr','trading')"><div class="c-icon">⚖️</div><h3>Risk / Reward</h3><p>Trade risk-reward before entering</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('pos','trading')"><div class="c-icon">📐</div><h3>Position Size</h3><p>Optimal position sizing by risk %</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('sl','trading')"><div class="c-icon">🛡️</div><h3>Stop Loss</h3><p>SL in ₹ or % for risk protection</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('pivot','trading')"><div class="c-icon">🔵</div><h3>Pivot Points</h3><p>Standard pivot levels for the day</p><div class="c-badge badge-free">FREE</div></div>
+    <div class="c-card" onclick="openCalc('tax','pro')"><div class="c-icon">🧾</div><h3>Capital Gains Tax</h3><p>LTCG / STCG tax calculation India</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('options','pro')"><div class="c-icon">🎲</div><h3>Options Profit</h3><p>Options P&L breakeven calculator</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('futures','pro')"><div class="c-icon">📜</div><h3>Futures Margin</h3><p>F&O margin requirement estimator</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('retire','invest')"><div class="c-icon">🏖️</div><h3>Retirement Planner</h3><p>Corpus needed for retirement goal</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('portfolio','pro')"><div class="c-icon">🗂️</div><h3>Portfolio Allocator</h3><p>Ideal allocation across asset classes</p><div class="c-badge badge-pro">PRO</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ STOCK PAGE ═══════════════ -->
+<div id="page-stock" class="page">
+  <div class="sec-hdr"><h2>Stock <span>Calculators</span></h2><p>Essential tools for equity traders on NSE & BSE</p></div>
+
+  <!-- Grid -->
+  <div id="stock-grid" class="calc-grid stagger">
+    <div class="c-card" onclick="openCalc('avg','stock')"><div class="c-icon">📊</div><h3>Stock Average Calculator</h3><p>Average cost across multiple buy entries</p></div>
+    <div class="c-card" onclick="openCalc('pl','stock')"><div class="c-icon">💹</div><h3>Profit / Loss Calculator</h3><p>Net P&L with percentage gain/loss</p></div>
+    <div class="c-card" onclick="openCalc('broker','stock')"><div class="c-icon">🏦</div><h3>Brokerage Calculator</h3><p>Full charges: STT, GST, stamp duty</p></div>
+    <div class="c-card" onclick="openCalc('margin','stock')"><div class="c-icon">🔥</div><h3>Intraday Margin</h3><p>Maximum position size by leverage</p></div>
+    <div class="c-card" onclick="openCalc('div','stock')"><div class="c-icon">💵</div><h3>Dividend Yield</h3><p>Annual dividend return percentage</p></div>
+  </div>
+
+  <!-- Stock Average -->
+  <div id="calc-avg" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('avg','stock')">← Back to Stock Calculators</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Stock Average Calculator</div>
+        <div class="inp-sub">Add multiple buy entries to calculate your average cost basis</div>
+        <div id="avg-entries">
+          <div class="me-block"><div class="me-row">
+            <div class="fg" style="margin:0"><label>Buy Price (₹)</label><input type="number" class="avg-p" placeholder="e.g. 150.50" min="0"></div>
+            <div class="fg" style="margin:0"><label>Quantity</label><input type="number" class="avg-q" placeholder="e.g. 100" min="1"></div>
+            <button class="rm-btn" onclick="removeEntry(this,'avg-entries')">✕</button>
+          </div></div>
+        </div>
+        <button class="add-entry" onclick="addEntry('avg-entries','avg-p','avg-q')">+ Add Entry</button>
+        <button class="calc-submit" onclick="calcAvg()" style="margin-top:1.5rem">Calculate Average</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Average Price</div><div class="big-res-val c" id="avg-avgprice">—</div></div>
+        <div class="r-row"><span class="r-lbl">Total Quantity</span><span class="r-val" id="avg-qty">—</span></div>
+        <div class="r-row"><span class="r-lbl">Total Investment</span><span class="r-val c" id="avg-inv">—</span></div>
+        <div class="r-row"><span class="r-lbl">Entries</span><span class="r-val" id="avg-entries-count">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profit/Loss -->
+  <div id="calc-pl" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('pl','stock')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Profit / Loss Calculator</div>
+        <div class="inp-sub">Instantly calculate net P&L and percentage gain or loss</div>
+        <div class="fg"><label>Buy Price (₹)</label><input type="number" id="pl-buy" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Sell Price (₹)</label><input type="number" id="pl-sell" placeholder="e.g. 560"></div>
+        <div class="fg"><label>Quantity</label><input type="number" id="pl-qty" placeholder="e.g. 100"></div>
+        <button class="calc-submit" onclick="calcPL()">Calculate P&L</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Net Profit / Loss</div><div class="big-res-val" id="pl-net">—</div></div>
+        <div class="r-row"><span class="r-lbl">Buy Value</span><span class="r-val" id="pl-buyval">—</span></div>
+        <div class="r-row"><span class="r-lbl">Sell Value</span><span class="r-val" id="pl-sellval">—</span></div>
+        <div class="r-row"><span class="r-lbl">% Change</span><span class="r-val" id="pl-pct">—</span></div>
+        <div class="r-row"><span class="r-lbl">Per Share P&L</span><span class="r-val" id="pl-pershare">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brokerage -->
+  <div id="calc-broker" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('broker','stock')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Brokerage Calculator</div>
+        <div class="inp-sub">Full cost breakdown: brokerage, STT, GST, exchange charges</div>
+        <div class="fg"><label>Buy Price (₹)</label><input type="number" id="br-buy" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Sell Price (₹)</label><input type="number" id="br-sell" placeholder="e.g. 520"></div>
+        <div class="fg"><label>Quantity</label><input type="number" id="br-qty" placeholder="e.g. 100"></div>
+        <div class="fg"><label>Brokerage Rate (%)</label><input type="number" id="br-rate" value="0.03" step="0.01"></div>
+        <div class="fg"><label>Trade Type</label><select id="br-type"><option value="del">Delivery</option><option value="int">Intraday</option></select></div>
+        <button class="calc-submit" onclick="calcBroker()">Calculate Charges</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Charges Breakdown</div>
+        <div class="r-row"><span class="r-lbl">Gross P&L</span><span class="r-val" id="br-gross">—</span></div>
+        <div class="r-row"><span class="r-lbl">Brokerage (Buy+Sell)</span><span class="r-val r" id="br-brok">—</span></div>
+        <div class="r-row"><span class="r-lbl">STT</span><span class="r-val r" id="br-stt">—</span></div>
+        <div class="r-row"><span class="r-lbl">GST (18% on brokerage)</span><span class="r-val r" id="br-gst">—</span></div>
+        <div class="r-row"><span class="r-lbl">Exchange + SEBI</span><span class="r-val r" id="br-exc">—</span></div>
+        <div class="r-row"><span class="r-lbl">Total Charges</span><span class="r-val r" id="br-total">—</span></div>
+        <div class="r-row" style="border-top:1px solid var(--border2);margin-top:4px;padding-top:12px">
+          <span class="r-lbl" style="font-weight:800;color:var(--t1)">Net P&L</span><span class="r-val" id="br-net">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Margin -->
+  <div id="calc-margin" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('margin','stock')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Intraday Margin Calculator</div>
+        <div class="inp-sub">Maximum trade size based on capital and leverage</div>
+        <div class="fg"><label>Available Capital (₹)</label><input type="number" id="mg-cap" placeholder="e.g. 50000"></div>
+        <div class="fg"><label>Leverage (×)</label><input type="number" id="mg-lev" value="5" placeholder="e.g. 5"></div>
+        <div class="fg"><label>Stock Price (₹)</label><input type="number" id="mg-price" placeholder="e.g. 500"></div>
+        <button class="calc-submit" onclick="calcMargin()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Max Trade Value</div><div class="big-res-val c" id="mg-tradeval">—</div></div>
+        <div class="r-row"><span class="r-lbl">Max Shares</span><span class="r-val" id="mg-shares">—</span></div>
+        <div class="r-row"><span class="r-lbl">Margin Blocked</span><span class="r-val c" id="mg-blocked">—</span></div>
+        <div class="r-row"><span class="r-lbl">Risk per 1% Move</span><span class="r-val r" id="mg-risk">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dividend -->
+  <div id="calc-div" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('div','stock')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Dividend Yield Calculator</div>
+        <div class="inp-sub">Calculate annual dividend return percentage and income</div>
+        <div class="fg"><label>Annual Dividend Per Share (₹)</label><input type="number" id="dv-div" placeholder="e.g. 15"></div>
+        <div class="fg"><label>Current Stock Price (₹)</label><input type="number" id="dv-price" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Number of Shares</label><input type="number" id="dv-shares" placeholder="e.g. 200"></div>
+        <button class="calc-submit" onclick="calcDiv()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Dividend Yield</div><div class="big-res-val c" id="dv-yield">—</div></div>
+        <div class="r-row"><span class="r-lbl">Annual Income</span><span class="r-val g" id="dv-income">—</span></div>
+        <div class="r-row"><span class="r-lbl">Monthly Equivalent</span><span class="r-val" id="dv-monthly">—</span></div>
+        <div class="r-row"><span class="r-lbl">Total Investment</span><span class="r-val c" id="dv-totalinv">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ INVESTMENT PAGE ═══════════════ -->
+<div id="page-invest" class="page">
+  <div class="sec-hdr"><h2>Investment <span>Calculators</span></h2><p>Plan your wealth creation journey with precision</p></div>
+  <div id="invest-grid" class="calc-grid stagger">
+    <div class="c-card" onclick="openCalc('sip','invest')"><div class="c-icon">📈</div><h3>SIP Calculator</h3><p>SIP corpus with visual projection chart</p></div>
+    <div class="c-card" onclick="openCalc('lump','invest')"><div class="c-icon">💰</div><h3>Lumpsum Calculator</h3><p>One-time investment growth over time</p></div>
+    <div class="c-card" onclick="openCalc('cagr','invest')"><div class="c-icon">🎯</div><h3>CAGR Calculator</h3><p>Find compound annual growth rate</p></div>
+    <div class="c-card" onclick="openCalc('ci','invest')"><div class="c-icon">🧮</div><h3>Compound Interest</h3><p>CI with compounding frequency options</p></div>
+    <div class="c-card" onclick="openCalc('retire','invest')"><div class="c-icon">🏖️</div><h3>Retirement Planner</h3><p>Corpus needed for your retirement goal</p></div>
+  </div>
+
+  <!-- SIP -->
+  <div id="calc-sip" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('sip','invest')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">SIP Calculator</div>
+        <div class="inp-sub">Systematic Investment Plan corpus estimator with visual chart</div>
+        <div class="fg"><label>Monthly SIP Amount (₹)</label><input type="number" id="sip-amt" value="5000"></div>
+        <div class="fg"><label>Duration (Years)</label><input type="number" id="sip-yrs" value="15"></div>
+        <div class="fg"><label>Expected Annual Return (%)</label><input type="number" id="sip-rate" value="12"></div>
+        <button class="calc-submit" onclick="calcSIP()">Project Returns</button>
+      </div>
+      <div>
+        <div class="res-card" style="margin-bottom:1.5rem">
+          <div class="res-hdr">Projected Corpus</div>
+          <div class="big-res"><div class="big-res-lbl">Total Corpus</div><div class="big-res-val c" id="sip-corpus">—</div></div>
+          <div class="r-row"><span class="r-lbl">Total Invested</span><span class="r-val" id="sip-invested">—</span></div>
+          <div class="r-row"><span class="r-lbl">Wealth Gained</span><span class="r-val g" id="sip-gained">—</span></div>
+          <div class="r-row"><span class="r-lbl">Return Multiple</span><span class="r-val c" id="sip-multiple">—</span></div>
+        </div>
+        <div class="inp-card" style="padding:1rem">
+          <div class="chart-wrap"><canvas id="sip-chart" role="img" aria-label="SIP growth projection chart showing invested amount vs wealth gained over time">SIP growth projection.</canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lumpsum -->
+  <div id="calc-lump" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('lump','invest')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Lumpsum Return Calculator</div>
+        <div class="inp-sub">One-time investment growth projection</div>
+        <div class="fg"><label>Investment Amount (₹)</label><input type="number" id="ls-amt" value="100000"></div>
+        <div class="fg"><label>Duration (Years)</label><input type="number" id="ls-yrs" value="10"></div>
+        <div class="fg"><label>Expected Annual Return (%)</label><input type="number" id="ls-rate" value="12"></div>
+        <button class="calc-submit" onclick="calcLump()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Maturity Value</div><div class="big-res-val c" id="ls-mat">—</div></div>
+        <div class="r-row"><span class="r-lbl">Principal</span><span class="r-val" id="ls-prin">—</span></div>
+        <div class="r-row"><span class="r-lbl">Wealth Gained</span><span class="r-val g" id="ls-gain">—</span></div>
+        <div class="r-row"><span class="r-lbl">Return Multiple</span><span class="r-val c" id="ls-mult">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAGR -->
+  <div id="calc-cagr" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('cagr','invest')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">CAGR Calculator</div>
+        <div class="inp-sub">Compound Annual Growth Rate — how fast your investment grew</div>
+        <div class="fg"><label>Beginning Value (₹)</label><input type="number" id="cg-begin" placeholder="e.g. 50000"></div>
+        <div class="fg"><label>Ending Value (₹)</label><input type="number" id="cg-end" placeholder="e.g. 120000"></div>
+        <div class="fg"><label>Number of Years</label><input type="number" id="cg-yrs" placeholder="e.g. 5"></div>
+        <button class="calc-submit" onclick="calcCAGR()">Calculate CAGR</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">CAGR</div><div class="big-res-val c" id="cg-cagr">—</div></div>
+        <div class="r-row"><span class="r-lbl">Absolute Return</span><span class="r-val g" id="cg-abs">—</span></div>
+        <div class="r-row"><span class="r-lbl">Total Growth %</span><span class="r-val g" id="cg-growth">—</span></div>
+        <div class="r-row"><span class="r-lbl">Wealth Gained</span><span class="r-val c" id="cg-wgain">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CI -->
+  <div id="calc-ci" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('ci','invest')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Compound Interest Calculator</div>
+        <div class="inp-sub">Calculate total returns with compounding frequency</div>
+        <div class="fg"><label>Principal Amount (₹)</label><input type="number" id="ci-p" placeholder="e.g. 100000"></div>
+        <div class="fg"><label>Annual Interest Rate (%)</label><input type="number" id="ci-r" placeholder="e.g. 8"></div>
+        <div class="fg"><label>Duration (Years)</label><input type="number" id="ci-n" placeholder="e.g. 5"></div>
+        <div class="fg"><label>Compounding</label>
+          <select id="ci-freq">
+            <option value="1">Annually</option><option value="2">Semi-annually</option>
+            <option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option>
+          </select>
+        </div>
+        <button class="calc-submit" onclick="calcCI()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Maturity Amount</div><div class="big-res-val c" id="ci-mat">—</div></div>
+        <div class="r-row"><span class="r-lbl">Principal</span><span class="r-val" id="ci-prin">—</span></div>
+        <div class="r-row"><span class="r-lbl">Interest Earned</span><span class="r-val g" id="ci-int">—</span></div>
+        <div class="r-row"><span class="r-lbl">Effective Annual Rate</span><span class="r-val c" id="ci-ear">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retirement -->
+  <div id="calc-retire" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('retire','invest')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Retirement Planner</div>
+        <div class="inp-sub">Corpus needed to sustain your retirement lifestyle</div>
+        <div class="fg"><label>Current Age</label><input type="number" id="rt-age" value="30"></div>
+        <div class="fg"><label>Retirement Age</label><input type="number" id="rt-retage" value="60"></div>
+        <div class="fg"><label>Monthly Expenses Today (₹)</label><input type="number" id="rt-exp" value="50000"></div>
+        <div class="fg"><label>Expected Inflation (%/yr)</label><input type="number" id="rt-inf" value="6"></div>
+        <div class="fg"><label>Post-Retirement Return (%/yr)</label><input type="number" id="rt-ret" value="7"></div>
+        <button class="calc-submit" onclick="calcRetire()">Plan Retirement</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Retirement Goal</div>
+        <div class="big-res"><div class="big-res-lbl">Corpus Needed</div><div class="big-res-val c" id="rt-corpus">—</div></div>
+        <div class="r-row"><span class="r-lbl">Years to Retire</span><span class="r-val" id="rt-yrs">—</span></div>
+        <div class="r-row"><span class="r-lbl">Monthly Expense at Retirement</span><span class="r-val" id="rt-futexp">—</span></div>
+        <div class="r-row"><span class="r-lbl">Required Monthly SIP (12% return)</span><span class="r-val c" id="rt-sip">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TRADING PAGE ═══════════════ -->
+<div id="page-trading" class="page">
+  <div class="sec-hdr"><h2>Trading <span>Tools</span></h2><p>Risk management tools for professional traders</p></div>
+  <div id="trading-grid" class="calc-grid stagger">
+    <div class="c-card" onclick="openCalc('rr','trading')"><div class="c-icon">⚖️</div><h3>Risk / Reward</h3><p>Calculate trade R:R ratio before entry</p></div>
+    <div class="c-card" onclick="openCalc('pos','trading')"><div class="c-icon">📐</div><h3>Position Size</h3><p>Optimal lot size by capital risk %</p></div>
+    <div class="c-card" onclick="openCalc('sl','trading')"><div class="c-icon">🛡️</div><h3>Stop Loss Calculator</h3><p>SL in ₹ or percentage from entry</p></div>
+    <div class="c-card" onclick="openCalc('pivot','trading')"><div class="c-icon">🔵</div><h3>Pivot Points</h3><p>Standard daily pivot levels S1 S2 R1 R2</p></div>
+  </div>
+
+  <!-- Risk Reward -->
+  <div id="calc-rr" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('rr','trading')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Risk / Reward Calculator</div>
+        <div class="inp-sub">Evaluate trade before entry — never risk without knowing your R:R</div>
+        <div class="fg"><label>Entry Price (₹)</label><input type="number" id="rr-entry" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Stop Loss Price (₹)</label><input type="number" id="rr-sl" placeholder="e.g. 485"></div>
+        <div class="fg"><label>Target Price (₹)</label><input type="number" id="rr-target" placeholder="e.g. 545"></div>
+        <div class="fg"><label>Quantity</label><input type="number" id="rr-qty" placeholder="e.g. 100"></div>
+        <button class="calc-submit" onclick="calcRR()">Evaluate Trade</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Trade Analysis</div>
+        <div class="big-res"><div class="big-res-lbl">Risk : Reward Ratio</div><div class="big-res-val c" id="rr-ratio">—</div></div>
+        <div class="r-row"><span class="r-lbl">Risk (₹)</span><span class="r-val r" id="rr-risk">—</span></div>
+        <div class="r-row"><span class="r-lbl">Reward (₹)</span><span class="r-val g" id="rr-reward">—</span></div>
+        <div class="r-row"><span class="r-lbl">Max Loss</span><span class="r-val r" id="rr-maxloss">—</span></div>
+        <div class="r-row"><span class="r-lbl">Max Profit</span><span class="r-val g" id="rr-maxprofit">—</span></div>
+        <div class="r-row"><span class="r-lbl">Trade Rating</span><span class="r-val" id="rr-rating">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Position Size -->
+  <div id="calc-pos" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('pos','trading')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Position Size Calculator</div>
+        <div class="inp-sub">Never oversize — calculate the correct number of shares to trade</div>
+        <div class="fg"><label>Total Capital (₹)</label><input type="number" id="ps-capital" placeholder="e.g. 100000"></div>
+        <div class="fg"><label>Risk Per Trade (%)</label><input type="number" id="ps-riskpct" value="1" step="0.5"></div>
+        <div class="fg"><label>Entry Price (₹)</label><input type="number" id="ps-entry" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Stop Loss Price (₹)</label><input type="number" id="ps-sl" placeholder="e.g. 480"></div>
+        <button class="calc-submit" onclick="calcPos()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="big-res"><div class="big-res-lbl">Shares to Buy</div><div class="big-res-val c" id="ps-shares">—</div></div>
+        <div class="r-row"><span class="r-lbl">Max Risk Amount</span><span class="r-val r" id="ps-riskamt">—</span></div>
+        <div class="r-row"><span class="r-lbl">Trade Value</span><span class="r-val" id="ps-tradeval">—</span></div>
+        <div class="r-row"><span class="r-lbl">Capital Used %</span><span class="r-val c" id="ps-capused">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop Loss -->
+  <div id="calc-sl" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('sl','trading')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Stop Loss Calculator</div>
+        <div class="inp-sub">Calculate SL in price or percentage from entry</div>
+        <div class="fg"><label>Entry Price (₹)</label><input type="number" id="sl-entry" placeholder="e.g. 500"></div>
+        <div class="fg"><label>Stop Loss %</label><input type="number" id="sl-pct" value="2" step="0.5"></div>
+        <div class="fg"><label>Target % (optional)</label><input type="number" id="sl-tpct" value="6" step="0.5"></div>
+        <div class="fg"><label>Trade Direction</label><select id="sl-dir"><option value="long">Long (Buy)</option><option value="short">Short (Sell)</option></select></div>
+        <button class="calc-submit" onclick="calcSL()">Calculate</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Results</div>
+        <div class="r-row"><span class="r-lbl">Entry Price</span><span class="r-val c" id="sl-eprice">—</span></div>
+        <div class="r-row"><span class="r-lbl">Stop Loss Price</span><span class="r-val r" id="sl-slprice">—</span></div>
+        <div class="r-row"><span class="r-lbl">Target Price</span><span class="r-val g" id="sl-tprice">—</span></div>
+        <div class="r-row"><span class="r-lbl">Risk per Share</span><span class="r-val r" id="sl-riskper">—</span></div>
+        <div class="r-row"><span class="r-lbl">Reward per Share</span><span class="r-val g" id="sl-rewper">—</span></div>
+        <div class="r-row"><span class="r-lbl">R:R Ratio</span><span class="r-val c" id="sl-rr">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pivot Points -->
+  <div id="calc-pivot" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('pivot','trading')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Pivot Point Calculator</div>
+        <div class="inp-sub">Standard pivot points for intraday support and resistance levels</div>
+        <div class="fg"><label>Previous High (₹)</label><input type="number" id="pv-high" placeholder="e.g. 520"></div>
+        <div class="fg"><label>Previous Low (₹)</label><input type="number" id="pv-low" placeholder="e.g. 490"></div>
+        <div class="fg"><label>Previous Close (₹)</label><input type="number" id="pv-close" placeholder="e.g. 505"></div>
+        <button class="calc-submit" onclick="calcPivot()">Calculate Pivots</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Pivot Levels</div>
+        <table class="pivot-table" id="pivot-table">
+          <thead><tr><th>Level</th><th>Price (₹)</th><th>Type</th></tr></thead>
+          <tbody id="pivot-body"><tr><td colspan="3" style="color:var(--t4);padding:1rem">Enter values to calculate</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PRO TOOLS PAGE ═══════════════ -->
+<div id="page-pro" class="page">
+  <div class="sec-hdr"><h2>Pro <span>Tools</span></h2><p>Advanced calculators for serious investors and traders</p></div>
+  <div class="pro-banner">
+    <div><h3>⚡ Pro Calculator Suite</h3><p>Advanced tax planning, F&O analysis, and portfolio tools</p></div>
+    <button class="pro-btn">Upgrade to Pro — ₹199/mo</button>
+  </div>
+  <div id="pro-grid" class="calc-grid stagger">
+    <div class="c-card" onclick="openCalc('tax','pro')"><div class="c-icon">🧾</div><h3>Capital Gains Tax</h3><p>LTCG / STCG calculation for Indian investors</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('options','pro')"><div class="c-icon">🎲</div><h3>Options Profit</h3><p>Options P&L and breakeven analysis</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('futures','pro')"><div class="c-icon">📜</div><h3>Futures Margin</h3><p>F&O margin requirement estimator</p><div class="c-badge badge-pro">PRO</div></div>
+    <div class="c-card" onclick="openCalc('portfolio','pro')"><div class="c-icon">🗂️</div><h3>Portfolio Allocator</h3><p>Asset allocation across classes</p><div class="c-badge badge-pro">PRO</div></div>
+  </div>
+
+  <!-- Capital Gains Tax -->
+  <div id="calc-tax" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('tax','pro')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Capital Gains Tax Calculator</div>
+        <div class="inp-sub">LTCG (10% above ₹1L) and STCG (15%) for Indian equity investors</div>
+        <div class="fg"><label>Buy Price (₹)</label><input type="number" id="tx-buy" placeholder="e.g. 100"></div>
+        <div class="fg"><label>Sell Price (₹)</label><input type="number" id="tx-sell" placeholder="e.g. 150"></div>
+        <div class="fg"><label>Quantity</label><input type="number" id="tx-qty" placeholder="e.g. 1000"></div>
+        <div class="fg"><label>Holding Period</label>
+          <select id="tx-period"><option value="lt">Long Term (&gt;1 year)</option><option value="st">Short Term (&lt;1 year)</option></select>
+        </div>
+        <button class="calc-submit" onclick="calcTax()">Calculate Tax</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Tax Breakdown</div>
+        <div class="big-res"><div class="big-res-lbl">Tax Payable</div><div class="big-res-val r" id="tx-tax">—</div></div>
+        <div class="r-row"><span class="r-lbl">Total Gain</span><span class="r-val g" id="tx-gain">—</span></div>
+        <div class="r-row"><span class="r-lbl">Taxable Gain</span><span class="r-val" id="tx-taxable">—</span></div>
+        <div class="r-row"><span class="r-lbl">Tax Rate</span><span class="r-val" id="tx-rate">—</span></div>
+        <div class="r-row"><span class="r-lbl">Net Profit After Tax</span><span class="r-val g" id="tx-net">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Options -->
+  <div id="calc-options" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('options','pro')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Options Profit Calculator</div>
+        <div class="inp-sub">Calculate options P&L and breakeven at expiry</div>
+        <div class="fg"><label>Option Type</label><select id="op-type"><option value="call">Call Option</option><option value="put">Put Option</option></select></div>
+        <div class="fg"><label>Strike Price (₹)</label><input type="number" id="op-strike" placeholder="e.g. 18500"></div>
+        <div class="fg"><label>Premium Paid (₹)</label><input type="number" id="op-premium" placeholder="e.g. 120"></div>
+        <div class="fg"><label>Lot Size</label><input type="number" id="op-lot" placeholder="e.g. 50" value="50"></div>
+        <div class="fg"><label>Expiry Price (₹)</label><input type="number" id="op-expiry" placeholder="e.g. 18700"></div>
+        <button class="calc-submit" onclick="calcOptions()">Calculate P&L</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Options P&L</div>
+        <div class="big-res"><div class="big-res-lbl">Net P&L</div><div class="big-res-val" id="op-pnl">—</div></div>
+        <div class="r-row"><span class="r-lbl">Breakeven Price</span><span class="r-val c" id="op-breakeven">—</span></div>
+        <div class="r-row"><span class="r-lbl">Premium Paid (Total)</span><span class="r-val r" id="op-totprem">—</span></div>
+        <div class="r-row"><span class="r-lbl">Intrinsic Value</span><span class="r-val" id="op-intrinsic">—</span></div>
+        <div class="r-row"><span class="r-lbl">Return %</span><span class="r-val" id="op-ret">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Futures -->
+  <div id="calc-futures" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('futures','pro')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Futures Margin Calculator</div>
+        <div class="inp-sub">Estimate SPAN + exposure margin for NSE F&O</div>
+        <div class="fg"><label>Contract Value (₹)</label><input type="number" id="fu-val" placeholder="e.g. 500000"></div>
+        <div class="fg"><label>SPAN Margin (%)</label><input type="number" id="fu-span" value="10" step="0.5"></div>
+        <div class="fg"><label>Exposure Margin (%)</label><input type="number" id="fu-exp" value="3" step="0.5"></div>
+        <button class="calc-submit" onclick="calcFutures()">Calculate Margin</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Margin Requirement</div>
+        <div class="big-res"><div class="big-res-lbl">Total Margin Required</div><div class="big-res-val c" id="fu-total">—</div></div>
+        <div class="r-row"><span class="r-lbl">SPAN Margin</span><span class="r-val" id="fu-spanamt">—</span></div>
+        <div class="r-row"><span class="r-lbl">Exposure Margin</span><span class="r-val" id="fu-expamt">—</span></div>
+        <div class="r-row"><span class="r-lbl">Contract Value</span><span class="r-val c" id="fu-cv">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio -->
+  <div id="calc-portfolio" class="calc-panel">
+    <button class="back-btn" onclick="closeCalc('portfolio','pro')">← Back</button>
+    <div class="panel-wrap">
+      <div class="inp-card">
+        <div class="inp-title">Portfolio Allocator</div>
+        <div class="inp-sub">Ideal allocation based on risk profile and total capital</div>
+        <div class="fg"><label>Total Capital (₹)</label><input type="number" id="pa-cap" placeholder="e.g. 500000"></div>
+        <div class="fg"><label>Risk Profile</label>
+          <select id="pa-risk">
+            <option value="conservative">Conservative (Low Risk)</option>
+            <option value="moderate" selected>Moderate (Balanced)</option>
+            <option value="aggressive">Aggressive (High Growth)</option>
+          </select>
+        </div>
+        <button class="calc-submit" onclick="calcPortfolio()">Generate Allocation</button>
+      </div>
+      <div class="res-card">
+        <div class="res-hdr">Recommended Allocation</div>
+        <div id="pa-results"><p style="color:var(--t4);font-size:0.85rem">Enter capital and select risk profile</p></div>
+        <div class="chart-wrap" style="height:200px"><canvas id="pa-chart" role="img" aria-label="Portfolio allocation pie chart">Portfolio allocation breakdown.</canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BLOG PAGE ═══════════════ -->
+<div id="page-blog" class="page">
+  <div class="sec-hdr"><h2>Learning <span>Blog</span></h2><p>Master trading and investing with expert guides</p></div>
+  <div class="blog-grid stagger">
+    <div class="blog-card"><div class="blog-tag">SIP</div><h3>How to Calculate SIP Returns: Complete Guide for Indian Investors</h3><p>Learn the formula behind SIP returns, step-up SIP, and how to maximize your mutual fund corpus over 10–20 years.</p><div class="blog-meta">📅 March 2025 · 8 min read</div></div>
+    <div class="blog-card"><div class="blog-tag">Strategy</div><h3>Best Stock Averaging Strategy: When to Average Down (and When Not To)</h3><p>Averaging down can be smart or disastrous. Learn the rules professional traders follow before buying more of a falling stock.</p><div class="blog-meta">📅 February 2025 · 6 min read</div></div>
+    <div class="blog-card"><div class="blog-tag">Basics</div><h3>CAGR Explained: Why It's the Only Return Metric That Matters</h3><p>Absolute returns can be misleading. CAGR tells you the true annualized performance of any investment — here's how to use it.</p><div class="blog-meta">📅 January 2025 · 5 min read</div></div>
+    <div class="blog-card"><div class="blog-tag">Intraday</div><h3>Intraday Trading: How to Use Pivot Points for Better Entries</h3><p>Pivot points are used by institutional traders every day. This guide shows how to identify key S/R levels for NSE stocks.</p><div class="blog-meta">📅 December 2024 · 7 min read</div></div>
+    <div class="blog-card"><div class="blog-tag">Tax</div><h3>Capital Gains Tax in India 2024: LTCG vs STCG Explained</h3><p>New LTCG rules after Budget 2024, how indexation works, and smart strategies to minimize your tax on equity gains.</p><div class="blog-meta">📅 November 2024 · 9 min read</div></div>
+    <div class="blog-card"><div class="blog-tag">Risk</div><h3>Position Sizing: The #1 Secret of Profitable Traders</h3><p>Most traders lose not because of bad picks but because of wrong position sizing. Here's the 1% rule and how to apply it.</p><div class="blog-meta">📅 October 2024 · 6 min read</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="page-about" class="page">
+  <div class="prose-page">
+    <h2>About <span>StockPro Suite</span></h2>
+    <p>StockPro Suite is India's most comprehensive free financial calculator platform, built for retail traders, investors, and mutual fund enthusiasts. Our tools are designed to give you professional-grade analysis without any cost or subscription.</p>
+    <p>We believe every Indian investor deserves access to the same tools that institutional players use. From basic profit/loss to complex options analysis — it's all here, free.</p>
+    <div class="feature-grid">
+      <div class="feat-card"><h4>🇮🇳 India-First</h4><p>NSE/BSE aligned. STT, GST, LTCG — all Indian tax and brokerage rules built in.</p></div>
+      <div class="feat-card"><h4>⚡ Lightning Fast</h4><p>All calculations are instant, client-side. No server, no lag, no login required.</p></div>
+      <div class="feat-card"><h4>🔒 Privacy First</h4><p>Your financial data never leaves your browser. We store nothing about you.</p></div>
+      <div class="feat-card"><h4>📱 Mobile Ready</h4><p>Fully responsive. Calculate on your phone while watching the market.</p></div>
+    </div>
+    <h2 style="margin-top:3rem">Legal <span>Pages</span></h2>
+    <div class="legal-block">
+      <h3>📋 Disclaimer</h3>
+      <p>StockPro Suite is for informational and educational purposes only. All calculator outputs are estimates based on your inputs. This is NOT financial advice. Consult a SEBI-registered investment advisor before making any investment decisions. Stock markets are subject to market risk. Past performance is not indicative of future results.</p>
+    </div>
+    <div class="legal-block">
+      <h3>🔐 Privacy Policy</h3>
+      <p>We do not collect, store, or sell any personal data. All calculations run entirely in your browser. We may use anonymous analytics (Google Analytics 4) to understand usage patterns. Cookies used are only for analytics — no personal financial data is ever stored.</p>
+    </div>
+    <div class="legal-block">
+      <h3>📄 Terms & Conditions</h3>
+      <ul>
+        <li>Tools are provided "as is" without warranty of any kind</li>
+        <li>Users are responsible for verifying calculations before acting on them</li>
+        <li>StockPro Suite bears no liability for trading losses based on calculator outputs</li>
+        <li>Unauthorized reproduction of this website's content is prohibited</li>
+        <li>We reserve the right to update tools and features at any time</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT page embedded in about -->
+<div id="page-contact" class="page" style="display:none">
+  <div class="prose-page">
+    <h2><span>Contact</span> Us</h2>
+    <p>Have a suggestion, found a bug, or want to partner with us? We'd love to hear from you.</p>
+    <div class="contact-form">
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="e.g. Rahul Sharma"></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="rahul@example.com"></div>
+      <div class="fg"><label>Subject</label>
+        <select><option>Calculator Feedback</option><option>Bug Report</option><option>Broker Partnership</option><option>Advertise</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us how we can help..."></textarea></div>
+      <button class="calc-submit" onclick="alert('Message sent! We will reply within 24 hours.')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-logo">StockPro Suite</div>
+  <p style="color:var(--t3);font-size:0.8rem;margin:0.5rem 0">India's #1 Free Financial Calculator Platform</p>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('stock')">Stock Tools</a>
+    <a onclick="showPage('invest')">Investment</a>
+    <a onclick="showPage('trading')">Trading</a>
+    <a onclick="showPage('pro')">Pro Tools</a>
+    <a onclick="showPage('blog')">Blog</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('about')">Privacy Policy</a>
+    <a onclick="showPage('about')">Disclaimer</a>
+    <a onclick="showPage('about')">Terms</a>
+  </div>
+  <div class="footer-copy">© 2025 StockPro Suite. All rights reserved.</div>
+  <div class="disclaimer">⚠️ Disclaimer: All calculator results are for informational purposes only and do not constitute financial advice. Investments are subject to market risk. Please read all scheme-related documents carefully before investing.</div>
+</footer>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────
+const pages=['home','stock','invest','trading','pro','blog','about'];
+function showPage(id){
+  pages.forEach(p=>{
+    const el=document.getElementById('page-'+p);
+    if(el){el.classList.remove('active')}
+  });
+  const t=document.getElementById('page-'+id);
+  if(t){t.classList.add('active')}
+  // close all panels
+  document.querySelectorAll('.calc-panel.open').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.calc-grid').forEach(g=>g.style.display='');
+  // nav active
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim().toLowerCase().startsWith(id==='home'?'home':id==='stock'?'stock':id==='invest'?'invest':id==='trading'?'trad':id==='pro'?'pro':id==='blog'?'blog':id==='about'?'about':'__'));
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openCalc(id,page){
+  showPage(page);
+  const grid=document.querySelector('#page-'+page+' .calc-grid');
+  const panel=document.getElementById('calc-'+id);
+  if(grid)grid.style.display='none';
+  if(panel)panel.classList.add('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeCalc(id,page){
+  const panel=document.getElementById('calc-'+id);
+  if(panel)panel.classList.remove('open');
+  const grid=document.querySelector('#page-'+page+' .calc-grid');
+  if(grid)grid.style.display='';
+}
+
+// ─── FORMATTERS ───────────────────────────────────────
+function fmt(n){return'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtN(n){return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function set(id,v,cls=''){const el=document.getElementById(id);if(el){el.textContent=v;el.className='r-val'+(cls?' '+cls:'')}}
+function setBig(id,v,cls=''){const el=document.getElementById(id);if(el){el.textContent=v;el.className='big-res-val'+(cls?' '+cls:'')}}
+
+// ─── STOCK AVERAGE ────────────────────────────────────
+function addEntry(containerId){
+  const c=document.getElementById(containerId);
+  const div=document.createElement('div');
+  div.className='me-block';
+  div.innerHTML=`<div class="me-row">
+    <div class="fg" style="margin:0"><label>Buy Price (₹)</label><input type="number" class="avg-p" placeholder="e.g. 155"></div>
+    <div class="fg" style="margin:0"><label>Quantity</label><input type="number" class="avg-q" placeholder="e.g. 50" min="1"></div>
+    <button class="rm-btn" onclick="removeEntry(this,'${containerId}')">✕</button>
+  </div>`;
+  c.appendChild(div);
+}
+function removeEntry(btn,containerId){
+  const c=document.getElementById(containerId);
+  if(c.children.length>1)btn.closest('.me-block').remove();
+}
+function calcAvg(){
+  const prices=[...document.querySelectorAll('.avg-p')].map(i=>parseFloat(i.value)||0);
+  const qtys=[...document.querySelectorAll('.avg-q')].map(i=>parseFloat(i.value)||0);
+  let totalInv=0,totalQty=0;
+  prices.forEach((p,i)=>{totalInv+=p*qtys[i];totalQty+=qtys[i];});
+  if(!totalQty){alert('Please enter at least one valid entry.');return;}
+  const avg=totalInv/totalQty;
+  setBig('avg-avgprice',fmt(avg),'c');
+  set('avg-qty',totalQty.toLocaleString('en-IN'));
+  set('avg-inv',fmt(totalInv),'c');
+  set('avg-entries-count',prices.length+' entries');
+}
+
+// ─── PROFIT / LOSS ────────────────────────────────────
+function calcPL(){
+  const buy=parseFloat(document.getElementById('pl-buy').value)||0;
+  const sell=parseFloat(document.getElementById('pl-sell').value)||0;
+  const qty=parseFloat(document.getElementById('pl-qty').value)||0;
+  if(!buy||!sell||!qty){alert('Please fill all fields.');return;}
+  const buyVal=buy*qty,sellVal=sell*qty;
+  const net=sellVal-buyVal;
+  const pct=((sell-buy)/buy*100);
+  setBig('pl-net',(net>=0?'+':'')+fmt(net),net>=0?'g':'r');
+  set('pl-buyval',fmt(buyVal));
+  set('pl-sellval',fmt(sellVal));
+  set('pl-pct',(pct>=0?'+':'')+pct.toFixed(2)+'%',pct>=0?'g':'r');
+  set('pl-pershare',(net/qty>=0?'+':'')+'₹'+Math.abs(net/qty).toFixed(2),net>=0?'g':'r');
+}
+
+// ─── BROKERAGE ────────────────────────────────────────
+function calcBroker(){
+  const buy=parseFloat(document.getElementById('br-buy').value)||0;
+  const sell=parseFloat(document.getElementById('br-sell').value)||0;
+  const qty=parseFloat(document.getElementById('br-qty').value)||0;
+  const rate=parseFloat(document.getElementById('br-rate').value)||0;
+  const type=document.getElementById('br-type').value;
+  if(!buy||!sell||!qty){alert('Please fill all fields.');return;}
+  const buyVal=buy*qty,sellVal=sell*qty;
+  const gross=sellVal-buyVal;
+  const maxBrok=20;
+  const brokBuy=Math.min(buyVal*rate/100,maxBrok);
+  const brokSell=Math.min(sellVal*rate/100,maxBrok);
+  const brok=brokBuy+brokSell;
+  const stt=type==='del'?sellVal*0.001:sellVal*0.00025;
+  const gst=brok*0.18;
+  const exchange=(buyVal+sellVal)*0.0000297;
+  const sebi=(buyVal+sellVal)*0.000001;
+  const total=brok+stt+gst+exchange+sebi;
+  const net=gross-total;
+  set('br-gross',(gross>=0?'+':'')+fmt(gross),gross>=0?'g':'r');
+  set('br-brok','-'+fmt(brok),'r');
+  set('br-stt','-'+fmt(stt),'r');
+  set('br-gst','-'+fmt(gst),'r');
+  set('br-exc','-'+fmt(exchange+sebi),'r');
+  set('br-total','-'+fmt(total),'r');
+  set('br-net',(net>=0?'+':'')+fmt(net),net>=0?'g':'r');
+}
+
+// ─── INTRADAY MARGIN ─────────────────────────────────
+function calcMargin(){
+  const cap=parseFloat(document.getElementById('mg-cap').value)||0;
+  const lev=parseFloat(document.getElementById('mg-lev').value)||1;
+  const price=parseFloat(document.getElementById('mg-price').value)||0;
+  if(!cap){alert('Enter capital.');return;}
+  const tradeVal=cap*lev;
+  const shares=price>0?Math.floor(tradeVal/price):0;
+  setBig('mg-tradeval',fmt(tradeVal),'c');
+  set('mg-shares',shares.toLocaleString('en-IN'));
+  set('mg-blocked',fmt(cap),'c');
+  set('mg-risk',fmt(tradeVal*0.01),'r');
+}
+
+// ─── DIVIDEND ─────────────────────────────────────────
+function calcDiv(){
+  const div=parseFloat(document.getElementById('dv-div').value)||0;
+  const price=parseFloat(document.getElementById('dv-price').value)||0;
+  const shares=parseFloat(document.getElementById('dv-shares').value)||0;
+  if(!div||!price){alert('Enter dividend and price.');return;}
+  const yld=div/price*100;
+  const income=div*shares;
+  setBig('dv-yield',yld.toFixed(2)+'%','c');
+  set('dv-income',fmt(income),'g');
+  set('dv-monthly',fmt(income/12));
+  set('dv-totalinv',fmt(price*shares),'c');
+}
+
+// ─── SIP ──────────────────────────────────────────────
+let sipChartInst=null;
+function calcSIP(){
+  const amt=parseFloat(document.getElementById('sip-amt').value)||0;
+  const yrs=parseFloat(document.getElementById('sip-yrs').value)||0;
+  const rate=parseFloat(document.getElementById('sip-rate').value)||0;
+  if(!amt||!yrs||!rate){alert('Please fill all fields.');return;}
+  const n=yrs*12,r=rate/100/12;
+  const corpus=amt*(Math.pow(1+r,n)-1)/r*(1+r);
+  const invested=amt*n;
+  const gained=corpus-invested;
+  setBig('sip-corpus',fmt(corpus),'c');
+  set('sip-invested',fmt(invested));
+  set('sip-gained',fmt(gained),'g');
+  set('sip-multiple',(corpus/invested).toFixed(2)+'x','c');
+  // Chart
+  const labels=[],invData=[],corpData=[];
+  for(let y=1;y<=yrs;y++){
+    const nn=y*12,cc=amt*(Math.pow(1+r,nn)-1)/r*(1+r);
+    labels.push(y+'yr');invData.push(+(amt*nn/100000).toFixed(2));corpData.push(+(cc/100000).toFixed(2));
+  }
+  if(sipChartInst)sipChartInst.destroy();
+  sipChartInst=new Chart(document.getElementById('sip-chart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Invested (₹L)',data:invData,borderColor:'#4a7a99',backgroundColor:'rgba(74,122,153,0.08)',fill:true,tension:0.4,borderWidth:2,pointRadius:0},
+      {label:'Corpus (₹L)',data:corpData,borderColor:'#00d4ff',backgroundColor:'rgba(0,212,255,0.08)',fill:true,tension:0.4,borderWidth:2,pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#4a7a99',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#4a7a99',font:{size:10},callback:v=>v+'L'}}}}
+  });
+}
+
+// ─── LUMPSUM ─────────────────────────────────────────
+function calcLump(){
+  const amt=parseFloat(document.getElementById('ls-amt').value)||0;
+  const yrs=parseFloat(document.getElementById('ls-yrs').value)||0;
+  const rate=parseFloat(document.getElementById('ls-rate').value)||0;
+  if(!amt||!yrs||!rate){alert('Fill all fields.');return;}
+  const mat=amt*Math.pow(1+rate/100,yrs);
+  setBig('ls-mat',fmt(mat),'c');
+  set('ls-prin',fmt(amt));
+  set('ls-gain',fmt(mat-amt),'g');
+  set('ls-mult',(mat/amt).toFixed(2)+'x','c');
+}
+
+// ─── CAGR ─────────────────────────────────────────────
+function calcCAGR(){
+  const beg=parseFloat(document.getElementById('cg-begin').value)||0;
+  const end=parseFloat(document.getElementById('cg-end').value)||0;
+  const yrs=parseFloat(document.getElementById('cg-yrs').value)||0;
+  if(!beg||!end||!yrs){alert('Fill all fields.');return;}
+  const cagr=(Math.pow(end/beg,1/yrs)-1)*100;
+  setBig('cg-cagr',cagr.toFixed(2)+'%','c');
+  set('cg-abs',fmt(end-beg),'g');
+  set('cg-growth',((end-beg)/beg*100).toFixed(2)+'%','g');
+  set('cg-wgain',fmt(end-beg),'c');
+}
+
+// ─── COMPOUND INTEREST ───────────────────────────────
+function calcCI(){
+  const p=parseFloat(document.getElementById('ci-p').value)||0;
+  const r=parseFloat(document.getElementById('ci-r').value)||0;
+  const n=parseFloat(document.getElementById('ci-n').value)||0;
+  const freq=parseInt(document.getElementById('ci-freq').value)||12;
+  if(!p||!r||!n){alert('Fill all fields.');return;}
+  const mat=p*Math.pow(1+r/100/freq,freq*n);
+  const ear=(Math.pow(1+r/100/freq,freq)-1)*100;
+  setBig('ci-mat',fmt(mat),'c');
+  set('ci-prin',fmt(p));
+  set('ci-int',fmt(mat-p),'g');
+  set('ci-ear',ear.toFixed(3)+'%','c');
+}
+
+// ─── RETIREMENT ──────────────────────────────────────
+function calcRetire(){
+  const age=parseFloat(document.getElementById('rt-age').value)||0;
+  const retAge=parseFloat(document.getElementById('rt-retage').value)||60;
+  const exp=parseFloat(document.getElementById('rt-exp').value)||0;
+  const inf=parseFloat(document.getElementById('rt-inf').value)||6;
+  const ret=parseFloat(document.getElementById('rt-ret').value)||7;
+  const yrs=retAge-age;
+  if(yrs<=0||!exp){alert('Check inputs.');return;}
+  const futExp=exp*Math.pow(1+inf/100,yrs);
+  const annualExp=futExp*12;
+  const corpus=annualExp/((ret-inf)/100);
+  // SIP needed (12% return, same years)
+  const r=0.12/12,n=yrs*12;
+  const sip=corpus*r/(Math.pow(1+r,n)-1)/(1+r);
+  setBig('rt-corpus',fmt(corpus),'c');
+  set('rt-yrs',yrs+' years');
+  set('rt-futexp',fmt(futExp)+'/mo');
+  set('rt-sip',fmt(sip)+'/mo','c');
+}
+
+// ─── RISK REWARD ─────────────────────────────────────
+function calcRR(){
+  const entry=parseFloat(document.getElementById('rr-entry').value)||0;
+  const sl=parseFloat(document.getElementById('rr-sl').value)||0;
+  const target=parseFloat(document.getElementById('rr-target').value)||0;
+  const qty=parseFloat(document.getElementById('rr-qty').value)||1;
+  if(!entry||!sl||!target){alert('Fill all fields.');return;}
+  const risk=Math.abs(entry-sl);
+  const reward=Math.abs(target-entry);
+  const ratio=reward/risk;
+  setBig('rr-ratio','1 : '+ratio.toFixed(2),'c');
+  set('rr-risk','₹'+risk.toFixed(2),'r');
+  set('rr-reward','₹'+reward.toFixed(2),'g');
+  set('rr-maxloss',fmt(risk*qty),'r');
+  set('rr-maxprofit',fmt(reward*qty),'g');
+  set('rr-rating',ratio>=3?'🟢 Excellent':ratio>=2?'🟡 Good':ratio>=1.5?'🟠 Fair':'🔴 Poor');
+}
+
+// ─── POSITION SIZE ────────────────────────────────────
+function calcPos(){
+  const cap=parseFloat(document.getElementById('ps-capital').value)||0;
+  const riskPct=parseFloat(document.getElementById('ps-riskpct').value)||1;
+  const entry=parseFloat(document.getElementById('ps-entry').value)||0;
+  const sl=parseFloat(document.getElementById('ps-sl').value)||0;
+  if(!cap||!entry||!sl){alert('Fill all fields.');return;}
+  const riskAmt=cap*riskPct/100;
+  const riskPerShare=Math.abs(entry-sl);
+  const shares=Math.floor(riskAmt/riskPerShare);
+  const tradeVal=shares*entry;
+  setBig('ps-shares',shares.toLocaleString('en-IN'),'c');
+  set('ps-riskamt',fmt(riskAmt),'r');
+  set('ps-tradeval',fmt(tradeVal));
+  set('ps-capused',(tradeVal/cap*100).toFixed(1)+'%','c');
+}
+
+// ─── STOP LOSS ────────────────────────────────────────
+function calcSL(){
+  const entry=parseFloat(document.getElementById('sl-entry').value)||0;
+  const slPct=parseFloat(document.getElementById('sl-pct').value)||2;
+  const tPct=parseFloat(document.getElementById('sl-tpct').value)||6;
+  const dir=document.getElementById('sl-dir').value;
+  if(!entry){alert('Enter entry price.');return;}
+  const slPrice=dir==='long'?entry*(1-slPct/100):entry*(1+slPct/100);
+  const tPrice=dir==='long'?entry*(1+tPct/100):entry*(1-tPct/100);
+  const riskPer=Math.abs(entry-slPrice);
+  const rewPer=Math.abs(tPrice-entry);
+  set('sl-eprice',fmt(entry),'c');
+  set('sl-slprice',fmt(slPrice),'r');
+  set('sl-tprice',fmt(tPrice),'g');
+  set('sl-riskper','₹'+riskPer.toFixed(2),'r');
+  set('sl-rewper','₹'+rewPer.toFixed(2),'g');
+  set('sl-rr','1 : '+(rewPer/riskPer).toFixed(2),'c');
+}
+
+// ─── PIVOT POINTS ────────────────────────────────────
+function calcPivot(){
+  const H=parseFloat(document.getElementById('pv-high').value)||0;
+  const L=parseFloat(document.getElementById('pv-low').value)||0;
+  const C=parseFloat(document.getElementById('pv-close').value)||0;
+  if(!H||!L||!C){alert('Fill all fields.');return;}
+  const PP=(H+L+C)/3;
+  const R1=2*PP-L,R2=PP+(H-L),R3=H+2*(PP-L);
+  const S1=2*PP-H,S2=PP-(H-L),S3=L-2*(H-PP);
+  const rows=[
+    ['R3',R3,'Resistance'],['R2',R2,'Resistance'],['R1',R1,'Resistance'],
+    ['PP',PP,'Pivot'],
+    ['S1',S1,'Support'],['S2',S2,'Support'],['S3',S3,'Support']
+  ];
+  const body=document.getElementById('pivot-body');
+  body.innerHTML=rows.map(([l,v,t])=>`<tr>
+    <td class="${t==='Resistance'?'pivot-r':t==='Support'?'pivot-g':'pivot-c'}" style="font-weight:700">${l}</td>
+    <td style="font-weight:700">₹${v.toFixed(2)}</td>
+    <td style="color:var(--t3);font-size:0.75rem">${t}</td>
+  </tr>`).join('');
+}
+
+// ─── CAPITAL GAINS TAX ───────────────────────────────
+function calcTax(){
+  const buy=parseFloat(document.getElementById('tx-buy').value)||0;
+  const sell=parseFloat(document.getElementById('tx-sell').value)||0;
+  const qty=parseFloat(document.getElementById('tx-qty').value)||0;
+  const period=document.getElementById('tx-period').value;
+  if(!buy||!sell||!qty){alert('Fill all fields.');return;}
+  const gain=(sell-buy)*qty;
+  let tax=0,taxRate='',taxable=gain;
+  if(period==='lt'){
+    taxRate='10% LTCG';
+    taxable=Math.max(0,gain-100000);
+    tax=taxable*0.10;
+  } else {
+    taxRate='15% STCG';
+    tax=gain*0.15;
+  }
+  setBig('tx-tax',fmt(tax),'r');
+  set('tx-gain',fmt(gain),'g');
+  set('tx-taxable',fmt(taxable));
+  set('tx-rate',taxRate);
+  set('tx-net',fmt(gain-tax),'g');
+}
+
+// ─── OPTIONS ─────────────────────────────────────────
+function calcOptions(){
+  const type=document.getElementById('op-type').value;
+  const strike=parseFloat(document.getElementById('op-strike').value)||0;
+  const premium=parseFloat(document.getElementById('op-premium').value)||0;
+  const lot=parseFloat(document.getElementById('op-lot').value)||50;
+  const expiry=parseFloat(document.getElementById('op-expiry').value)||0;
+  if(!strike||!premium||!expiry){alert('Fill all fields.');return;}
+  const breakeven=type==='call'?strike+premium:strike-premium;
+  let intrinsic=type==='call'?Math.max(0,expiry-strike):Math.max(0,strike-expiry);
+  const pnl=(intrinsic-premium)*lot;
+  const totPrem=premium*lot;
+  setBig('op-pnl',(pnl>=0?'+':'')+fmt(pnl),pnl>=0?'g':'r');
+  set('op-breakeven',fmt(breakeven),'c');
+  set('op-totprem',fmt(totPrem),'r');
+  set('op-intrinsic',fmt(intrinsic));
+  set('op-ret',((pnl/totPrem)*100).toFixed(1)+'%',pnl>=0?'g':'r');
+}
+
+// ─── FUTURES MARGIN ──────────────────────────────────
+function calcFutures(){
+  const val=parseFloat(document.getElementById('fu-val').value)||0;
+  const span=parseFloat(document.getElementById('fu-span').value)||10;
+  const exp=parseFloat(document.getElementById('fu-exp').value)||3;
+  if(!val){alert('Enter contract value.');return;}
+  const spanAmt=val*span/100;
+  const expAmt=val*exp/100;
+  setBig('fu-total',fmt(spanAmt+expAmt),'c');
+  set('fu-spanamt',fmt(spanAmt));
+  set('fu-expamt',fmt(expAmt));
+  set('fu-cv',fmt(val),'c');
+}
+
+// ─── PORTFOLIO ALLOCATOR ─────────────────────────────
+let paChartInst=null;
+function calcPortfolio(){
+  const cap=parseFloat(document.getElementById('pa-cap').value)||0;
+  const risk=document.getElementById('pa-risk').value;
+  if(!cap){alert('Enter capital.');return;}
+  const alloc={
+    conservative:{equity:30,debt:50,gold:10,fd:10},
+    moderate:{equity:60,debt:25,gold:10,fd:5},
+    aggressive:{equity:80,debt:10,gold:5,fd:5}
+  }[risk];
+  const items=Object.entries(alloc);
+  const colors=['#00d4ff','#9b6dff','#ffc846','#05f0a0'];
+  document.getElementById('pa-results').innerHTML=items.map(([k,v],i)=>`
+    <div class="r-row"><span class="r-lbl" style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:2px;background:${colors[i]};display:inline-block"></span>${k.charAt(0).toUpperCase()+k.slice(1)}</span>
+    <span class="r-val c">${fmt(cap*v/100)} (${v}%)</span></div>`).join('');
+  if(paChartInst)paChartInst.destroy();
+  paChartInst=new Chart(document.getElementById('pa-chart'),{
+    type:'doughnut',
+    data:{labels:items.map(([k])=>k),datasets:[{data:items.map(([,v])=>v),backgroundColor:colors,borderWidth:0,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.parsed+'%'}}},cutout:'65%'}
+  });
+}
+
+// ─── LIVE TICKER SIMULATION ───────────────────────────
+function updateTicker(){
+  const niftyBase=22472;const sensexBase=73961;
+  const nd=(Math.random()-0.5)*20;const sd=(Math.random()-0.5)*80;
+  const nv=(niftyBase+nd).toFixed(0);
+  const sv=(sensexBase+sd).toFixed(0);
+  const nel=document.getElementById('nifty-val');
+  const sel=document.getElementById('sensex-val');
+  if(nel)nel.textContent=parseInt(nv).toLocaleString('en-IN');
+  if(sel)sel.textContent=parseInt(sv).toLocaleString('en-IN');
+}
+setInterval(updateTicker,3000);
+
+// ─── MULTI ENTRY GENERIC ─────────────────────────────
+function addEntry(containerId){
+  const c=document.getElementById(containerId);
+  const d=document.createElement('div');
+  d.className='me-block';
+  d.innerHTML=`<div class="me-row">
+    <div class="fg" style="margin:0"><label>Buy Price (₹)</label><input type="number" class="avg-p" placeholder="Price"></div>
+    <div class="fg" style="margin:0"><label>Quantity</label><input type="number" class="avg-q" placeholder="Qty" min="1"></div>
+    <button class="rm-btn" onclick="removeEntry(this,'${containerId}')">✕</button>
+  </div>`;
+  c.appendChild(d);
+}
+function removeEntry(btn,cid){
+  const c=document.getElementById(cid);
+  if(c.children.length>1)btn.closest('.me-block').remove();
+}
+</script>
+</body>
+</html>

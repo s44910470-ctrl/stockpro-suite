@@ -1,27 +1,25 @@
-# Personal Trade Journal
+# OTC Desk — P2P Profit Intelligence
 
-A responsive personal trading journal for reviewing execution, setups, emotions and performance.
+A personal P2P order book and analytics dashboard.
 
 ## Features
-- Dashboard: net realized P&L (USDT), trade count, win rate, profit factor and expectancy
-- Performance curve and maximum drawdown estimate
-- Add, edit, delete, search and date-filter trades
-- Trade details: side, entry/exit, leverage, closed volume, ROI, duration, strategy, timeframe, SL, TP, planned risk and fees
-- Six-point pre-trade checklist
-- Emotion and mistake tracking
-- Analytics by symbol and execution-quality insights
-- Daily journal: what went well, improvements, market bias and next-session focus
-- JSON backup import/export
-- Responsive mobile and desktop design
-- No database, server-side account or external market-data API
+- Buy/sell order ledger with date, time, amount, rate, USDT quantity, counterparty, order ID, status, fees, payment method, UTR/reference and notes
+- Dashboard for buy turnover, sell turnover, total turnover, FIFO realized P&L, cashflow difference and open inventory
+- FIFO buy-lot cost basis matching for sell orders
+- Opening inventory settings for USDT held before the visible order history
+- Average buy/sell rates, daily turnover, matched/unmatched sell quantities and FIFO matching ledger
+- Search and date/side filters
+- Add, edit and delete orders
+- JSON backup import/export and CSV export
+- Local browser storage; no server-side database or external API
+
+## Initial data
+Six completed Binance P2P orders from the screenshots dated 20 Dec 2026 are preloaded. One buy quantity (₹2,200 at ₹102.87) is partly covered by a floating screen control and is entered as the visible **21.32 USDT**. Verify it against the exchange order details before relying on the calculated FIFO P&L.
+
+The app calculates FIFO cost basis from the entered order amount and quantity. The initial P&L is an estimate and excludes fees that were not shown in the screenshots. If USDT was held before the first recorded buy, enter its quantity and average cost in **Settings**; otherwise some sell quantity may be unmatched. Cashflow difference (sell proceeds minus buy spend) is not the same as profit because inventory may remain.
 
 ## Deploy
-The repository includes `.github/workflows/pages.yml`. GitHub Pages deploys on pushes to `main`. Check the Actions tab for build status.
+GitHub Pages deploys from the workflow in `.github/workflows/pages.yml` after pushes to `main`. Check the Actions tab for deployment status.
 
-## Import personal trades
-The published site intentionally starts with an empty trade list. Open the site, choose **Import trades**, and select your personal JSON backup file. The provided 20 Dec 2026 backup contains three positions transcribed from the supplied Binance position-history screenshot and handwritten notes. It must be kept privately and must not be committed to this public repository.
-
-## Privacy (important)
-This is a public repository and its website source can be read by anyone. Trade records are not embedded in the site source. After you import or add them, the app stores trades and reflections in browser localStorage on that device; it does not send them to a server or sync across devices. Browser localStorage is not encrypted or password-protected. Use a trusted device, export backups regularly, and do not put private trade records, passwords or API keys into this public repository.
-
-The default trading rules and app code are part of the public website source.
+## Privacy
+This repository is public. Do not add private bank details, UTRs, passwords, API keys or personal order screenshots to source files. Orders entered in the app are stored in localStorage on the device/browser and are not sent to GitHub or a server. Browser localStorage is not encrypted or password-protected. Export backups and keep them in a private location.

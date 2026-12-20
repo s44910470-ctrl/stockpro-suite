@@ -14,18 +14,16 @@ A personal P2P order-management and profitability dashboard for tracking fiat/US
 - JSON backup import/export and CSV export
 - Local browser storage only; no server database, credentials or external API
 
-## Import your screenshot orders
-The public site intentionally starts with an empty order book. Download the private JSON backup supplied separately, open the site and use **Import** to load the six completed orders from the Binance P2P screenshots dated 20 Dec 2026.
-
-The quantity on the ₹2,200 BUY at ₹102.87 is partly obscured by a floating phone control; the visible portion reads **21.32 USDT**. Verify it in the exchange order details before relying on P&L.
+## Import your P2P orders
+The public site intentionally starts with an empty order book. Import your private JSON backup after opening the site. Verify any quantities that were obscured in source screenshots before relying on P&L.
 
 ## How P2P profit is calculated
 The dashboard uses chronological FIFO matching: completed BUY orders create inventory lots; each completed SELL consumes the oldest available lots. Buy fees are added to unit cost, while sell fees reduce sale proceeds. A sell quantity without a recorded earlier buy lot is shown as **unmatched** and is excluded from realized P&L until the missing opening inventory and its cost are entered in Settings.
 
-Total turnover is BUY turnover plus SELL turnover. Cashflow is SELL proceeds minus BUY spend. Neither is the same as profit. The visible screenshots leave a potential 1.87 USDT opening-inventory gap before the 21:50 sell, and fee amounts were not visible. Treat realized P&L as provisional until you verify the obscured quantity, add any pre-existing inventory/cost and enter actual fees.
+Total turnover is BUY turnover plus SELL turnover. Cashflow is SELL proceeds minus BUY spend. Neither is the same as profit. Fee values and missing prior inventory affect the final result. Treat displayed P&L as provisional until quantities, opening inventory/cost and actual fees are verified.
 
 ## Deploy
 GitHub Pages is configured through .github/workflows/pages.yml and deploys on pushes to main. Check the Actions tab for deployment status.
 
 ## Privacy
-This repository is public, but its source does not embed your order history. The imported orders are saved in browser localStorage on the device/browser and are not sent to GitHub or a server. Browser localStorage is not encrypted or password-protected. Avoid shared devices, keep JSON backups somewhere private, and do not put bank details, UTRs, passwords, API keys or private order screenshots into the repository.
+This repository is public, but its source does not embed your order history. Imported orders are saved in browser localStorage on the device/browser and are not sent to GitHub or a server. Browser localStorage is not encrypted or password-protected. Avoid shared devices, keep JSON backups somewhere private, and do not put bank details, UTRs, passwords, API keys or private order screenshots into the repository.

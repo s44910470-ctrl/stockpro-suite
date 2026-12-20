@@ -1,21 +1,27 @@
 # Personal Trade Journal
 
-A responsive personal trading journal built as a static website.
+A responsive personal trading journal for reviewing execution, setups, emotions and performance.
 
 ## Features
-- Dashboard: realized P&L, trade count, win rate and average P&L
-- Add, edit, delete, search and filter trades
-- Trade notes, setup, entry/exit prices, leverage and volume
-- Personal trading rules and daily reflection
-- Recent-trade performance chart
-- JSON backup export and import
-- Responsive mobile and desktop layout
-- No server, account system or third-party market API required
+- Dashboard: net realized P&L (USDT), trade count, win rate, profit factor and expectancy
+- Performance curve and maximum drawdown estimate
+- Add, edit, delete, search and date-filter trades
+- Trade details: side, entry/exit, leverage, closed volume, ROI, duration, strategy, timeframe, SL, TP, planned risk and fees
+- Six-point pre-trade checklist
+- Emotion and mistake tracking
+- Analytics by symbol and execution-quality insights
+- Daily journal: what went well, improvements, market bias and next-session focus
+- JSON backup import/export
+- Responsive mobile and desktop design
+- No database, server-side account or external market-data API
 
 ## Deploy
-The repository includes `.github/workflows/pages.yml`. In GitHub, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Then open the **Actions** tab to check the deployment workflow.
+The repository includes `.github/workflows/pages.yml`. GitHub Pages deploys on pushes to `main`. Check the Actions tab for build status.
+
+## Import personal trades
+The published site intentionally starts with an empty trade list. Open the site, choose **Import trades**, and select your personal JSON backup file. The provided 20 Dec 2026 backup contains three positions transcribed from the supplied Binance position-history screenshot and handwritten notes. It must be kept privately and must not be committed to this public repository.
 
 ## Privacy (important)
-This is a public repository and its website source can be read by anyone. For that reason, the published app starts with an empty trade list. Add your trades after opening the site, or import a backup from your device. The app stores trades and reflections in browser localStorage on that device; it does not send them to a server or sync between devices. Local browser storage is not encrypted or password-protected. Do not put private trade records, passwords, API keys or backups into this public repository. Export backups and keep them somewhere private.
+This is a public repository and its website source can be read by anyone. Trade records are not embedded in the site source. After you import or add them, the app stores trades and reflections in browser localStorage on that device; it does not send them to a server or sync across devices. Browser localStorage is not encrypted or password-protected. Use a trusted device, export backups regularly, and do not put private trade records, passwords or API keys into this public repository.
 
-The app's default trading rules are part of the public website source.
+The default trading rules and app code are part of the public website source.

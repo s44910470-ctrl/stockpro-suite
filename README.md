@@ -1,28 +1,38 @@
-# OTC Desk — P2P Profit Intelligence
+# OTC Desk Pro — P2P Profit Intelligence
 
-A personal INR/USDT P2P ledger with separate Digital Rupee (e₹) and UPI payment trackers.
+A local-first INR/USDT trading and cash-management terminal deployed as a static GitHub Pages app.
 
-## Main sections
-- **P2P Order Book:** buy/sell entries, rates, quantity, counterparties, order IDs, timestamps, fees, opening inventory, FIFO cost basis and turnover.
-- **Analytics:** realized P&L on matched inventory, unmatched sell quantities, average rates, spread, daily turnover and counterparty activity.
-- **Digital Rupee (e₹):** wallet credits/debits, loads, transfers, merchant payments, refunds, provider, transaction reference, status, fees and estimated wallet balance.
-- **UPI:** received/paid transfers, QR payments, collect requests, refunds/reversals, UPI ID/VPA, bank/PSP, UTR/RRN, status, fees and net payment flow.
-- **Settings:** opening USDT inventory cost, manual USDT mark price, Digital Rupee opening balance, optional UPI-linked bank opening balance and notes.
-- **Data tools:** add/edit/delete, search and date/status filters, per-ledger CSV export and full JSON backup/restore.
+## Workspace
 
-## Password-free local storage
-There is no password screen or lock button. P2P, Digital Rupee and UPI records are stored in this browser's localStorage as ordinary readable data. They are not encrypted, not uploaded to a server and do not automatically sync across devices. Anyone with access to this browser profile/device can view them. Use a device/browser profile you control and export backups regularly.
+- **Overview:** KPI strip, real execution-rate timeline, rate-range filters, daily FIFO P&L, buy/sell turnover, cashflow pulse, recent executions and ledger health.
+- **P2P Order Book:** add, edit and delete orders; record date/time, side, INR amount, USDT quantity, execution rate, counterparty, order ID, status, fees, payment method, UTR and notes; search and date/side filters; responsive order cards; CSV export and JSON backup/restore.
+- **Analytics:** FIFO matching ledger, daily turnover, counterparty activity, order-quality checks, execution-rate distribution, daily buy/sell rate averages, hourly activity and inventory/P&L bridge.
+- **Digital Rupee (e₹):** manually maintained credits, debits, wallet/provider details, transaction references, fees, status, daily flow and provider breakdown.
+- **UPI:** manually maintained receipts/payments, UPI ID/VPA, bank/PSP, UTR/RRN, fees, status, daily flow and provider breakdown.
+- **Financial overview:** consolidated external inflows/outflows, daily cashflow and account estimates. Classify a payment as **Internal transfer** when moving funds between your own accounts, or **P2P settlement** when its cash leg is already represented in the P2P order book. Those two classifications are excluded from consolidated external flow to reduce double-counting.
+- **Settings:** opening USDT inventory and cost, manual USDT mark rate, starting capital, opening e₹/UPI balances, notes, animation intensity, reduced motion and compact density.
+- **Data tools:** full JSON backup/restore, P2P/e₹/UPI CSV exports and confirmation before destructive clearing.
 
-If an older encrypted OTC Desk vault exists in this browser, the app shows an optional **Restore old records once** action in Settings. Enter the previous vault password only if you choose to migrate those records; after a successful migration the old vault is removed and future use has no password gate. If you skip migration, the old encrypted vault is left in place and the new password-free ledgers can still be used.
+## USDT execution-rate chart
 
-Full JSON backups and CSV exports are plaintext. Keep them private. Do not store UPI PINs, OTPs, passwords, card PINs or other authentication secrets in transaction notes.
+The timeline plots only completed P2P orders with recorded execution rates. Buy and sell executions have separate markers and tooltips with timestamp, side, quantity, INR amount and counterparty. Date windows include 1H, 6H, 24H, 7D, 30D and All; the point-density selector controls how many recent records are drawn. A manual market-rate mark is shown separately and is never presented as an executed trade or live market feed.
 
-## Ledger calculations
-- e₹ estimated wallet balance = opening wallet balance + completed credits − completed debits − recorded fees.
-- UPI net flow = completed receipts − completed payments − recorded fees. Optional linked-account balance adds this net flow to the opening balance.
-- Pending, failed and cancelled transactions are listed but excluded from totals.
-- P2P FIFO realized P&L depends on a complete order history, opening USDT inventory and its average cost, and actual fees. Turnover and sell-minus-buy cashflow are not profit.
-- Digital Rupee and UPI are **record-keeping sections only**. The site does not connect to an RBI e₹ wallet, bank, UPI network or payment provider and cannot initiate, receive, verify or reverse payments. Verify every transaction against official wallet/bank statements.
+## Accounting notes
+
+- Completed buy and sell orders are matched FIFO by order date/time.
+- Buy fees increase lot cost; sell fees reduce matched sale proceeds.
+- Realized P&L covers only the quantity matched to a recorded buy lot or verified opening inventory.
+- Unrealized inventory P&L is shown only after a manual mark rate is entered.
+- Turnover and cashflow are not profit. Missing fee data and unmatched sell quantities are flagged.
+- e₹ and UPI are personal record-keeping ledgers only. No RBI wallet, bank, UPI network or payment-provider integration is implemented; the app cannot initiate, receive, verify or reverse payments.
+- A UPI PIN, OTP or payment authentication secret must never be entered or stored here.
+
+## Storage and privacy
+
+The app has no login, password gate or cloud database. Records are stored on the current browser/device. A combined local state snapshot is written alongside compatible legacy storage keys, and older records stored by earlier versions are loaded as a fallback. The application does not sync records across devices or upload private transactions to GitHub.
+
+Browser data can be lost when site data is cleared, the browser profile is reset, or the device is changed. Export the JSON backup regularly and keep it private; JSON/CSV exports are plaintext. Anyone with access to the same browser profile can view local records.
 
 ## Deployment
-GitHub Pages deploys the static dashboard from .github/workflows/pages.yml after pushes to main. No server-side database or payment API is used.
+
+The repository is a static HTML/CSS/JavaScript project. GitHub Actions deploys the site to GitHub Pages after pushes to `main` and on manual workflow dispatch. There is no paid API or server-side payment dependency.

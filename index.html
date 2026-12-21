@@ -450,7 +450,7 @@ $('exportCsv').onclick=()=>{let keys=['date','time','side','amount','rate','qty'
 $('importBtn').onclick=()=>$('file').click();
 
 function importedRecordKey(record,kind){
- const v=key=>String(record?.[key]??'').trim().toLowerCase().replace(/,/g,'');
+ const v=key=>{const raw=String(record?.[key]??'').trim().toLowerCase();if(['amount','rate','qty','fee'].includes(key)&&raw!==''&&Number.isFinite(Number(raw)))return String(Number(raw));return raw};
  const has=keys=>keys.every(key=>v(key)!=='');
  if(kind==='orders'){
   if(v('orderId'))return'order:'+v('orderId');
@@ -459,7 +459,7 @@ function importedRecordKey(record,kind){
   if(v('id'))return'id:'+v('id');
   return'';
  }
- if(v('reference'))return'ref:'+v('reference')+'|'+v('date')+'|'+v('amount')+'|'+v('direction');
+ if(v('reference'))return'ref:'+v('reference');
  const fields=['date','time','direction','amount','type','counterparty','provider'];
  if(has(fields))return'payment-fp:'+fields.map(v).join('|')+'|'+v('handle');
  if(v('id'))return'id:'+v('id');

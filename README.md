@@ -1,27 +1,28 @@
 # OTC Desk — P2P Profit Intelligence
 
-A client-side P2P order ledger and analytics dashboard for INR/USDT activity.
+A personal INR/USDT P2P ledger with separate Digital Rupee (e₹) and UPI payment trackers.
 
-## Features
-- Buy/sell order ledger with timestamps, amounts, rates, quantities, order IDs, counterparties, statuses, fees, payment methods, references and notes
-- Buy turnover, sell turnover, total turnover and cashflow calculations
-- FIFO realized profit, unmatched sell quantities and opening-inventory cost basis
-- Manual USDT mark price, inventory valuation and estimated unrealized P&L
-- Average buy/sell rates, spread, daily turnover, counterparty activity and order-quality checks
-- Search, filters, add/edit/delete, CSV export and encrypted vault backup
+## Main sections
+- **P2P Order Book:** buy/sell entries, rates, quantity, counterparties, order IDs, timestamps, fees, opening inventory, FIFO cost basis and turnover.
+- **Analytics:** realized P&L on matched inventory, unmatched sell quantities, average rates, spread, daily turnover and counterparty activity.
+- **Digital Rupee (e₹):** wallet credits/debits, loads, transfers, merchant payments, refunds, provider, transaction reference, status, fees and estimated wallet balance.
+- **UPI:** received/paid transfers, QR payments, collect requests, refunds/reversals, UPI ID/VPA, bank/PSP, UTR/RRN, status, fees and net payment flow.
+- **Settings:** opening USDT inventory cost, manual USDT mark price, Digital Rupee opening balance, optional UPI-linked bank opening balance and notes.
+- **Data tools:** add/edit/delete, search and date/status filters, per-ledger CSV export and full JSON backup/restore.
 
-## Local password vault
-The app requires a password before showing P2P details. Trade records, settings and notes are encrypted in the browser using AES-GCM with a password-derived key (PBKDF2-SHA-256, 310,000 iterations). The password is not sent to a server or stored by the app. The vault is stored as ciphertext in this browser's localStorage and automatically locks after three minutes of inactivity.
+## Password-free local storage
+There is no password screen or lock button. P2P, Digital Rupee and UPI records are stored in this browser's localStorage as ordinary readable data. They are not encrypted, not uploaded to a server and do not automatically sync across devices. Anyone with access to this browser profile/device can view them. Use a device/browser profile you control and export backups regularly.
 
-Existing browser records from the previous app version are migrated into the encrypted vault on first-time setup, then the old unencrypted localStorage keys are removed. If the browser has no saved orders, import the private JSON backup after creating your password.
+If an older encrypted OTC Desk vault exists in this browser, the app shows an optional **Restore old records once** action in Settings. Enter the previous vault password only if you choose to migrate those records; after a successful migration the old vault is removed and future use has no password gate. If you skip migration, the old encrypted vault is left in place and the new password-free ledgers can still be used.
 
-**Important:** A forgotten password cannot be reset and the encrypted vault cannot be recovered without it. Save the encrypted backup somewhere private. CSV exports and imported order JSON files are plaintext and must be kept private. Browser storage is local to that device/browser; it does not sync to other devices.
+Full JSON backups and CSV exports are plaintext. Keep them private. Do not store UPI PINs, OTPs, passwords, card PINs or other authentication secrets in transaction notes.
 
-## Public repository and history
-The current website source does not embed your P2P order records. The repository itself is public, however, and earlier commits from previous versions may still contain older source snapshots. Password encryption protects the current browser-stored vault; it does not retroactively erase information from Git history. Treat any details that appeared in earlier public commits as previously exposed. Use a new clean repository and rotate any sensitive identifiers if past exposure is unacceptable.
-
-## P2P accounting notes
-FIFO profit depends on complete order history, opening inventory quantity and average cost, and actual fees. Turnover or sell-minus-buy cashflow is not profit. Verify order data and fee values against your exchange and bank records before using results for tax or financial reporting.
+## Ledger calculations
+- e₹ estimated wallet balance = opening wallet balance + completed credits − completed debits − recorded fees.
+- UPI net flow = completed receipts − completed payments − recorded fees. Optional linked-account balance adds this net flow to the opening balance.
+- Pending, failed and cancelled transactions are listed but excluded from totals.
+- P2P FIFO realized P&L depends on a complete order history, opening USDT inventory and its average cost, and actual fees. Turnover and sell-minus-buy cashflow are not profit.
+- Digital Rupee and UPI are **record-keeping sections only**. The site does not connect to an RBI e₹ wallet, bank, UPI network or payment provider and cannot initiate, receive, verify or reverse payments. Verify every transaction against official wallet/bank statements.
 
 ## Deployment
-GitHub Pages deploys the static dashboard using the workflow at .github/workflows/pages.yml on pushes to main. No server-side database, account system or market-data API is used.
+GitHub Pages deploys the static dashboard from .github/workflows/pages.yml after pushes to main. No server-side database or payment API is used.

@@ -4,15 +4,17 @@ A local-first INR/USDT trading and cash-management terminal deployed as a static
 
 ## Workspace
 
+The current interface uses a refined institutional visual system with **Midnight**, **Graphite**, and **Classic Light** presets, saved workspace preferences, responsive order cards, keyboard-visible focus states and reduced-motion support.
+
 - **Overview:** KPI strip, real execution-rate timeline, rate-range filters, daily FIFO P&L, buy/sell turnover, cashflow pulse, recent executions and ledger health.
-- **P2P Order Book:** add, edit and delete orders; record date/time, side, INR amount, USDT quantity, execution rate, counterparty, order ID, status, fees, payment method (Digital Rupees, PhonePe, Paytm or GPay), UTR and notes; search and date/side filters; responsive order cards; CSV export and JSON backup/restore.
+- **P2P Order Book:** add, edit and delete orders; record date/time (including seconds), side, INR amount, USDT quantity, execution rate, counterparty, order ID, status, fees, payment method (Digital Rupees, PhonePe, Paytm or GPay), UTR and notes; search and date/side filters; responsive order cards; CSV export and JSON backup/restore. New entries validate positive amounts, rates and quantities, non-negative fees, selected payment method and duplicate Order IDs.
 - **Payment-method cashflow:** separate completed BUY cash paid and SELL cash received, fee-adjusted net movement, and order counts for Digital Rupees, PhonePe, Paytm and GPay. Older or unclassified methods are shown in an Other / unassigned bucket. The breakdown is calculated from the P2P order book.
 - **Analytics:** FIFO matching ledger, daily turnover, counterparty activity, order-quality checks, execution-rate distribution, daily buy/sell rate averages, hourly activity and inventory/P&L bridge.
 - **Digital Rupee (e₹):** manually maintained credits, debits, wallet/provider details, transaction references, fees, status, daily flow and provider breakdown.
 - **UPI:** manually maintained receipts/payments, UPI ID/VPA, bank/PSP, UTR/RRN, fees, status, daily flow and provider breakdown.
 - **Financial overview:** consolidated external inflows/outflows, daily cashflow and account estimates. Classify a payment as **Internal transfer** when moving funds between your own accounts, or **P2P settlement** when its cash leg is already represented in the P2P order book. Those two classifications are excluded from consolidated external flow to reduce double-counting.
 - **Settings:** opening USDT inventory and cost, manual USDT mark rate, starting capital, opening e₹/UPI balances, notes, animation intensity, reduced motion and compact density.
-- **Data tools:** full JSON backup/restore, P2P/e₹/UPI CSV exports and confirmation before destructive clearing. JSON imports merge into existing ledgers, skip duplicate orders using order IDs (or a fallback identity), preserve current settings and notes, and never replace existing records.
+- **Data tools:** full JSON backup/restore, P2P/e₹/UPI CSV exports and confirmation before destructive clearing. JSON imports merge into existing ledgers, skip duplicate orders using order IDs or stable trade fingerprints, skip duplicate payment references/fingerprints, preserve current settings and append imported notes, and never replace existing records. Failed saves/deletes restore the in-memory ledger rather than leaving an unsaved change on screen.
 
 ## USDT execution-rate chart
 

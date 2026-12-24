@@ -2,6 +2,19 @@
 
 A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages app.
 
+## Trading totals and transaction details
+
+The Trading Summary shows:
+- Total saved transactions and completed transaction count.
+- Completed BUY and SELL counts, gross BUY/SELL turnover, and total USDT bought/sold.
+- Weighted average BUY and SELL execution rates (INR turnover divided by USDT quantity).
+- Total BUY + SELL fees, BUY cash paid including fees, SELL cash received after fees, and net cashflow.
+- Pending, cancelled and other-status counts.
+- A date-wise ledger with all saved transaction counts plus completed-only BUY/SELL quantities, INR amounts, fees, net cashflow and FIFO realized P&L.
+- CSV export of the full trade history.
+
+Financial totals exclude pending and cancelled trades. The total saved transaction count includes every status. Daily realized P&L is grouped by SELL date and reconciles to headline realized FIFO P&L.
+
 ## Daily profit and loss
 
 - Completed SELL trades are grouped by their trade date.

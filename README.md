@@ -2,6 +2,14 @@
 
 A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages app.
 
+## Daily profit and loss
+
+- Completed SELL trades are grouped by their trade date.
+- Daily realized P&L uses the same FIFO cost basis and fee handling as the headline realized P&L.
+- The daily view shows sell count, matched USDT, unmatched USDT, FIFO cost, net proceeds and realized P&L.
+- A compact bar chart, profitable-day/loss-day counts and best day are included.
+- The sum of daily realized P&L matches total realized FIFO P&L. Unmatched SELL quantity is disclosed separately and is not assigned a fabricated cost.
+
 ## What it does
 
 - Choose **BUY USDT** or **SELL USDT**.

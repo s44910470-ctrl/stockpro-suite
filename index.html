@@ -77,9 +77,9 @@ body.theme-light .status-chip{background:#f7fafc;color:#52697d;border-color:#d5e
  <div class="summary-grid" id="summaryGrid"></div>
  <div class="status-line" id="statusBreakdown"></div>
  <div class="summary-table-wrap"><div class="summary-subhead"><div><h3>Day-wise transaction details</h3><p>BUY + SELL activity, total turnover, fees and daily realized P&amp;L.</p></div><span class="count" id="summaryDays">0 DAYS</span></div>
-  <div class="summary-scroll"><table><thead><tr><th>DATE</th><th>TRADES</th><th>BUY / SELL</th><th>BUY INR</th><th>SELL INR</th><th>BOUGHT USDT</th><th>SOLD USDT</th><th>FEES</th><th>NET CASHFLOW</th><th>REALIZED P&amp;L</th></tr></thead><tbody id="summaryDailyRows"></tbody></table></div>
+  <div class="summary-scroll"><table><thead><tr><th>DATE</th><th>ALL TRADES</th><th>COMPLETED</th><th>BUY / SELL</th><th>BUY INR</th><th>SELL INR</th><th>BOUGHT USDT</th><th>SOLD USDT</th><th>FEES</th><th>NET CASHFLOW</th><th>REALIZED P&amp;L</th></tr></thead><tbody id="summaryDailyRows"></tbody></table></div>
  </div>
- <p class="hint summary-note">Financial totals use Completed trades only. Total transaction count also includes pending, cancelled and other statuses. Net cashflow = sell proceeds after SELL fees − buy spend including BUY fees. Realized P&amp;L uses FIFO and is shown separately from cashflow.</p>
+ <p class="hint summary-note">The total transaction count and ALL TRADES column include every saved status. Turnover, quantities, fees, net cashflow and realized P&amp;L use Completed trades only. Pending/cancelled trades remain visible in the transaction counts but do not affect completed financial totals. Net cashflow = sell proceeds after SELL fees − buy spend including BUY fees. Realized P&amp;L uses FIFO and is shown separately from cashflow.</p>
 </section>
 <main class="grid">
 <section class="panel"><div class="head"><div><h2 id="formTitle">Add P2P trade</h2><p>USDT quantity = INR amount ÷ rate.</p></div><span class="count">NEW TRADE</span></div>
@@ -199,18 +199,22 @@ function renderTradingSummary(f){
  ];
  $('summaryGrid').innerHTML=metrics.map((x,i)=>'<article class="summary-stat"><small>'+x[0]+'</small><b class="'+(i===7?(net>=0?'green':'red'):'')+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
  $('summaryStatus').textContent=completed.length+' COMPLETED';
- $('statusBreakdown').innerHTML='<span class="status-chip">BUY avg rate: '+(avgBuy?money(avgBuy):'—')+'</span><span class="status-chip">SELL avg rate: '+(avgSell?money(avgSell):'—')+'</span><span class="status-chip">Gross turnover: '+money(turnover)+'</span><span class="status-chip">BUY spend incl. fees: '+money(buySpend)+'</span><span class="status-chip">SELL received after fees: '+money(sellReceived)+'</span><span class="status-chip">Pending: '+countStatus('pending')+'</span><span class="status-chip">Cancelled: '+countStatus('cancelled')+'</span><span class="status-chip">FIFO realized P&amp;L: <b class="'+(f.realized>=0?'green':'red')+'">'+money(f.realized)+'</b></span>';
+ const pendingCount=countStatus('pending'),cancelledCount=countStatus('cancelled'),otherCount=Math.max(0,trades.length-completed.length-pendingCount-cancelledCount);
+ $('statusBreakdown').innerHTML='<span class="status-chip">BUY avg rate: '+(avgBuy?money(avgBuy):'—')+'</span><span class="status-chip">SELL avg rate: '+(avgSell?money(avgSell):'—')+'</span><span class="status-chip">Gross turnover: '+money(turnover)+'</span><span class="status-chip">BUY spend incl. fees: '+money(buySpend)+'</span><span class="status-chip">SELL received after fees: '+money(sellReceived)+'</span><span class="status-chip">Pending: '+pendingCount+'</span><span class="status-chip">Cancelled: '+cancelledCount+'</span><span class="status-chip">Other statuses: '+otherCount+'</span><span class="status-chip">FIFO realized P&amp;L: <b class="'+(f.realized>=0?'green':'red')+'">'+money(f.realized)+'</b></span>';
  const days={};
- completed.forEach(t=>{
-  const date=t.date||'Unknown date',d=days[date]||{date,count:0,buys:0,sells:0,buyINR:0,sellINR:0,buyQty:0,sellQty:0,fees:0,net:0,pnl:0};
-  d.count++;d.fees+=n(t.fee);
-  if(t.side==='BUY'){d.buys++;d.buyINR+=n(t.amount);d.buyQty+=n(t.qty);d.net-=n(t.amount)+n(t.fee)}
-  else{d.sells++;d.sellINR+=n(t.amount);d.sellQty+=n(t.qty);d.net+=n(t.amount)-n(t.fee);d.pnl+=f.sales[t.id]?.pnl||0}
+ trades.forEach(t=>{
+  const date=t.date||'Unknown date',d=days[date]||{date,allCount:0,completed:0,buys:0,sells:0,buyINR:0,sellINR:0,buyQty:0,sellQty:0,fees:0,net:0,pnl:0};
+  d.allCount++;
+  if(t.status==='Completed'){
+   d.completed++;d.fees+=n(t.fee);
+   if(t.side==='BUY'){d.buys++;d.buyINR+=n(t.amount);d.buyQty+=n(t.qty);d.net-=n(t.amount)+n(t.fee)}
+   else{d.sells++;d.sellINR+=n(t.amount);d.sellQty+=n(t.qty);d.net+=n(t.amount)-n(t.fee);d.pnl+=f.sales[t.id]?.pnl||0}
+  }
   days[date]=d;
  });
  const rows=Object.values(days).sort((a,b)=>b.date.localeCompare(a.date));
  $('summaryDays').textContent=rows.length+' DAYS';
- $('summaryDailyRows').innerHTML=rows.map(d=>'<tr><td>'+esc(d.date)+'</td><td>'+d.count+'</td><td>'+d.buys+' / '+d.sells+'</td><td>'+money(d.buyINR)+'</td><td>'+money(d.sellINR)+'</td><td>'+qty(d.buyQty)+'</td><td>'+qty(d.sellQty)+'</td><td>'+money(d.fees)+'</td><td class="'+(d.net>=0?'green':'red')+'">'+money(d.net)+'</td><td class="'+(d.pnl>=0?'green':'red')+'">'+money(d.pnl)+'</td></tr>').join('')||'<tr><td colspan="10">No completed transactions yet.</td></tr>';
+ $('summaryDailyRows').innerHTML=rows.map(d=>'<tr><td>'+esc(d.date)+'</td><td>'+d.allCount+'</td><td>'+d.completed+'</td><td>'+d.buys+' / '+d.sells+'</td><td>'+money(d.buyINR)+'</td><td>'+money(d.sellINR)+'</td><td>'+qty(d.buyQty)+'</td><td>'+qty(d.sellQty)+'</td><td>'+money(d.fees)+'</td><td class="'+(d.net>=0?'green':'red')+'">'+money(d.net)+'</td><td class="'+(d.pnl>=0?'green':'red')+'">'+money(d.pnl)+'</td></tr>').join('')||'<tr><td colspan="11">No transactions yet.</td></tr>';
 }
 function buyersSellers(buyCount,sellCount){return buyCount+' BUY · '+sellCount+' SELL'}
 function render(){

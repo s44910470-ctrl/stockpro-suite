@@ -75,10 +75,11 @@ function load(){
  prefs=simple?{openingQty:n(simple.prefs?.openingQty),openingRate:n(simple.prefs?.openingRate),markRate:n(simple.prefs?.markRate)}:{openingQty:n(settings.openingQty),openingRate:n(settings.openingRate),markRate:n(settings.marketRate)};
 }
 function save(){
- const snap={version:1,savedAt:new Date().toISOString(),trades,prefs};localStorage.setItem(STATE,JSON.stringify(snap));
- const old=read(LEGACY,{}),orders=trades.map(t=>({id:t.id,date:t.date,time:t.time,side:t.side,amount:t.amount,rate:t.rate,qty:t.qty,fee:t.fee,status:t.status,orderId:t.reference,method:'',trader:'',utr:'',note:''}));
+ const snap={version:1,savedAt:new Date().toISOString(),trades,prefs},old=read(LEGACY,{}),orders=trades.map(t=>({id:t.id,date:t.date,time:t.time,side:t.side,amount:t.amount,rate:t.rate,qty:t.qty,fee:t.fee,status:t.status,orderId:t.reference,method:'',trader:'',utr:'',note:''}));
  const full={...(old&&typeof old==='object'?old:{}),version:5,savedAt:snap.savedAt,orders,settings:{...(old?.settings||{}),openingQty:prefs.openingQty,openingRate:prefs.openingRate,marketRate:prefs.markRate}};
- localStorage.setItem(LEGACY,JSON.stringify(full));localStorage.setItem(P2P,JSON.stringify(orders));
+ const writes=[[STATE,JSON.stringify(snap)],[LEGACY,JSON.stringify(full)],[P2P,JSON.stringify(orders)]],before=writes.map(([key])=>{try{return localStorage.getItem(key)}catch{return null}}),done=[];
+ try{for(let i=0;i<writes.length;i++){localStorage.setItem(writes[i][0],writes[i][1]);done.push(i)}}
+ catch(error){for(const i of done.reverse()){try{if(before[i]===null)localStorage.removeItem(writes[i][0]);else localStorage.setItem(writes[i][0],before[i])}catch{}}throw new Error('Could not save to browser storage. Your previous records were kept. '+(error.message||''))}
 }
 function setSide(v){side=v;$('buyBtn').className=v==='BUY'?'active buy':'';$('sellBtn').className=v==='SELL'?'active sell':'';$('saveTrade').textContent=($('editId').value?'Update ':'Add ')+v+' trade'}
 function calcQty(){const amount=n($('amount').value),rate=n($('rate').value);$('qty').textContent=(amount>0&&rate>0?amount/rate:0).toFixed(6)}

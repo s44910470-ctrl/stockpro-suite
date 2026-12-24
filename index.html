@@ -20,6 +20,27 @@ details{margin-top:14px;border-top:1px solid #263d52;padding-top:12px}summary{cu
 @media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.shell{width:calc(100% - 22px);padding:12px 0 35px}.mark{width:37px;height:37px}.brand strong{font-size:12px}.brand small{font-size:8px}.topbar .btn{padding:9px 10px;font-size:10px}.hero{align-items:flex-start;flex-direction:column;gap:10px;padding:22px 0 15px}h1{font-size:29px}.stats{gap:8px}.stat{padding:11px}.value{font-size:19px}.panel{padding:13px}.fields{gap:9px}.table-wrap{display:none}.mobile{display:grid;gap:9px}.trade{padding:12px;border:1px solid #2a4358;border-radius:10px;background:linear-gradient(145deg,#14283b,#0d1b2a)}.trade-top,.trade-foot{display:flex;justify-content:space-between;align-items:center;gap:9px}.trade-top{margin-bottom:10px;font-size:10px}.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.trade-cell{padding:8px;border:1px solid #263e53;border-radius:8px;background:#0b1927}.trade-cell small{display:block;color:#8399ac;font-size:8px;margin-bottom:4px}.trade-cell b{font-size:11px;font-variant-numeric:tabular-nums}.trade-foot{margin-top:9px;color:#91a7b9;font-size:9px}.trade-foot b{color:#eaf1f7;font-size:10px}.small{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.daily-panel{margin-top:14px}
+.daily-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:15px}
+.daily-stat{min-width:0;padding:11px 12px;border:1px solid #293f54;border-radius:9px;background:#0d1b2a}
+.daily-stat small{display:block;color:#8da3b5;font-size:8px;font-weight:850;letter-spacing:.7px}
+.daily-stat b{display:block;margin-top:7px;font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.daily-stat .daily-sub{margin-top:4px;font-size:8px;font-weight:600;letter-spacing:0}
+.daily-chart{display:grid;gap:9px;padding:13px 12px;border:1px solid #253c51;border-radius:10px;background:#0a1724;margin-bottom:14px}
+.daily-bar-row{display:grid;grid-template-columns:105px minmax(80px,1fr) 105px;align-items:center;gap:10px}
+.daily-date{font-size:9px;color:#9bb0c0;white-space:nowrap}
+.daily-track{position:relative;height:13px;border-radius:99px;background:#15283a;overflow:hidden}
+.daily-track:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8295a5aa}
+.daily-fill{position:absolute;top:2px;bottom:2px;border-radius:99px}
+.daily-fill.positive{left:50%;background:linear-gradient(90deg,#177b64,#45d6aa)}
+.daily-fill.negative{right:50%;background:linear-gradient(270deg,#9c4055,#f07888)}
+.daily-bar-row>b{text-align:right;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.daily-table{overflow:auto;border:1px solid #263d52;border-radius:9px}
+.daily-table table{min-width:760px}
+.daily-table th{font-size:8px}.daily-table td{font-size:9px}
+.daily-hint{margin-top:10px}
+@media(max-width:600px){.daily-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-stat{padding:10px}.daily-stat b{font-size:15px}.daily-bar-row{grid-template-columns:76px minmax(55px,1fr) 80px;gap:6px}.daily-date{font-size:8px}.daily-bar-row>b{font-size:9px}.daily-chart{padding:10px 8px}.daily-table table{min-width:680px}}
 </style></head>
 <body><div class="shell">
 <header class="topbar"><div class="brand"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P PROFIT CALCULATOR</small></div></div><button class="btn" id="backupBtn" type="button">Export backup</button></header>
@@ -55,6 +76,12 @@ details{margin-top:14px;border-top:1px solid #263d52;padding-top:12px}summary{cu
 <div class="field"><label for="openingRate">Average cost (₹ / USDT)</label><input id="openingRate" type="number" min="0" step="0.000001" placeholder="0.00"></div></div>
 <p class="hint">Enter this only for USDT you owned before adding trades to the calculator.</p><div class="actions"><button class="btn" id="saveInventory" type="button">Save starting inventory</button></div></details>
 </section></main>
+<section class="panel daily-panel"><div class="head"><div><h2>Daily profit / loss</h2><p>Realized P&amp;L grouped by the date of each SELL trade · FIFO fees included.</p></div><span class="count" id="dailyPeriodCount">0 SELL DAYS</span></div>
+<div class="daily-highlights" id="dailyHighlights"></div>
+<div class="daily-chart" id="dailyChart"><div class="empty">Completed SELL trades will appear here.</div></div>
+<div class="daily-table"><table><thead><tr><th>DATE</th><th>SELL ORDERS</th><th>MATCHED USDT</th><th>UNMATCHED USDT</th><th>FIFO COST</th><th>NET PROCEEDS</th><th>DAILY P&amp;L</th></tr></thead><tbody id="dailyRows"></tbody></table></div>
+<div class="hint daily-hint">Daily P&amp;L is realized only on matched SELL quantity. Unmatched SELL quantity is shown separately and is not assigned an estimated cost.</div>
+</section>
 <section class="panel history"><div class="head"><div><h2>Trade history</h2><p>Edit or delete a trade to recalculate FIFO P&amp;L.</p></div><span class="count" id="tradeCount">0 TRADES</span></div>
 <div class="table-wrap"><table><thead><tr><th>DATE / TIME</th><th>TYPE</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>FIFO P&amp;L</th><th>ACTION</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
 <div class="mobile" id="mobileTrades"></div><div class="empty" id="emptyState">No trades yet. Add your first BUY or SELL above.</div></section>
@@ -89,13 +116,42 @@ function fifo(){
  let realized=0,matched=0,unmatched=0;const sales={};
  for(const t of completed){if(t.side==='BUY'){lots.push({qty:t.qty,unit:(t.amount+t.fee)/Math.max(t.qty,1e-12)});continue}
   let need=t.qty,cost=0,done=0;while(need>1e-9&&lots.length){const lot=lots[0],take=Math.min(need,lot.qty);cost+=take*lot.unit;lot.qty-=take;need-=take;done+=take;if(lot.qty<=1e-9)lots.shift()}
-  const proceeds=(t.amount-t.fee)*(done/Math.max(t.qty,1e-12)),pnl=proceeds-cost;realized+=pnl;matched+=done;unmatched+=need;sales[t.id]={pnl,matched:done,unmatched:need};
+  const proceeds=(t.amount-t.fee)*(done/Math.max(t.qty,1e-12)),pnl=proceeds-cost;realized+=pnl;matched+=done;unmatched+=need;sales[t.id]={pnl,matched:done,unmatched:need,cost,proceeds};
  }
  const inventory=lots.reduce((a,l)=>a+l.qty,0),cost=lots.reduce((a,l)=>a+l.qty*l.unit,0),unrealized=prefs.markRate>0?inventory*prefs.markRate-cost:null;
  return{realized,matched,unmatched,inventory,cost,avg:inventory?cost/inventory:0,unrealized,total:unrealized===null?null:realized+unrealized,sales};
 }
+function renderDailyPnl(f){
+ const groups={};
+ for(const t of trades){
+  if(t.status!=='Completed'||t.side!=='SELL')continue;
+  const sale=f.sales[t.id];if(!sale)continue;
+  const date=t.date||'Unknown date';
+  const day=groups[date]||{date,count:0,matched:0,unmatched:0,cost:0,proceeds:0,pnl:0};
+  day.count++;day.matched+=sale.matched;day.unmatched+=sale.unmatched;day.cost+=sale.cost;day.proceeds+=sale.proceeds;day.pnl+=sale.pnl;groups[date]=day;
+ }
+ const days=Object.values(groups).sort((a,b)=>b.date.localeCompare(a.date));
+ const profitable=days.filter(d=>d.pnl>0.005).length,losing=days.filter(d=>d.pnl< -0.005).length;
+ const best=days.slice().sort((a,b)=>b.pnl-a.pnl)[0];
+ $('dailyPeriodCount').textContent=days.length+' SELL DAYS';
+ $('dailyHighlights').innerHTML=[
+  '<div class="daily-stat"><small>TOTAL REALIZED P&amp;L</small><b class="'+(f.realized>=0?'green':'red')+'">'+money(f.realized)+'</b></div>',
+  '<div class="daily-stat"><small>PROFITABLE DAYS</small><b class="green">'+profitable+'</b></div>',
+  '<div class="daily-stat"><small>LOSS DAYS</small><b class="red">'+losing+'</b></div>',
+  '<div class="daily-stat"><small>BEST DAY</small><b class="'+(best&&best.pnl>=0?'green':'red')+'">'+(best?money(best.pnl):'—')+'</b><small class="daily-sub">'+(best?esc(best.date):'No SELL trades yet')+'</small></div>'
+ ].join('');
+ const chartDays=days.slice(0,14).reverse(),maxAbs=Math.max(1,...chartDays.map(d=>Math.abs(d.pnl)));
+ $('dailyChart').innerHTML=chartDays.length?chartDays.map(d=>{
+  const pct=Math.max(1,Math.abs(d.pnl)/maxAbs*100),positive=d.pnl>=0;
+  return '<div class="daily-bar-row"><span class="daily-date">'+esc(d.date)+'</span><div class="daily-track"><i class="daily-fill '+(positive?'positive':'negative')+'" style="--w:'+pct.toFixed(2)+'%"></i></div><b class="'+(positive?'green':'red')+'">'+money(d.pnl)+'</b></div>';
+ }).join(''):'<div class="empty">Completed SELL trades will appear here.</div>';
+ $('dailyRows').innerHTML=days.map(d=>{
+  const partial=d.unmatched>1e-8;
+  return '<tr><td>'+esc(d.date)+'</td><td>'+d.count+'</td><td>'+qty(d.matched)+'</td><td class="'+(partial?'gold':'')+'">'+qty(d.unmatched)+'</td><td>'+money(d.cost)+'</td><td>'+money(d.proceeds)+'</td><td class="'+(d.pnl>=0?'green':'red')+'">'+money(d.pnl)+(partial?' · partial':'')+'</td></tr>';
+ }).join('');
+}
 function render(){
- const f=fifo();$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
+ const f=fifo();renderDailyPnl(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
  $('markRate').value=prefs.markRate||'';$('openingQty').value=prefs.openingQty||'';$('openingRate').value=prefs.openingRate||'';$('unrealized').value=f.unrealized===null?'Set a manual rate':money(f.unrealized);$('totalPnl').value=f.total===null?'Realized: '+money(f.realized):money(f.total);
  $('inventoryWarning').hidden=f.unmatched<=1e-8;$('inventoryWarning').textContent=f.unmatched>1e-8?'Warning: '+qty(f.unmatched)+' USDT of SELL quantity has no recorded BUY cost. Enter your starting inventory and average cost if you already owned this USDT.':'';
  const sorted=trades.slice().sort((a,b)=>(b.date+' '+b.time).localeCompare(a.date+' '+a.time));$('tradeCount').textContent=trades.length+' TRADES';

@@ -264,7 +264,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .insight-card::after{content:"";position:absolute;right:-28px;top:-34px;width:95px;height:95px;border-radius:50%;background:radial-gradient(circle,#9d7aff26,transparent 68%);pointer-events:none}
 .insight-card small{display:block;color:#98a9bf;font-size:8px;font-weight:900;letter-spacing:.8px}
 .insight-card b{position:relative;z-index:1;display:block;margin-top:8px;color:#e8eef7;font-size:clamp(15px,1.8vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.insight-card em{display:block;margin-top:5px;color:#758aa5;font-size:9px;font-style:normal}
+.insight-card em{display:block;margin-top:5px;color:#758aa5;font-size:9px;font-style:normal}.insight-card{animation:insightCardIn .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--card-delay,0s)}@keyframes insightCardIn{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .insight-narrative{margin-top:11px;padding:12px 14px;border:1px solid #46527a;border-radius:10px;background:linear-gradient(110deg,#192741,#211c39);color:#b9c6db;font-size:10px;line-height:1.6}
 .insight-narrative strong{color:#ddccff}
 .heatmap-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -274,7 +274,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .heatmap-body{display:flex;gap:7px;align-items:start}
 .heatmap-weekdays{display:grid;grid-template-rows:repeat(7,13px);gap:4px;flex-shrink:0;color:#8095a8;font-size:7px;line-height:13px}
 .heatmap-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px;min-width:max-content}
-.heat-cell{width:13px;height:13px;border-radius:3px;background:#17283a;border:1px solid #ffffff08;transition:transform .18s ease,box-shadow .18s ease}
+.heat-cell{width:13px;height:13px;border-radius:3px;background:#17283a;border:1px solid #ffffff08;transition:transform .18s ease,box-shadow .18s ease}.heat-cell:not(.blank){animation:heatCellIn .42s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--heat-delay,0s)}@keyframes heatCellIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
 .heat-cell.blank{opacity:0;background:transparent;border-color:transparent}
 .heat-cell.lvl-1{background:#174a49}.heat-cell.lvl-2{background:#1b786c}.heat-cell.lvl-3{background:#2cb394}.heat-cell.lvl-4{background:#8de1c6}
 .heat-cell.loss.lvl-1{background:#512a42}.heat-cell.loss.lvl-2{background:#873751}.heat-cell.loss.lvl-3{background:#c34c65}.heat-cell.loss.lvl-4{background:#fa8fa0}
@@ -286,7 +286,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .confetti-bit{position:fixed;top:-14px;left:var(--x);z-index:120;width:var(--w);height:var(--h);border-radius:2px;background:var(--color);pointer-events:none;animation:confettiFall var(--duration) cubic-bezier(.2,.7,.2,1) var(--delay) forwards}
 @keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(var(--spin))}}
 .focus-mode .summary-panel,.focus-mode .daily-panel,.focus-mode .analytics-panel,.focus-mode .insights-panel,.focus-mode .heatmap-panel,.focus-mode .goal-panel{display:none!important}
-.focus-mode .grid{margin-top:20px}
+.focus-mode .grid{margin-top:20px}section[id]{scroll-margin-top:145px}
 @media(hover:hover) and (pointer:fine){
  .insight-card:hover{transform:translateY(-4px);border-color:#8c75c5;box-shadow:0 14px 30px #0004,0 0 20px #9d7aff13}
  .heat-cell:not(.blank):hover{transform:scale(1.45);z-index:2;box-shadow:0 0 0 2px #d8cbff,0 0 14px #9d7aff77}
@@ -605,7 +605,7 @@ function renderTradingInsights(f){
   ['AVERAGE P&L / SELL',avg===null?'—':money(avg),'Across matched SELL results'],
   ['CURRENT RESULT STREAK',streak?(streakSign>0?streak+' wins':' '+streak+' losses'):'—','Consecutive latest non-zero results']
  ];
- $('insightCards').innerHTML=cards.map((x,i)=>'<article class="insight-card"><small>'+x[0]+'</small><b class="'+(i===1&&rate!==null?(rate>=50?'green':'red'):'')+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
+ $('insightCards').innerHTML=cards.map((x,i)=>'<article class="insight-card" style="--card-delay:'+(i*.055)+'s"><small>'+x[0]+'</small><b class="'+(i===1&&rate!==null?(rate>=50?'green':'red'):'')+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
  $('insightNarrative').innerHTML=completedSells.length?'<strong>Performance snapshot:</strong> '+completedSells.length+' matched SELL results produced a '+(rate===null?'not yet available':rate.toFixed(1)+'% win rate')+' and '+(avg===null?'no average yet':money(avg)+' average realized P&amp;L per SELL')+'. Best weekday by recorded results: '+(bestDay?bestDay[0]:'not enough data')+'. These are historical summaries, not predictions.':'Add completed SELL trades to unlock win rate, best/worst trade, weekday patterns and current streak.';
 }
 function renderPnlHeatmap(f){
@@ -621,7 +621,7 @@ function renderPnlHeatmap(f){
   if(date.getDate()===1){const col=Math.floor((offset+i)/7);monthMarks.push('<span style="grid-column:'+(col+1)+'">'+date.toLocaleString('en-IN',{month:'short'})+'</span>')}
   let cls='heat-cell',level=0;
   if(Math.abs(d.pnl)>.005){active++;if(d.pnl>0)profitable++;else losing++;level=Math.max(1,Math.min(4,Math.ceil(Math.abs(d.pnl)/maxAbs*4)));cls+=' lvl-'+level+(d.pnl<0?' loss':'')}
-  cells.push('<i class="'+cls+'" title="'+d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&amp;L')+'" aria-label="'+d.date+' '+money(d.pnl)+'"></i>');
+  cells.push('<i class="'+cls+'" style="--heat-delay:'+(Math.min(i,60)*.003)+'s" title="'+d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&amp;L')+'" aria-label="'+d.date+' '+money(d.pnl)+'"></i>');
  });
  for(let i=0;i<padEnd;i++)cells.push('<i class="heat-cell blank" aria-hidden="true"></i>');
  const months=Math.ceil((offset+days.length+padEnd)/7);
@@ -769,7 +769,7 @@ function backup(){const blob=new Blob([JSON.stringify({format:'otc-p2p-simple-v1
 let motionObserver=null;
 function observeMotion(){
  if(!motionObserver)return;
- const selector='.hero,.stats,.summary-panel,.grid>.panel,.daily-panel,.analytics-panel,.history,.footer,.chart-card,.stat,.summary-stat,.analytics-kpi,.daily-stat';
+ const selector='.hero,.stats,.summary-panel,.grid>.panel,.daily-panel,.analytics-panel,.insights-panel,.heatmap-panel,.history,.footer,.chart-card,.stat,.summary-stat,.analytics-kpi,.daily-stat,.insight-card';
  document.querySelectorAll(selector).forEach(el=>{
   if(el.dataset.motionSeen==='1')return;
   el.dataset.motionSeen='1';el.classList.add('motion-reveal');motionObserver.observe(el);

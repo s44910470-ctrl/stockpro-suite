@@ -23,13 +23,15 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 
 ## Interactive P&L calendar
 
-- The calendar uses a Monday-first, seven-row grid and highlights realized P&L days with separate profit and loss intensity.
-- Switch between 3, 6 and 12 months, move to previous/next ranges, or jump back to today.
-- Select a date to open its transaction-level view: all BUY/SELL records, order ID, status, INR amount, execution rate, USDT quantity, fees, FIFO matched quantity, FIFO cost, net proceeds and realized P&L.
-- Selected-day totals distinguish completed trades from pending/other statuses. Pending/cancelled trades appear in the ledger but do not affect financial totals.
-- Calendar summary chips show active SELL days, profitable/loss days, range realized P&L and lifetime realized P&L.
-- Keyboard navigation works on focused day cells: left/right for day, up/down for week, Home/End for start/end of week.
-- The selected-day ledger can scroll horizontally on small screens; date cells remain keyboard accessible.
+- A contribution-style seven-row Monday-first grid. Green intensities represent profitable realized days; rose/red intensities represent loss days.
+- Switch between 3, 6 and 12 calendar months, move backward/forward through ranges, or jump directly to today.
+- Every date is a keyboard-accessible button. Click a day to select it and reveal a transaction-level breakdown below the calendar.
+- Selected-day metrics include realized FIFO P&L, SELL order count, matched USDT, completed turnover, BUY spend including fees, net SELL receipts, FIFO cost and matched SELL count.
+- The selected-day ledger includes every saved BUY/SELL row and shows time, order ID, status, amount, rate, USDT quantity, fees, matched quantity, FIFO cost, net proceeds and realized P&L.
+- Pending/cancelled/other statuses remain visible in the ledger and are excluded from completed financial totals.
+- Calendar summary chips show active matched-SELL days, profitable days, loss days, flat/no-profit transaction days, selected-range P&L and lifetime realized P&L.
+- Keyboard navigation on focused day cells: left/right moves one day, up/down moves one week, Home/End moves to the start/end of the displayed week.
+- The grid and detailed ledger are horizontally scrollable on narrow screens. Reduced-motion preferences are respected.
 
 ## Trading intelligence and P&L calendar
 

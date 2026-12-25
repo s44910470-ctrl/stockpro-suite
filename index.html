@@ -1395,6 +1395,7 @@ function renderTradeCoach(f){
   ['BIGGEST LOSS',a.worst&&a.worst.pnl<0?money(a.worst.pnl):'No loss recorded',a.worst?esc(a.worst.trade.date)+' · '+esc(a.worst.trade.reference||a.worst.trade.id):'Matched SELL sample'],
   ['PENDING RECORDS',String(a.pending.length),a.oldestPending?a.oldestPending+' days oldest':'Pending excluded from realized P&L'],
   ['LOSING TRADES WITH NOTES',a.notedLosses.length+' / '+a.losses.length,'Notes coverage for negative matched SELLs'],
+  ['TOP LOSS NOTE THEME',a.notePatterns[0]?a.notePatterns[0].label:'No repeated theme',a.notePatterns[0]?a.notePatterns[0].count+' losing notes matched':'Add notes to losing trades'],
   ['OPEN FIFO LOTS',String(a.openLots.length),qty(a.inventory)+' USDT · '+money(a.inventoryCost)+' cost basis']
  ];
  $('coachPatterns').innerHTML=patterns.map(x=>'<article class="coach-pattern"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
@@ -1425,7 +1426,7 @@ function answerTradeQuestion(){
  coachAnswerText=answer;$('coachAnswer').textContent=answer;
 }
 function copyCoachReport(){
- const a=coachAnalysisCache||getCoachAnalysis(fifo()),lines=['OTC DESK · TRADE COACH REPORT','Window: '+(a.range==='all'?'All history':'Last '+a.range+' days'),'Saved records: '+a.rows.length,'Completed: '+a.completed.length,'Matched SELLs: '+a.sellResults.length,'Realized FIFO P&L: '+money(a.realized),'Win rate: '+(a.winRate===null?'n/a':a.winRate.toFixed(2)+'%'),'Profit factor: '+(a.profitFactor===null?'n/a':Number.isFinite(a.profitFactor)?a.profitFactor.toFixed(2):'Infinity'),'Expectancy: '+(a.expectancy===null?'n/a':money(a.expectancy)),'Fees: '+money(a.fees),'Fee / turnover: '+a.feeRatio.toFixed(2)+'%','Max daily drawdown: '+money(a.maxDrawdown),'Unmatched SELL: '+qty(a.unmatchedQty)+' USDT','','SUGGESTIONS',...a.recs.map((r,i)=>(i+1)+'. '+r.title+' — '+r.proof+' Suggested review: '+r.action)];
+ const a=coachAnalysisCache||getCoachAnalysis(fifo()),lines=['OTC DESK · TRADE COACH REPORT','Window: '+(a.range==='all'?'All history':'Last '+a.range+' days'),'Saved records: '+a.rows.length,'Completed: '+a.completed.length,'Matched SELLs: '+a.sellResults.length,'Realized FIFO P&L: '+money(a.realized),'Win rate: '+(a.winRate===null?'n/a':a.winRate.toFixed(2)+'%'),'Profit factor: '+(a.profitFactor===null?'n/a':Number.isFinite(a.profitFactor)?a.profitFactor.toFixed(2):'Infinity'),'Expectancy: '+(a.expectancy===null?'n/a':money(a.expectancy)),'Fees: '+money(a.fees),'Fee / turnover: '+a.feeRatio.toFixed(2)+'%','Max daily drawdown: '+money(a.maxDrawdown),'Unmatched SELL: '+qty(a.unmatchedQty)+' USDT','Losing SELL note coverage: '+a.notedLosses.length+'/'+a.losses.length,'Top losing-note theme: '+(a.notePatterns[0]?a.notePatterns[0].label+' ('+a.notePatterns[0].count+')':'None yet'),'','SUGGESTIONS',...a.recs.map((r,i)=>(i+1)+'. '+r.title+' — '+r.proof+' Suggested review: '+r.action)];
  const text=lines.join('\n');
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>message('Trade Coach report copied.')).catch(()=>fallbackCopy(text));else fallbackCopy(text);
 }

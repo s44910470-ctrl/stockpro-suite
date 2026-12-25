@@ -285,7 +285,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .back-top:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 15px 36px #9b79ff30}
 .confetti-bit{position:fixed;top:-14px;left:var(--x);z-index:120;width:var(--w);height:var(--h);border-radius:2px;background:var(--color);pointer-events:none;animation:confettiFall var(--duration) cubic-bezier(.2,.7,.2,1) var(--delay) forwards}
 @keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(var(--spin))}}
-.focus-mode .summary-panel,.focus-mode .daily-panel,.focus-mode .analytics-panel,.focus-mode .insights-panel,.focus-mode .heatmap-panel,.focus-mode .goal-panel{display:none!important}
+.focus-mode .summary-panel,.focus-mode .today-panel,.focus-mode .daily-panel,.focus-mode .analytics-panel,.focus-mode .insights-panel,.focus-mode .heatmap-panel,.focus-mode .goal-panel{display:none!important}
 .focus-mode .grid{margin-top:20px}section[id]{scroll-margin-top:145px}
 @media(hover:hover) and (pointer:fine){
  .insight-card:hover{transform:translateY(-4px);border-color:#8c75c5;box-shadow:0 14px 30px #0004,0 0 20px #9d7aff13}
@@ -559,7 +559,7 @@ body.theme-light{
  color:#172438
 }
 body.theme-light .topbar,body.theme-light .quick-nav{background:#ffffffdd;border-color:#d9e2ed;box-shadow:0 10px 30px #18304a12}
-body.theme-light .brand strong,body.theme-light .hero h1,body.theme-light .head h2,body.theme-light .today-heading h2{color:#172438}
+body.theme-light .brand strong,body.theme-light .hero h1{background-image:linear-gradient(100deg,#20334d 5%,#7158ad 48%,#167e8a 90%)}body.theme-light .head h2,body.theme-light .today-heading h2{color:#172438}
 body.theme-light .topbar-center,body.theme-light .quick-nav a{color:#52677f}
 body.theme-light .hero .subtitle,body.theme-light .head p,body.theme-light .today-heading p{color:#62778e}
 body.theme-light .panel,body.theme-light .goal-panel,body.theme-light .today-panel,body.theme-light .stat,body.theme-light .chart-card,body.theme-light .insight-card,body.theme-light .summary-stat,body.theme-light .analytics-kpi,body.theme-light .daily-stat{background:linear-gradient(145deg,#fff,#f2f6fb);border-color:#d5deea;box-shadow:0 10px 28px #1936530c}
@@ -810,7 +810,7 @@ function svgLineChart(rows,targetId,key,color,formatter,includeZero=true){
  const x=i=>left+(rows.length===1?plotW/2:i/(rows.length-1)*plotW),y=v=>top+(hi-v)/range*plotH;
  let grid='';for(let i=0;i<=4;i++){const val=hi-(range*i/4),yy=top+plotH*i/4;grid+='<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#294156" stroke-dasharray="3 5"/><text x="'+(left-9)+'" y="'+(yy+3)+'" text-anchor="end" fill="#7f96a9" font-size="10">'+esc(formatter(val))+'</text>'}
  const points=rows.map((r,i)=>x(i)+','+y(n(r[key]))).join(' '),dots=rows.map((r,i)=>'<circle class="chart-dot" cx="'+x(i)+'" cy="'+y(n(r[key]))+'" r="4" fill="'+color+'" stroke="#0c1a28" stroke-width="2" style="animation-delay:'+(i*.035)+'s"><title>'+esc(r.label||r.date)+': '+esc(formatter(r[key]))+'</title></circle>').join('');
- const labels=rows.map((r,i)=>{if(rows.length>9&&i%Math.ceil(rows.length/7)!==0&&i!==rows.length-1)return'';const raw=String(r.label||r.date),tick=raw==='Start'?'Start':raw.slice(5);return'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+esc(tick)+'</text>'}).join('');
+ const labels=rows.map((r,i)=>{if(rows.length>9&&i%Math.ceil(rows.length/7)!==0&&i!==rows.length-1)return'';const raw=String(r.label||r.date),tick=raw==='Start'?'Start':raw==='Period start'?'Period start':raw.slice(5);return'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+esc(tick)+'</text>'}).join('');
  const gradientId='area-'+targetId,baseY=top+plotH,firstX=x(0),lastX=x(rows.length-1),area=firstX+','+baseY+' '+points+' '+lastX+','+baseY;
  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Performance line chart"><defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".48"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(top+plotH)+'" stroke="#41596d"/><polygon class="chart-area" points="'+area+'" fill="url(#'+gradientId+')"/><polyline class="chart-line" points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
 }
@@ -891,7 +891,11 @@ function renderPerformanceAnalytics(f){
  $('capitalGrowthNow').textContent=prefs.startingCapital>0?money(prefs.startingCapital+f.realized)+' current estimate':'Set starting capital';
  $('roiNow').textContent=roi===null?'Set capital':roi.toFixed(2)+'% realized';
  document.querySelectorAll('[data-chart-range]').forEach(b=>b.classList.toggle('active',b.dataset.chartRange===analyticsRange));
- const limit=analyticsRange==='all'?days.length:Math.max(1,Number(analyticsRange)||30),startIndex=Math.max(0,days.length-limit),windowDays=days.slice(startIndex),windowCumulative=cumulative.slice(startIndex),priorCumulative=startIndex>0?cumulative[startIndex-1].cumulative:0;
+ const limit=analyticsRange==='all'?null:Math.max(1,Number(analyticsRange)||30),cutoff=new Date(today()+'T00:00:00');
+ if(limit)cutoff.setDate(cutoff.getDate()-(limit-1));
+ const cutoffDate=limit?[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,'0'),String(cutoff.getDate()).padStart(2,'0')].join('-'):'';
+ const windowDays=analyticsRange==='all'?days:days.filter(d=>d.date>=cutoffDate),windowCumulative=analyticsRange==='all'?cumulative:cumulative.filter(d=>d.date>=cutoffDate);
+ const priorRows=analyticsRange==='all'?[]:cumulative.filter(d=>d.date<cutoffDate),priorCumulative=priorRows.length?priorRows[priorRows.length-1].cumulative:0;
  const capitalBase={date:'Start',label:analyticsRange==='all'?'Start':'Period start',capital:prefs.startingCapital+priorCumulative,cumulative:priorCumulative,roi:prefs.startingCapital>0?priorCumulative/prefs.startingCapital*100:0};
  const capitalSeries=prefs.startingCapital>0?[capitalBase,...windowCumulative]:windowCumulative;
  const pnlSeries=analyticsRange==='all'?windowCumulative:[{date:'Period start',label:'Start',cumulative:priorCumulative},...windowCumulative];
@@ -903,7 +907,7 @@ function renderPerformanceAnalytics(f){
  const monthWindow={};windowDays.forEach(d=>{const key=(d.date||'').slice(0,7)||'Unknown';monthWindow[key]=(monthWindow[key]||0)+d.pnl});
  const visibleMonths=Object.entries(monthWindow).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,pnl])=>({date,label:date,pnl}));
  svgSignedBars(visibleMonths,'monthlyPnlChart','pnl',money);
- $('chartRangeCaption').textContent=analyticsRange==='all'?'All available history':'Last '+analyticsRange+' days · '+windowDays.length+' active trade days';
+ $('chartRangeCaption').textContent=analyticsRange==='all'?'All available history': 'Last '+analyticsRange+' calendar days · '+windowDays.length+' active trade days';
 }
 
 function visibleTrades(){

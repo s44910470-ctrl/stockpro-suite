@@ -218,9 +218,107 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
  .goal-track-fill,.goal-ring,.goal-metric{transition:none!important}
 }
 
+
+/* MEGA MOTION SYSTEM — layered ambient atmosphere, glass surfaces and responsive interactions */
+:root{--neo-violet:#a98cff;--neo-cyan:#62d9e8;--neo-pink:#ef8ac8;--neo-glow:#9c79ff;--cursor-x:50vw;--cursor-y:25vh}
+body{position:relative}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(300px circle at var(--cursor-x) var(--cursor-y),#9d7aff12,transparent 72%);transition:background .12s linear}
+.shell{z-index:2}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:#ffffff0b;transform-origin:left;pointer-events:none}
+.scroll-progress::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#62d9e8,#9d7aff,#ef8ac8);box-shadow:0 0 15px #9d7affaa}
+.ambient-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-orb{position:absolute;width:clamp(180px,28vw,430px);aspect-ratio:1;border-radius:50%;filter:blur(62px);opacity:.12;mix-blend-mode:screen;animation:orbDrift var(--duration,24s) ease-in-out infinite alternate;transform:translate3d(0,0,0)}
+.ambient-orb.one{left:-10%;top:4%;background:#416dff}
+.ambient-orb.two{right:-12%;top:24%;background:#a35cff;--duration:29s}
+.ambient-orb.three{left:34%;bottom:-27%;background:#18b6bd;--duration:34s}
+.ambient-star{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#cbbcff;opacity:0;box-shadow:0 0 9px #a78aff;animation:starFloat var(--duration) ease-in-out var(--delay) infinite}
+@keyframes orbDrift{0%{transform:translate3d(-3%,0,0) scale(.92)}100%{transform:translate3d(5%,-7%,0) scale(1.12)}}
+@keyframes starFloat{0%,100%{opacity:0;transform:translate3d(0,14px,0) scale(.5)}45%{opacity:.65}65%{opacity:.3;transform:translate3d(14px,-25px,0) scale(1.2)}}
+.topbar{position:sticky;top:5px;z-index:40;padding:10px 12px;margin:0 -12px 8px;border:1px solid #ffffff12;border-radius:14px;background:#091522d9;backdrop-filter:blur(20px) saturate(150%);box-shadow:0 12px 34px #0003}
+.quick-nav{position:sticky;top:66px;z-index:39;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:7px;margin:0 0 13px;border:1px solid #ffffff10;border-radius:12px;background:#0b1725d9;backdrop-filter:blur(18px);scrollbar-width:none}
+.quick-nav::-webkit-scrollbar{display:none}
+.quick-label{flex-shrink:0;padding:0 6px;color:#71869d;font-size:8px;font-weight:900;letter-spacing:1.1px}
+.quick-nav a,.quick-nav button{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a8b7c9;text-decoration:none;font-size:9px;font-weight:800;cursor:pointer;transition:all .22s ease}
+.quick-nav a:hover,.quick-nav button:hover,.quick-nav a:focus-visible{border-color:#6d5b9c;background:#251e3d;color:#e4d8ff;transform:translateY(-2px)}
+.quick-nav .focus-toggle{margin-left:auto;border-color:#43516c;background:#172439;color:#b9c9e4}
+.hero h1{background:linear-gradient(100deg,#f0f5fb 5%,#cbbcff 48%,#86dbe7 90%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:titleGradient 9s linear infinite}
+@keyframes titleGradient{to{background-position:200% center}}
+.panel,.stat,.goal-panel,.chart-card,.insights-panel,.heatmap-panel{backdrop-filter:blur(12px) saturate(118%)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:-80% auto -80% -40%;width:28%;background:linear-gradient(90deg,transparent,#ffffff63,transparent);transform:translateX(-180%) rotate(18deg);transition:transform .75s cubic-bezier(.16,.7,.2,1);z-index:-1}
+.btn:hover::after{transform:translateX(600%) rotate(18deg)}
+.btn.primary{box-shadow:0 7px 25px #d8b87927}
+.stat,.summary-stat,.analytics-kpi,.goal-metric,.insight-card,.chart-card,.heat-cell{will-change:transform}
+.chart-card{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease}
+.chart-canvas svg .chart-area{opacity:0;animation:areaReveal .9s ease .2s forwards}
+.chart-canvas svg .chart-line{stroke-dasharray:1800;stroke-dashoffset:1800;animation:drawChartLine 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+.chart-canvas svg .chart-dot{transform-box:fill-box;transform-origin:center;animation:chartDotIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes areaReveal{to{opacity:1}}
+.history-tools{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(115px,.65fr) minmax(130px,.8fr) auto;gap:8px;margin:0 0 11px}
+.history-tools input,.history-tools select{width:100%;height:38px;min-width:0;padding:0 10px;border:1px solid #30495f;border-radius:8px;background:#091725;color:#dce7ef;font:inherit;font-size:10px;outline:none}
+.history-tools input:focus,.history-tools select:focus{border-color:#ab91ed;box-shadow:0 0 0 3px #a98cff1d}
+.history-result{margin:-3px 0 10px;color:#8299ad;font-size:9px}
+.insights-panel,.heatmap-panel{margin-top:14px;overflow:hidden}
+.insight-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.insight-card{position:relative;min-width:0;overflow:hidden;padding:13px;border:1px solid #35435d;border-radius:11px;background:linear-gradient(145deg,#1a2740d9,#111a2bd9);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.insight-card::after{content:"";position:absolute;right:-28px;top:-34px;width:95px;height:95px;border-radius:50%;background:radial-gradient(circle,#9d7aff26,transparent 68%);pointer-events:none}
+.insight-card small{display:block;color:#98a9bf;font-size:8px;font-weight:900;letter-spacing:.8px}
+.insight-card b{position:relative;z-index:1;display:block;margin-top:8px;color:#e8eef7;font-size:clamp(15px,1.8vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.insight-card em{display:block;margin-top:5px;color:#758aa5;font-size:9px;font-style:normal}
+.insight-narrative{margin-top:11px;padding:12px 14px;border:1px solid #46527a;border-radius:10px;background:linear-gradient(110deg,#192741,#211c39);color:#b9c6db;font-size:10px;line-height:1.6}
+.insight-narrative strong{color:#ddccff}
+.heatmap-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.heatmap-chip{padding:6px 9px;border:1px solid #33455e;border-radius:99px;background:#101d2e;color:#a9b9cd;font-size:8px;font-weight:850}
+.heatmap-scroll{overflow-x:auto;padding:8px 5px 12px;border:1px solid #2b4056;border-radius:10px;background:#091725;scrollbar-width:thin}
+.heatmap-months{display:grid;grid-auto-columns:13px;grid-auto-flow:column;gap:4px;height:16px;margin-left:28px;color:#8398ad;font-size:8px}
+.heatmap-body{display:flex;gap:7px;align-items:start}
+.heatmap-weekdays{display:grid;grid-template-rows:repeat(7,13px);gap:4px;flex-shrink:0;color:#8095a8;font-size:7px;line-height:13px}
+.heatmap-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px;min-width:max-content}
+.heat-cell{width:13px;height:13px;border-radius:3px;background:#17283a;border:1px solid #ffffff08;transition:transform .18s ease,box-shadow .18s ease}
+.heat-cell.blank{opacity:0;background:transparent;border-color:transparent}
+.heat-cell.lvl-1{background:#174a49}.heat-cell.lvl-2{background:#1b786c}.heat-cell.lvl-3{background:#2cb394}.heat-cell.lvl-4{background:#8de1c6}
+.heat-cell.loss.lvl-1{background:#512a42}.heat-cell.loss.lvl-2{background:#873751}.heat-cell.loss.lvl-3{background:#c34c65}.heat-cell.loss.lvl-4{background:#fa8fa0}
+.heat-legend{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:9px;color:#7f95a9;font-size:8px}
+.heat-legend .heat-cell{display:inline-block;vertical-align:middle}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:80;width:43px;height:43px;border:1px solid #68568f;border-radius:13px;background:linear-gradient(145deg,#352655,#18273b);color:#e4d8ff;box-shadow:0 12px 32px #0006;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px) scale(.9);transition:all .25s ease}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.back-top:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 15px 36px #9b79ff30}
+.confetti-bit{position:fixed;top:-14px;left:var(--x);z-index:120;width:var(--w);height:var(--h);border-radius:2px;background:var(--color);pointer-events:none;animation:confettiFall var(--duration) cubic-bezier(.2,.7,.2,1) var(--delay) forwards}
+@keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(var(--spin))}}
+.focus-mode .summary-panel,.focus-mode .daily-panel,.focus-mode .analytics-panel,.focus-mode .insights-panel,.focus-mode .heatmap-panel,.focus-mode .goal-panel{display:none!important}
+.focus-mode .grid{margin-top:20px}
+@media(hover:hover) and (pointer:fine){
+ .insight-card:hover{transform:translateY(-4px);border-color:#8c75c5;box-shadow:0 14px 30px #0004,0 0 20px #9d7aff13}
+ .heat-cell:not(.blank):hover{transform:scale(1.45);z-index:2;box-shadow:0 0 0 2px #d8cbff,0 0 14px #9d7aff77}
+}
+@media(max-width:900px){.insight-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.history-tools{grid-template-columns:1fr 1fr}.history-tools input{grid-column:1/-1}}
+@media(max-width:600px){
+ .topbar{top:2px;margin:0 -5px 7px;padding:8px;border-radius:11px}
+ .quick-nav{top:53px;padding:6px}.quick-label{display:none}
+ .quick-nav a,.quick-nav button{padding:7px 9px;font-size:8px}
+ .insight-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .insight-card{padding:10px}.insight-card b{font-size:16px}
+ .history-tools{grid-template-columns:1fr 1fr;gap:7px}
+ .history-tools input{grid-column:1/-1}
+ .history-tools .btn{grid-column:1/-1}
+ .back-top{right:13px;bottom:13px;width:39px;height:39px}
+ .ambient-orb{filter:blur(44px);opacity:.1}
+}
+@media(prefers-reduced-motion:reduce){
+ body::after{display:none}
+ .ambient-fx{display:none}
+ .hero h1{animation:none}
+ .chart-canvas svg .chart-line{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+ .chart-canvas svg .chart-area{opacity:.25;animation:none}
+ .confetti-bit{display:none}
+ .scroll-progress::after{box-shadow:none}
+ .heat-cell,.insight-card,.btn{transition:none!important}
+}
+
 </style></head>
-<body><div class="shell">
+<body><div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="ambient-fx" id="ambientFx" aria-hidden="true"></div><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div class="shell">
 <header class="topbar"><div class="brand"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P PROFIT CALCULATOR</small></div></div><button class="btn" id="csvBtn" type="button">Export CSV</button><button class="btn" id="backupBtn" type="button">Export JSON</button></header>
+<nav class="quick-nav" aria-label="Dashboard navigation"><span class="quick-label">QUICK JUMP</span><a href="#goalPanel">✦ Mission</a><a href="#tradeEntrySection">＋ Trade</a><a href="#summarySection">▦ Summary</a><a href="#analyticsSection">◌ Analytics</a><a href="#insightsSection">✧ Insights</a><a href="#heatmapSection">▥ Calendar</a><a href="#journalSection">☷ Journal</a><button class="focus-toggle" id="focusModeBtn" type="button">◉ Focus mode</button></nav>
 <section class="hero"><div><div class="kicker">INR ↔ USDT · SIMPLE FIFO ACCOUNTING</div><h1>Know your real P2P profit.</h1><p class="subtitle">Enter INR amount and rate. USDT quantity calculates automatically. Profit updates from completed BUY and SELL trades.</p></div><div class="local">● SAVED ON THIS DEVICE</div></section>
 
 <section class="panel goal-panel" id="goalPanel">
@@ -261,7 +359,7 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
 <article class="stat"><div class="label">AVERAGE INVENTORY COST</div><div class="value" id="avgCost">—</div><div class="muted">INR per USDT</div></article>
 <article class="stat"><div class="label">UNMATCHED SELL QTY</div><div class="value" id="unmatched">0.0000</div><div class="muted">SELL quantity without recorded BUY cost</div></article>
 </section>
-<section class="panel summary-panel">
+<section class="panel summary-panel" id="summarySection">
  <div class="head"><div><h2>Complete trading summary</h2><p>All transactions and completed-trade cashflow · fees included.</p></div><span class="count" id="summaryStatus">0 COMPLETED</span></div>
  <div class="summary-grid" id="summaryGrid"></div>
  <div class="status-line" id="statusBreakdown"></div>
@@ -270,7 +368,7 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
  </div>
  <p class="hint summary-note">The total transaction count and ALL TRADES column include every saved status. Turnover, quantities, fees, net cashflow and realized P&amp;L use Completed trades only. Pending/cancelled trades remain visible in the transaction counts but do not affect completed financial totals. Net cashflow = sell proceeds after SELL fees − buy spend including BUY fees. Realized P&amp;L uses FIFO and is shown separately from cashflow.</p>
 </section>
-<main class="grid">
+<main class="grid" id="tradeEntrySection">
 <section class="panel"><div class="head"><div><h2 id="formTitle">Add P2P trade</h2><p>USDT quantity = INR amount ÷ rate.</p></div><span class="count">NEW TRADE</span></div>
 <div class="side"><button id="buyBtn" class="active buy" type="button">BUY USDT</button><button id="sellBtn" type="button">SELL USDT</button></div>
 <form id="tradeForm"><input type="hidden" id="editId"><div class="fields">
@@ -295,13 +393,13 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
 <div class="field"><label for="openingRate">Average cost (₹ / USDT)</label><input id="openingRate" type="number" min="0" step="0.000001" placeholder="0.00"></div></div>
 <p class="hint">Enter this only for USDT you owned before adding trades to the calculator.</p></details><div class="actions"><button class="btn" id="saveInventory" type="button">Save capital &amp; inventory settings</button></div>
 </section></main>
-<section class="panel daily-panel"><div class="head"><div><h2>Daily profit / loss</h2><p>Realized P&amp;L grouped by the date of each SELL trade · FIFO fees included.</p></div><span class="count" id="dailyPeriodCount">0 SELL DAYS</span></div>
+<section class="panel daily-panel" id="dailySection"><div class="head"><div><h2>Daily profit / loss</h2><p>Realized P&amp;L grouped by the date of each SELL trade · FIFO fees included.</p></div><span class="count" id="dailyPeriodCount">0 SELL DAYS</span></div>
 <div class="daily-highlights" id="dailyHighlights"></div>
 <div class="daily-chart" id="dailyChart"><div class="empty">Completed SELL trades will appear here.</div></div>
 <div class="daily-table"><table><thead><tr><th>DATE</th><th>SELL ORDERS</th><th>MATCHED USDT</th><th>UNMATCHED USDT</th><th>FIFO COST</th><th>NET PROCEEDS</th><th>DAILY P&amp;L</th></tr></thead><tbody id="dailyRows"></tbody></table></div>
 <div class="hint daily-hint">Daily P&amp;L is realized only on matched SELL quantity. Unmatched SELL quantity is shown separately and is not assigned an estimated cost.</div>
 </section>
-<section class="panel analytics-panel">
+<section class="panel analytics-panel" id="analyticsSection">
  <div class="head"><div><h2>Performance analytics</h2><p>Capital, ROI, trading activity and profitability trends from completed trades.</p></div><span class="count">LIVE ANALYTICS</span></div>
  <div class="analytics-kpis" id="performanceKpis"></div>
  <div class="analytics-grid">
@@ -314,7 +412,29 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
  </div>
  <p class="hint analytics-note">ROI is calculated only when starting capital is entered. Realized ROI excludes unrealized inventory gains/losses. The capital chart adds cumulative realized P&amp;L to your entered starting capital; it is not a statement of cash held in your bank or exchange wallet.</p>
 </section>
-<section class="panel history"><div class="head"><div><h2>Trade history</h2><p>Edit or delete a trade to recalculate FIFO P&amp;L.</p></div><span class="count" id="tradeCount">0 TRADES</span></div>
+
+<section class="panel insights-panel" id="insightsSection">
+ <div class="head"><div><h2>Trading intelligence</h2><p>Data-derived observations from your completed SELL trades. No AI or live market feed is implied.</p></div><span class="count">TRADE INSIGHTS</span></div>
+ <div class="insight-cards" id="insightCards"></div>
+ <div class="insight-narrative" id="insightNarrative">Add completed trades to unlock your performance observations.</div>
+</section>
+<section class="panel heatmap-panel" id="heatmapSection">
+ <div class="head"><div><h2>P&amp;L activity calendar</h2><p>Daily realized FIFO results across the last six months.</p></div><span class="count" id="heatmapRange">LAST 26 WEEKS</span></div>
+ <div class="heatmap-meta" id="heatmapMeta"></div>
+ <div class="heatmap-scroll"><div class="heatmap-months" id="heatmapMonths"></div><div class="heatmap-body"><div class="heatmap-weekdays"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="heatmap-grid" id="heatmapGrid"></div></div></div>
+ <div class="heat-legend"><span>Less</span><i class="heat-cell"></i><i class="heat-cell lvl-1"></i><i class="heat-cell lvl-2"></i><i class="heat-cell lvl-3"></i><i class="heat-cell lvl-4"></i><i class="heat-cell loss lvl-3"></i><span>More / Loss</span></div>
+</section>
+
+<section class="panel history" id="journalSection"><div class="head"><div><h2>Trade history</h2><p>Edit or delete a trade to recalculate FIFO P&amp;L.</p></div><span class="count" id="tradeCount">0 TRADES</span></div>
+
+<div class="history-tools">
+ <input id="tradeSearch" type="search" placeholder="Search date, order ID, rate or amount…" aria-label="Search trades">
+ <select id="tradeSideFilter" aria-label="Filter trade side"><option value="ALL">All sides</option><option value="BUY">BUY only</option><option value="SELL">SELL only</option></select>
+ <select id="tradeSort" aria-label="Sort trades"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="largest">Largest INR first</option><option value="smallest">Smallest INR first</option></select>
+ <button class="btn" id="clearTradeFilters" type="button">Clear filters</button>
+</div>
+<div class="history-result" id="historyResult" aria-live="polite">Showing all saved trades.</div>
+
 <div class="table-wrap"><table><thead><tr><th>DATE / TIME</th><th>TYPE</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>FIFO P&amp;L</th><th>ACTION</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
 <div class="mobile" id="mobileTrades"></div><div class="empty" id="emptyState">No trades yet. Add your first BUY or SELL above.</div></section>
 <footer class="footer">OTC DESK · LOCAL-FIRST · INR / USDT</footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -359,9 +479,10 @@ function svgLineChart(rows,targetId,key,color,formatter,includeZero=true){
  const width=900,height=235,left=62,right=18,top=15,bottom=39,plotW=width-left-right,plotH=height-top-bottom,values=rows.map(r=>n(r[key])),rawLo=Math.min(...values),rawHi=Math.max(...values),pad=(rawHi-rawLo)*.12||Math.max(Math.abs(rawHi)*.005,1),lo=includeZero?Math.min(0,rawLo):rawLo-pad,hi=includeZero?Math.max(1,rawHi):rawHi+pad,range=(hi-lo)||1;
  const x=i=>left+(rows.length===1?plotW/2:i/(rows.length-1)*plotW),y=v=>top+(hi-v)/range*plotH;
  let grid='';for(let i=0;i<=4;i++){const val=hi-(range*i/4),yy=top+plotH*i/4;grid+='<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#294156" stroke-dasharray="3 5"/><text x="'+(left-9)+'" y="'+(yy+3)+'" text-anchor="end" fill="#7f96a9" font-size="10">'+esc(formatter(val))+'</text>'}
- const points=rows.map((r,i)=>x(i)+','+y(n(r[key]))).join(' '),dots=rows.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(n(r[key]))+'" r="4" fill="'+color+'" stroke="#0c1a28" stroke-width="2"><title>'+esc(r.label||r.date)+': '+esc(formatter(r[key]))+'</title></circle>').join('');
+ const points=rows.map((r,i)=>x(i)+','+y(n(r[key]))).join(' '),dots=rows.map((r,i)=>'<circle class="chart-dot" cx="'+x(i)+'" cy="'+y(n(r[key]))+'" r="4" fill="'+color+'" stroke="#0c1a28" stroke-width="2" style="animation-delay:'+(i*.035)+'s"><title>'+esc(r.label||r.date)+': '+esc(formatter(r[key]))+'</title></circle>').join('');
  const labels=rows.map((r,i)=>{if(rows.length>9&&i%Math.ceil(rows.length/7)!==0&&i!==rows.length-1)return'';const raw=String(r.label||r.date),tick=raw==='Start'?'Start':raw.slice(5);return'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+esc(tick)+'</text>'}).join('');
- el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Performance line chart">'+grid+'<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(top+plotH)+'" stroke="#41596d"/><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
+ const gradientId='area-'+targetId,baseY=top+plotH,firstX=x(0),lastX=x(rows.length-1),area=firstX+','+baseY+' '+points+' '+lastX+','+baseY;
+ el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Performance line chart"><defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".48"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(top+plotH)+'" stroke="#41596d"/><polygon class="chart-area" points="'+area+'" fill="url(#'+gradientId+')"/><polyline class="chart-line" points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
 }
 function svgGroupedBars(rows,targetId,keyA,keyB,labelA,labelB,colorA,colorB,formatter){
  const el=$(targetId);if(!el)return;if(!rows.length){el.innerHTML='<div class="empty">Add completed trades to see this chart.</div>';return}
@@ -407,7 +528,7 @@ function renderProfitGoal(f){
  $('goalNote').textContent='A cycle is counted when a completed SELL order is fully matched to recorded BUY inventory using FIFO. '+(prefs.cycleProfit>0?'Cycle estimate uses your custom expected profit per cycle.':'Cycle estimate uses the average realized P&L of your fully matched SELL orders.')+' Remaining cycles are projections, not guarantees. A blank expected-profit field uses your recorded average.';
  document.querySelectorAll('#goalMilestones [data-level]').forEach(el=>el.classList.toggle('is-done',rawPercent>=Number(el.dataset.level)));
  $('goalPanel').classList.toggle('is-achieved',reached);
- if(reached&&!goalReachedBefore){$('goalPanel').classList.remove('goal-hit');void $('goalPanel').offsetWidth;$('goalPanel').classList.add('goal-hit')}
+ if(reached&&!goalReachedBefore){$('goalPanel').classList.remove('goal-hit');void $('goalPanel').offsetWidth;$('goalPanel').classList.add('goal-hit');burstConfetti()}
  goalReachedBefore=reached;
 }
 function saveGoalSettings(){
@@ -446,6 +567,109 @@ function renderPerformanceAnalytics(f){
  svgGroupedBars(days.slice(-14),'turnoverChart','buyTurnover','sellTurnover','BUY INR','SELL INR','#39c99b','#d8b879',v=>money(v));
  svgSignedBars(months.slice(-12),'monthlyPnlChart','pnl',money);
 }
+
+function visibleTrades(){
+ const q=$('tradeSearch').value.trim().toLowerCase(),sideFilter=$('tradeSideFilter').value,sort=$('tradeSort').value;
+ const rows=trades.filter(t=>{
+  if(sideFilter!=='ALL'&&t.side!==sideFilter)return false;
+  if(!q)return true;
+  return [t.date,t.time,t.side,t.amount,t.rate,t.qty,t.fee,t.reference,t.status].some(v=>String(v??'').toLowerCase().includes(q));
+ });
+ rows.sort((a,b)=>{
+  if(sort==='oldest')return(a.date+' '+a.time).localeCompare(b.date+' '+b.time);
+  if(sort==='largest')return n(b.amount)-n(a.amount)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
+  if(sort==='smallest')return n(a.amount)-n(b.amount)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
+  return(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
+ });
+ return rows;
+}
+function renderTradingInsights(f){
+ const completedSells=trades.filter(t=>t.status==='Completed'&&t.side==='SELL'&&f.sales[t.id]&&f.sales[t.id].matched>1e-8).map(t=>({trade:t,...f.sales[t.id]})).sort((a,b)=>(a.trade.date+' '+a.trade.time).localeCompare(b.trade.date+' '+b.trade.time));
+ const wins=completedSells.filter(x=>x.pnl>.005),losses=completedSells.filter(x=>x.pnl<-.005),rate=completedSells.length?wins.length/completedSells.length*100:null;
+ const best=completedSells.length?completedSells.reduce((a,b)=>b.pnl>a.pnl?b:a):null,worst=completedSells.length?completedSells.reduce((a,b)=>b.pnl<a.pnl?b:a):null;
+ const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],byWeekday={},byHour={};
+ completedSells.forEach(x=>{
+  const d=new Date(x.trade.date+'T00:00:00'),day=weekdays[d.getDay()];byWeekday[day]=(byWeekday[day]||0)+x.pnl;
+  const hour=(x.trade.time||'').slice(0,2);if(/^\d{2}$/.test(hour)&&Number(hour)<24)byHour[hour]=(byHour[hour]||0)+x.pnl;
+ });
+ const bestDay=Object.entries(byWeekday).sort((a,b)=>b[1]-a[1])[0],bestHour=Object.entries(byHour).sort((a,b)=>b[1]-a[1])[0];
+ let streak=0,streakSign=0;for(let i=completedSells.length-1;i>=0;i--){const sign=Math.sign(completedSells[i].pnl);if(!sign)continue;if(!streakSign)streakSign=sign;if(sign!==streakSign)break;streak++}
+ const avg=completedSells.length?completedSells.reduce((a,x)=>a+x.pnl,0)/completedSells.length:null;
+ const cards=[
+  ['MATCHED SELL RESULTS',completedSells.length,'SELL orders with recorded cost basis'],
+  ['WIN RATE',rate===null?'—':rate.toFixed(1)+'%',wins.length+' wins · '+losses.length+' losses'],
+  ['LARGEST REALIZED WIN',best?money(best.pnl):'—',best?esc(best.trade.date)+' · '+money(best.trade.amount):'No matched SELL yet'],
+  ['LARGEST REALIZED LOSS',worst&&worst.pnl<0?money(worst.pnl):'—',worst&&worst.pnl<0?esc(worst.trade.date)+' · '+money(worst.trade.amount):'No losing SELL yet'],
+  ['BEST WEEKDAY',bestDay?bestDay[0]:'—',bestDay?money(bestDay[1])+' realized':'Waiting for data'],
+  ['BEST SELL HOUR',bestHour?bestHour[0]+':00–'+bestHour[0]+':59':'—',bestHour?money(bestHour[1])+' realized':'Time data required'],
+  ['AVERAGE P&L / SELL',avg===null?'—':money(avg),'Across matched SELL results'],
+  ['CURRENT RESULT STREAK',streak?(streakSign>0?streak+' wins':' '+streak+' losses'):'—','Consecutive latest non-zero results']
+ ];
+ $('insightCards').innerHTML=cards.map((x,i)=>'<article class="insight-card"><small>'+x[0]+'</small><b class="'+(i===1&&rate!==null?(rate>=50?'green':'red'):'')+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
+ $('insightNarrative').innerHTML=completedSells.length?'<strong>Performance snapshot:</strong> '+completedSells.length+' matched SELL results produced a '+(rate===null?'not yet available':rate.toFixed(1)+'% win rate')+' and '+(avg===null?'no average yet':money(avg)+' average realized P&amp;L per SELL')+'. Best weekday by recorded results: '+(bestDay?bestDay[0]:'not enough data')+'. These are historical summaries, not predictions.':'Add completed SELL trades to unlock win rate, best/worst trade, weekday patterns and current streak.';
+}
+function renderPnlHeatmap(f){
+ const totals={};trades.forEach(t=>{if(t.status!=='Completed'||t.side!=='SELL'||!f.sales[t.id])return;const date=t.date||'Unknown';totals[date]=(totals[date]||0)+f.sales[t.id].pnl});
+ const now=new Date();now.setHours(0,0,0,0);const start=new Date(now);start.setDate(start.getDate()-181);
+ const days=[],maxAbs=Math.max(1,...Object.values(totals).map(v=>Math.abs(v)));
+ for(let i=0;i<182;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');days.push({date:iso,pnl:totals[iso]||0})}
+ const offset=start.getDay(),padEnd=(7-((offset+days.length)%7))%7,cells=Array(offset).fill('<i class="heat-cell blank" aria-hidden="true"></i>');
+ let profitable=0,losing=0,active=0;
+ const monthMarks=[],lastMonth=-1;
+ days.forEach((d,i)=>{
+  const date=new Date(d.date+'T00:00:00');
+  if(date.getDate()===1){const col=Math.floor((offset+i)/7);monthMarks.push('<span style="grid-column:'+(col+1)+'">'+date.toLocaleString('en-IN',{month:'short'})+'</span>')}
+  let cls='heat-cell',level=0;
+  if(Math.abs(d.pnl)>.005){active++;if(d.pnl>0)profitable++;else losing++;level=Math.max(1,Math.min(4,Math.ceil(Math.abs(d.pnl)/maxAbs*4)));cls+=' lvl-'+level+(d.pnl<0?' loss':'')}
+  cells.push('<i class="'+cls+'" title="'+d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&amp;L')+'" aria-label="'+d.date+' '+money(d.pnl)+'"></i>');
+ });
+ for(let i=0;i<padEnd;i++)cells.push('<i class="heat-cell blank" aria-hidden="true"></i>');
+ const months=Math.ceil((offset+days.length+padEnd)/7);
+ $('heatmapGrid').innerHTML=cells.join('');
+ $('heatmapMonths').style.gridTemplateColumns='repeat('+months+',13px)';
+ $('heatmapMonths').innerHTML=monthMarks.join('');
+ $('heatmapMeta').innerHTML='<span class="heatmap-chip">'+active+' active SELL days</span><span class="heatmap-chip">'+profitable+' profitable days</span><span class="heatmap-chip">'+losing+' loss days</span><span class="heatmap-chip">'+money(f.realized)+' lifetime realized P&amp;L</span>';
+}
+function burstConfetti(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const colors=['#a98cff','#62d9e8','#ef8ac8','#f2d18b','#8de1c6'];
+ for(let i=0;i<38;i++){
+  const p=document.createElement('i');p.className='confetti-bit';p.style.setProperty('--x',(Math.random()*100)+'vw');p.style.setProperty('--w',(4+Math.random()*6)+'px');p.style.setProperty('--h',(7+Math.random()*9)+'px');p.style.setProperty('--color',colors[i%colors.length]);p.style.setProperty('--duration',(2.4+Math.random()*1.6)+'s');p.style.setProperty('--delay',(Math.random()*.6)+'s');p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.setProperty('--spin',(360+Math.random()*900)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),5000);
+ }
+}
+function initMegaMotion(){
+ const layer=$('ambientFx');
+ if(layer&&!layer.children.length){
+  ['one','two','three'].forEach(cls=>{const orb=document.createElement('i');orb.className='ambient-orb '+cls;layer.appendChild(orb)});
+  for(let i=0;i<24;i++){const star=document.createElement('i');star.className='ambient-star';star.style.setProperty('--x',Math.random()*100+'%');star.style.setProperty('--y',Math.random()*100+'%');star.style.setProperty('--size',(2+Math.random()*3)+'px');star.style.setProperty('--duration',(8+Math.random()*16)+'s');star.style.setProperty('--delay',(-Math.random()*18)+'s');layer.appendChild(star)}
+ }
+ let raf=false;
+ const updateScroll=()=>{
+  if(raf)return;raf=true;
+  requestAnimationFrame(()=>{
+   const max=document.documentElement.scrollHeight-window.innerHeight,progress=max>0?window.scrollY/max:0;
+   $('scrollProgress').style.transform='scaleX('+Math.max(0,Math.min(1,progress))+')';
+   $('backTop').classList.toggle('visible',window.scrollY>500);
+   raf=false;
+  });
+ };
+ window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+ if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  window.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--cursor-x',e.clientX+'px');document.documentElement.style.setProperty('--cursor-y',e.clientY+'px')},{passive:true});
+ }
+ $('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ $('focusModeBtn').addEventListener('click',()=>{
+  const active=document.querySelector('.shell').classList.toggle('focus-mode');
+  $('focusModeBtn').textContent=active?'◉ Exit focus mode':'◉ Focus mode';
+ });
+ document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName||'').toLowerCase(),typing=['input','textarea','select'].includes(tag)||e.target?.isContentEditable;
+  if(e.key==='/'&&!typing){e.preventDefault();$('tradeSearch').focus()}
+  if((e.key==='n'||e.key==='N')&&!typing){e.preventDefault();$('tradeEntrySection').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('amount').focus(),350)}
+  if(e.key==='Escape'&&!typing&&document.querySelector('.shell').classList.contains('focus-mode')){$('focusModeBtn').click()}
+ });
+}
+
 function renderDailyPnl(f){
  const groups={};
  for(const t of trades){
@@ -513,13 +737,13 @@ function renderTradingSummary(f){
 }
 function buyersSellers(buyCount,sellCount){return buyCount+' BUY · '+sellCount+' SELL'}
 function render(){
- const f=fifo();renderProfitGoal(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
+ const f=fifo();renderProfitGoal(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);renderTradingInsights(f);renderPnlHeatmap(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
  $('markRate').value=prefs.markRate||'';$('startingCapital').value=prefs.startingCapital||'';$('openingQty').value=prefs.openingQty||'';$('openingRate').value=prefs.openingRate||'';$('unrealized').value=f.unrealized===null?'Set a manual rate':money(f.unrealized);$('totalPnl').value=f.total===null?'Realized: '+money(f.realized):money(f.total);
  $('inventoryWarning').hidden=f.unmatched<=1e-8;$('inventoryWarning').textContent=f.unmatched>1e-8?'Warning: '+qty(f.unmatched)+' USDT of SELL quantity has no recorded BUY cost. Enter your starting inventory and average cost if you already owned this USDT.':'';
- const sorted=trades.slice().sort((a,b)=>(b.date+' '+b.time).localeCompare(a.date+' '+a.time));$('tradeCount').textContent=trades.length+' TRADES';
+ const sorted=visibleTrades();$('tradeCount').textContent=sorted.length===trades.length?trades.length+' TRADES':sorted.length+' / '+trades.length+' SHOWN';$('historyResult').textContent=sorted.length===trades.length?'Showing all saved trades.':'Showing '+sorted.length+' of '+trades.length+' trades after filters.';
  $('tradeRows').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<tr><td>'+esc(t.date)+'<br>'+esc(t.time)+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</td><td><div class="row-actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></td></tr>'}).join('');
  $('mobileTrades').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<article class="trade"><div class="trade-top"><b>'+esc(t.date)+' · '+esc(t.time)+'</b><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></div><div class="trade-grid"><div class="trade-cell"><small>INR AMOUNT</small><b>'+money(t.amount)+'</b></div><div class="trade-cell"><small>RATE / USDT</small><b>'+money(t.rate)+'</b></div><div class="trade-cell"><small>USDT QTY</small><b>'+qty(t.qty)+'</b></div><div class="trade-cell"><small>FEE</small><b>'+money(t.fee)+'</b></div></div><div class="trade-foot"><span>FIFO P&amp;L</span><b class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</b></div><div class="trade-foot"><span>Order ID</span><b>'+esc(t.reference||'—')+'</b></div><div class="actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></article>'}).join('');
- $('emptyState').hidden=trades.length>0;
+ $('emptyState').hidden=sorted.length>0;$('emptyState').textContent=trades.length?'No trades match the current search or filters.':'No trades yet. Add your first BUY or SELL above.';
  observeMotion();animateMetrics();
 }
 function reset(){ $('tradeForm').reset();$('editId').value='';$('fee').value='0';$('tradeDate').value=today();$('tradeTime').value=clock();$('reference').value='';$('formTitle').textContent='Add P2P trade';$('cancelEdit').hidden=true;setSide('BUY');calcQty()}
@@ -567,6 +791,6 @@ function animateMetrics(){
  });
 }
 
-function init(){load();initMotion();reset();render();$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+function init(){load();initMotion();initMegaMotion();reset();render();$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

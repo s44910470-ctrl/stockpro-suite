@@ -21,6 +21,16 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Back-to-top control, animated chart area fills, reveal transitions, hover feedback and a goal-completion confetti effect.
 - Motion is reduced automatically when the operating system requests reduced motion.
 
+## Interactive P&L calendar
+
+- The calendar uses a Monday-first, seven-row grid and highlights realized P&L days with separate profit and loss intensity.
+- Switch between 3, 6 and 12 months, move to previous/next ranges, or jump back to today.
+- Select a date to open its transaction-level view: all BUY/SELL records, order ID, status, INR amount, execution rate, USDT quantity, fees, FIFO matched quantity, FIFO cost, net proceeds and realized P&L.
+- Selected-day totals distinguish completed trades from pending/other statuses. Pending/cancelled trades appear in the ledger but do not affect financial totals.
+- Calendar summary chips show active SELL days, profitable/loss days, range realized P&L and lifetime realized P&L.
+- Keyboard navigation works on focused day cells: left/right for day, up/down for week, Home/End for start/end of week.
+- The selected-day ledger can scroll horizontally on small screens; date cells remain keyboard accessible.
+
 ## Trading intelligence and P&L calendar
 
 - The Trading Intelligence section summarizes matched SELL results, win rate, largest realized win/loss, best weekday, best recorded SELL hour, average P&L per SELL and the latest non-zero result streak.

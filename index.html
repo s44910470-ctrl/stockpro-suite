@@ -1233,7 +1233,7 @@ function renderHeatmapDayDetail(date,dayTrades,f){
    metric('BUY SPEND + FEES',money(buyValue+buyFees),'')+
    metric('SELL RECEIVED NET',money(sellValue-sellFees),'')+
    metric('FIFO COST',money(cost),'')+
-   metric('MATCHED SELL COUNT',String(matchedSells),''),
+   metric('MATCHED SELL COUNT',String(matchedSells),'')+
    metric('AVERAGE HOLD TIME',holdQty?Math.round(weightedHold/holdQty/3600000)+' hours':'—','Dated FIFO lots only')+
   '</div>'+
   '<div class="heat-day-trades-title"><strong>All transactions on this date</strong><span>'+dayTrades.length+' records · '+buys.length+' BUY / '+sells.length+' SELL</span></div>'+

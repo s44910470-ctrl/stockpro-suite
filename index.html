@@ -129,7 +129,7 @@ body.theme-light .chart-tag{background:#eef3f7;color:#52697d;border-color:#d4e0e
 <details><summary>Starting USDT inventory (optional)</summary><div class="fields">
 <div class="field"><label for="openingQty">USDT already owned</label><input id="openingQty" type="number" min="0" step="0.000001" placeholder="0.000000"></div>
 <div class="field"><label for="openingRate">Average cost (₹ / USDT)</label><input id="openingRate" type="number" min="0" step="0.000001" placeholder="0.00"></div></div>
-<p class="hint">Enter this only for USDT you owned before adding trades to the calculator.</p><div class="actions"><button class="btn" id="saveInventory" type="button">Save starting inventory</button></div></details>
+<p class="hint">Enter this only for USDT you owned before adding trades to the calculator.</p><div class="actions"><button class="btn" id="saveInventory" type="button">Save capital &amp; inventory settings</button></div></details>
 </section></main>
 <section class="panel daily-panel"><div class="head"><div><h2>Daily profit / loss</h2><p>Realized P&amp;L grouped by the date of each SELL trade · FIFO fees included.</p></div><span class="count" id="dailyPeriodCount">0 SELL DAYS</span></div>
 <div class="daily-highlights" id="dailyHighlights"></div>
@@ -189,13 +189,13 @@ function fifo(){
  const inventory=lots.reduce((a,l)=>a+l.qty,0),cost=lots.reduce((a,l)=>a+l.qty*l.unit,0),unrealized=prefs.markRate>0?inventory*prefs.markRate-cost:null;
  return{realized,matched,unmatched,inventory,cost,avg:inventory?cost/inventory:0,unrealized,total:unrealized===null?null:realized+unrealized,sales};
 }
-function svgLineChart(rows,targetId,key,color,formatter){
+function svgLineChart(rows,targetId,key,color,formatter,includeZero=true){
  const el=$(targetId);if(!el)return;if(!rows.length){el.innerHTML='<div class="empty">Add completed trades to see this chart.</div>';return}
- const width=900,height=235,left=62,right=18,top=15,bottom=39,plotW=width-left-right,plotH=height-top-bottom,values=rows.map(r=>n(r[key])),lo=Math.min(0,...values),hi=Math.max(1,...values),range=(hi-lo)||1;
+ const width=900,height=235,left=62,right=18,top=15,bottom=39,plotW=width-left-right,plotH=height-top-bottom,values=rows.map(r=>n(r[key])),rawLo=Math.min(...values),rawHi=Math.max(...values),pad=(rawHi-rawLo)*.12||Math.max(Math.abs(rawHi)*.005,1),lo=includeZero?Math.min(0,rawLo):rawLo-pad,hi=includeZero?Math.max(1,rawHi):rawHi+pad,range=(hi-lo)||1;
  const x=i=>left+(rows.length===1?plotW/2:i/(rows.length-1)*plotW),y=v=>top+(hi-v)/range*plotH;
  let grid='';for(let i=0;i<=4;i++){const val=hi-(range*i/4),yy=top+plotH*i/4;grid+='<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#294156" stroke-dasharray="3 5"/><text x="'+(left-9)+'" y="'+(yy+3)+'" text-anchor="end" fill="#7f96a9" font-size="10">'+escapeHtml(formatter(val))+'</text>'}
  const points=rows.map((r,i)=>x(i)+','+y(n(r[key]))).join(' '),dots=rows.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(n(r[key]))+'" r="4" fill="'+color+'" stroke="#0c1a28" stroke-width="2"><title>'+escapeHtml(r.label||r.date)+': '+escapeHtml(formatter(r[key]))+'</title></circle>').join('');
- const labels=rows.map((r,i)=>{if(rows.length>9&&i%Math.ceil(rows.length/7)!==0&&i!==rows.length-1)return'';return'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+escapeHtml(String(r.label||r.date).slice(5))+'</text>'}).join('');
+ const labels=rows.map((r,i)=>{if(rows.length>9&&i%Math.ceil(rows.length/7)!==0&&i!==rows.length-1)return'';const raw=String(r.label||r.date),tick=raw==='Start'?'Start':raw.slice(5);return'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+escapeHtml(tick)+'</text>'}).join('');
  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Performance line chart">'+grid+'<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(top+plotH)+'" stroke="#41596d"/><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
 }
 function svgGroupedBars(rows,targetId,keyA,keyB,labelA,labelB,colorA,colorB,formatter){
@@ -214,7 +214,7 @@ function svgSignedBars(rows,targetId,key,formatter){
  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Profit and loss bar chart">'+grid+bars+labels+'</svg>';
 }
 function renderPerformanceAnalytics(f){
- const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:null,averagePnl=sellResults.length?f.realized/sellResults.length:null;
+ const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:(grossWins>0?Infinity:null),averagePnl=sellResults.length?f.realized/sellResults.length:null;
  const daily={};completed.forEach(t=>{const d=daily[t.date]||{date:t.date,buyCount:0,sellCount:0,buyTurnover:0,sellTurnover:0,pnl:0};if(t.side==='BUY'){d.buyCount++;d.buyTurnover+=t.amount}else{d.sellCount++;d.sellTurnover+=t.amount;d.pnl+=f.sales[t.id]?.pnl||0}daily[t.date]=d});
  const days=Object.values(daily).sort((a,b)=>a.date.localeCompare(b.date)),cumulative=[];let running=0;days.forEach(d=>{running+=d.pnl;cumulative.push({...d,cumulative:running,capital:prefs.startingCapital>0?prefs.startingCapital+running:0,roi:prefs.startingCapital>0?running/prefs.startingCapital*100:0,label:d.date})});
  const monthlyMap={};days.forEach(d=>{const month=(d.date||'').slice(0,7)||'Unknown';monthlyMap[month]=(monthlyMap[month]||0)+d.pnl});const months=Object.entries(monthlyMap).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,pnl])=>({date,label:date,pnl}));
@@ -224,7 +224,7 @@ function renderPerformanceAnalytics(f){
   ['REALIZED ROI',roi===null?'Set capital':roi.toFixed(2)+'%','Realized P&amp;L ÷ starting capital',roi===null?'':roi>=0?'green':'red'],
   ['ESTIMATED ROI',estimatedRoi===null?'Add mark rate':estimatedRoi.toFixed(2)+'%','Includes estimated unrealized inventory P&amp;L',estimatedRoi===null?'':estimatedRoi>=0?'green':'red'],
   ['WIN RATE',winRate===null?'—':winRate.toFixed(1)+'%',wins.length+' wins / '+losses.length+' losses',''],
-  ['PROFIT FACTOR',profitFactor===null?'—':profitFactor.toFixed(2),'Gross wins ÷ absolute gross losses',''],
+  ['PROFIT FACTOR',profitFactor===null?'—':Number.isFinite(profitFactor)?profitFactor.toFixed(2):'∞','Gross wins ÷ absolute gross losses',''],
   ['AVERAGE P&amp;L / SELL',averagePnl===null?'—':money(averagePnl),sellResults.length+' matched SELL orders',''],
   ['BEST / WORST DAY',best===null?'—':money(best)+' / '+money(worst),'Daily realized P&amp;L',''],
   ['MAX DRAWDOWN',money(maxDrawdown),'Peak-to-trough cumulative realized P&amp;L',''],
@@ -233,8 +233,8 @@ function renderPerformanceAnalytics(f){
  $('performanceKpis').innerHTML=kpis.map(x=>'<article class="analytics-kpi"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
  $('capitalGrowthNow').textContent=prefs.startingCapital>0?money(prefs.startingCapital+f.realized)+' current estimate':'Set starting capital';
  $('roiNow').textContent=roi===null?'Set capital':roi.toFixed(2)+'% realized';
- const recent=cumulative.slice(-14);
- if(prefs.startingCapital>0)svgLineChart(recent,'capitalGrowthChart','capital','#d8b879',money);else $('capitalGrowthChart').innerHTML='<div class="chart-empty-note">Enter your starting capital in the Profit &amp; inventory panel to activate this graph.</div>';
+ const recent=cumulative.slice(-14),capitalBase={date:'Start',label:'Start',capital:prefs.startingCapital,cumulative:0,roi:0},capitalSeries=prefs.startingCapital>0?[capitalBase,...cumulative.slice(-13)]:recent;
+ if(prefs.startingCapital>0)svgLineChart(capitalSeries,'capitalGrowthChart','capital','#d8b879',money,false);else $('capitalGrowthChart').innerHTML='<div class="chart-empty-note">Enter your starting capital in the Profit &amp; inventory panel to activate this graph.</div>';
  if(prefs.startingCapital>0)svgLineChart(recent,'roiChart','roi','#69cde2',v=>v.toFixed(2)+'%');else $('roiChart').innerHTML='<div class="chart-empty-note">ROI is not calculated until starting capital is entered.</div>';
  svgGroupedBars(days.slice(-14),'tradeCountChart','buyCount','sellCount','BUY','SELL','#39c99b','#f07888',v=>String(Math.round(v)));
  svgLineChart(recent,'cumulativePnlChart','cumulative','#69cde2',money);

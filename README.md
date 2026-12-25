@@ -66,6 +66,28 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - A cycle estimate is a planning aid, not a promise of future profit. Partial/unmatched SELL quantities do not count as completed cycles.
 - Goal settings are stored with the browser-local app data and included in JSON backups.
 
+## Journal filters and pagination
+
+- Filter by BUY/SELL side and by Completed/Pending/Cancelled status.
+- Search by date, time, side, INR amount, rate, USDT quantity, fee, order ID or status.
+- Narrow the journal to an inclusive From/To date window. An inverted date interval is explained and returns no rows.
+- Sort by newest, oldest, largest INR amount or smallest INR amount.
+- Paginate long histories with 10, 25, 50 or 100 rows per page. New trades and newly merged backups return the journal to page one.
+- Clear filters returns the complete history.
+
+## Chart history windows
+
+- The chart selector supports 7, 30 and 90 calendar days, or all available history.
+- Only days with completed trade activity are drawn as data points. The chart caption reports how many active trade days are present in the chosen calendar window.
+- Headline KPI cards remain lifetime totals; the selector changes the chart window, not the lifetime KPIs.
+
+## Theme and backup safety
+
+- Light/dark theme preference is stored separately in the current browser and does not alter trade records.
+- JSON backup import merges trades whose IDs are not already present. Existing records and current settings are not overwritten.
+- JSON files larger than 15 MB are rejected before import. A valid import is merged into the existing browser data and recalculates FIFO.
+- CSV export includes all trade statuses.
+
 ## Trading totals and transaction details
 
 The Trading Summary shows:

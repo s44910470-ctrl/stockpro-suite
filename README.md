@@ -12,6 +12,15 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Performance metrics include win rate on matched SELL trades, profit factor, average realized P&L per matched SELL, best/worst realized P&L day, maximum drawdown on cumulative realized P&L, and total turnover.
 - The charts use completed trades only. Pending/cancelled trades are excluded from trading performance calculations.
 
+## Profit target and cycle mission
+
+- The mission tracker starts with a default realized-profit target of ₹5,100; this can be changed in the dashboard.
+- Progress and remaining profit use realized FIFO P&L, not turnover or open inventory value.
+- Fully matched completed SELL orders count as completed cycles.
+- Remaining and total cycle counts are estimates using the recorded average realized P&L per fully matched SELL, or an optional custom expected profit per cycle.
+- A cycle estimate is a planning aid, not a promise of future profit. Partial/unmatched SELL quantities do not count as completed cycles.
+- Goal settings are stored with the browser-local app data and included in JSON backups.
+
 ## Trading totals and transaction details
 
 The Trading Summary shows:

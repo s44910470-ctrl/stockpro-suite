@@ -597,6 +597,13 @@ body.theme-light .insight-narrative strong{color:#6654a5}
 body.theme-light .empty,body.theme-light .chart-empty-note{color:#6d8197}
 body.theme-light .history-result{color:#637990}
 body.theme-light .local{background:#e8f7f3;color:#237e68;border-color:#b5e3d7}
+body.theme-light .badge.buy{background:#d9f3e9;color:#17785b}
+body.theme-light .badge.sell{background:#fbe2e8;color:#a13d58}
+body.theme-light .badge.pending{background:#fff1cf;color:#8a5b0b}
+body.theme-light .badge.cancelled{background:#f8e1e7;color:#9a4055}
+body.theme-light .badge.completed{background:#d9f3e9;color:#17785b}
+body.theme-light .badge.other{background:#e8eefa;color:#49627e}
+
 body.theme-light .topbar-status-dot{background:#24ae89}
 body.theme-light .hero-tags span{background:#f0edfb;color:#6656a1;border-color:#d7d0f0}
 body.theme-light .hero-status-card{background:linear-gradient(140deg,#fff,#eef2f9);border-color:#d5deeb}
@@ -610,9 +617,9 @@ body.theme-light .daily-table,body.theme-light .table-wrap,body.theme-light .sum
 
 
 /* Journal filtering, date window and pagination */
-.history-tools{grid-template-columns:minmax(190px,1.5fr) repeat(3,minmax(110px,.72fr));align-items:center}
+.history-tools{grid-template-columns:minmax(180px,1.35fr) repeat(4,minmax(105px,.72fr));align-items:center}
 .history-tools input,.history-tools select{height:40px;border-radius:9px}
-.journal-date-range{grid-column:span 3;display:flex;align-items:center;gap:9px;min-width:0;padding:5px 9px;border:1px solid #30465f;border-radius:9px;background:#0d1b2c}
+.journal-date-range{grid-column:span 4;display:flex;align-items:center;gap:9px;min-width:0;padding:5px 9px;border:1px solid #30465f;border-radius:9px;background:#0d1b2c}
 .journal-date-range label{display:flex;align-items:center;gap:7px;flex:1;min-width:0;color:#8098af;font-size:8px;font-weight:900;letter-spacing:.65px}
 .journal-date-range input{height:30px;min-width:0;padding:0 7px;border:1px solid #354a65;border-radius:7px;background:#13243a;color:#dce8f3;color-scheme:dark;font:inherit;font-size:9px}
 .journal-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 10px;border:1px solid #2e415d;border-radius:10px;background:#0d1a2b;color:#8fa2b8;font-size:9px}
@@ -798,8 +805,9 @@ body.theme-light .amount-presets button{background:#eff3fa;color:#52677e;border-
 <div class="history-tools">
  <input id="tradeSearch" type="search" placeholder="Search order ID, date, rate, amount…" aria-label="Search trades">
  <select id="tradeSideFilter" aria-label="Filter trade side"><option value="ALL">All sides</option><option value="BUY">BUY only</option><option value="SELL">SELL only</option></select>
- <select id="tradeStatusFilter" aria-label="Filter order status"><option value="ALL">All statuses</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Cancelled">Cancelled</option></select>
- <select id="tradeSort" aria-label="Sort trades"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="largest">Largest INR first</option><option value="smallest">Smallest INR first</option></select>
+ <select id="tradeStatusFilter" aria-label="Filter order status"><option value="ALL">All statuses</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Cancelled">Cancelled</option><option value="OTHER">Other statuses</option></select>
+ <select id="tradeResultFilter" aria-label="Filter realized result"><option value="ALL">All P&amp;L results</option><option value="PROFIT">Profitable SELLs</option><option value="LOSS">Loss-making SELLs</option><option value="PARTIAL">Partial / unmatched SELLs</option><option value="MATCHED">Fully matched SELLs</option></select>
+ <select id="tradeSort" aria-label="Sort trades"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="largest">Largest INR first</option><option value="smallest">Smallest INR first</option><option value="profit-high">Highest FIFO P&amp;L</option><option value="profit-low">Lowest FIFO P&amp;L</option></select>
  <div class="journal-date-range"><label>FROM <input id="tradeDateFrom" type="date" aria-label="From date"></label><label>TO <input id="tradeDateTo" type="date" aria-label="To date"></label></div>
  <button class="btn" id="clearTradeFilters" type="button">Clear filters</button>
 </div>
@@ -952,20 +960,30 @@ function renderPerformanceAnalytics(f){
 }
 
 function visibleTrades(){
- const q=$('tradeSearch').value.trim().toLowerCase(),sideFilter=$('tradeSideFilter').value,sort=$('tradeSort').value,statusFilter=$('tradeStatusFilter').value,from=$('tradeDateFrom').value,to=$('tradeDateTo').value;
+ const q=$('tradeSearch').value.trim().toLowerCase(),sideFilter=$('tradeSideFilter').value,sort=$('tradeSort').value,statusFilter=$('tradeStatusFilter').value,resultFilter=$('tradeResultFilter').value,from=$('tradeDateFrom').value,to=$('tradeDateTo').value;
  if(from&&to&&from>to)return [];
+ const f=fifo(),knownStatuses=['Completed','Pending','Cancelled'];
  const rows=trades.filter(t=>{
   if(sideFilter!=='ALL'&&t.side!==sideFilter)return false;
-  if(statusFilter!=='ALL'&&String(t.status||'Completed')!==statusFilter)return false;
+  const status=String(t.status||'Completed');
+  if(statusFilter==='OTHER'&&knownStatuses.includes(status))return false;
+  if(statusFilter!=='ALL'&&statusFilter!=='OTHER'&&status!==statusFilter)return false;
   if(from&&String(t.date)<from)return false;
   if(to&&String(t.date)>to)return false;
+  const sale=f.sales[t.id];
+  if(resultFilter==='PROFIT'&&(!sale||sale.pnl<=0.005))return false;
+  if(resultFilter==='LOSS'&&(!sale||sale.pnl>=-0.005))return false;
+  if(resultFilter==='PARTIAL'&&(!sale||sale.unmatched<=1e-8))return false;
+  if(resultFilter==='MATCHED'&&(!sale||sale.matched<=1e-8||sale.unmatched>1e-8))return false;
   if(!q)return true;
   return [t.date,t.time,t.side,t.amount,t.rate,t.qty,t.fee,t.reference,t.status].some(v=>String(v??'').toLowerCase().includes(q));
  });
  rows.sort((a,b)=>{
   if(sort==='oldest')return(a.date+' '+a.time).localeCompare(b.date+' '+b.time);
   if(sort==='largest')return n(b.amount)-n(a.amount)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
-  if(sort==='smallest')return n(a.amount)-n(b.amount)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
+  if(sort==='smallest')return n(a.amount)-n(b.amount)||(b.date+' '+a.time).localeCompare(a.date+' '+b.time);
+  if(sort==='profit-high')return n(f.sales[b.id]?.pnl)-n(f.sales[a.id]?.pnl)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
+  if(sort==='profit-low')return n(f.sales[a.id]?.pnl)-n(f.sales[b.id]?.pnl)||(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
   return(b.date+' '+b.time).localeCompare(a.date+' '+a.time);
  });
  return rows;
@@ -1184,7 +1202,7 @@ function importBackupFile(event){
    side:String(t.side).toUpperCase(),amount:n(t.amount),rate:n(t.rate),qty:n(t.qty)||(n(t.rate)>0?n(t.amount)/n(t.rate):0),
    fee:Math.max(0,n(t.fee)),status:String(t.status||'Completed'),reference:String(t.reference||t.orderId||'')
   }));
-  const fresh=incoming.filter(t=>!existing.has(t.id));
+  const fresh=incoming.filter(t=>{if(existing.has(t.id))return false;existing.add(t.id);return true});
   if(!fresh.length){message('No new trades found. Existing records were left unchanged.');event.target.value='';return}
   const before=trades.slice();trades=trades.concat(fresh);journalPage=1;
   try{save();render();message(fresh.length+' new trades merged. Existing trades and settings were preserved.')}
@@ -1329,6 +1347,6 @@ function init(){load();initMotion();initMegaMotion();applyTheme(localStorage.get
  e.preventDefault();current.setDate(current.getDate()+delta);
  const next=$('heatmapGrid').querySelector('[data-heat-date="'+heatDate(current)+'"]');
  if(next){next.focus();next.click()}
- });$('themeBtn').addEventListener('click',toggleTheme);$('importBtn').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',importBackupFile);document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;calcQty();$('amount').focus()}));document.querySelectorAll('[data-chart-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.chartRange;renderPerformanceAnalytics(fifo())}));$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',updateJournalFilters);$('tradeSideFilter').addEventListener('change',updateJournalFilters);$('tradeStatusFilter').addEventListener('change',updateJournalFilters);$('tradeSort').addEventListener('change',updateJournalFilters);$('tradeDateFrom').addEventListener('change',updateJournalFilters);$('tradeDateTo').addEventListener('change',updateJournalFilters);$('journalPageSize').addEventListener('change',()=>{journalPageSize=Math.max(10,Math.min(100,Number($('journalPageSize').value)||25));journalPage=1;render()});$('journalPrev').addEventListener('click',()=>changeJournalPage(-1));$('journalNext').addEventListener('click',()=>changeJournalPage(1));$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeStatusFilter').value='ALL';$('tradeSort').value='newest';$('tradeDateFrom').value='';$('tradeDateTo').value='';journalPage=1;render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+ });$('themeBtn').addEventListener('click',toggleTheme);$('importBtn').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',importBackupFile);document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;calcQty();$('amount').focus()}));document.querySelectorAll('[data-chart-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.chartRange;renderPerformanceAnalytics(fifo())}));$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',updateJournalFilters);$('tradeSideFilter').addEventListener('change',updateJournalFilters);$('tradeStatusFilter').addEventListener('change',updateJournalFilters);$('tradeResultFilter').addEventListener('change',updateJournalFilters);$('tradeSort').addEventListener('change',updateJournalFilters);$('tradeDateFrom').addEventListener('change',updateJournalFilters);$('tradeDateTo').addEventListener('change',updateJournalFilters);$('journalPageSize').addEventListener('change',()=>{journalPageSize=Math.max(10,Math.min(100,Number($('journalPageSize').value)||25));journalPage=1;render()});$('journalPrev').addEventListener('click',()=>changeJournalPage(-1));$('journalNext').addEventListener('click',()=>changeJournalPage(1));$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeStatusFilter').value='ALL';$('tradeResultFilter').value='ALL';$('tradeSort').value='newest';$('tradeDateFrom').value='';$('tradeDateTo').value='';journalPage=1;render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

@@ -214,7 +214,7 @@ function svgSignedBars(rows,targetId,key,formatter){
  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Profit and loss bar chart">'+grid+bars+labels+'</svg>';
 }
 function renderPerformanceAnalytics(f){
- const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:(grossWins>0?Infinity:null),averagePnl=sellResults.length?f.realized/sellResults.length:null;
+ const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),breakeven=sellResults.filter(x=>Math.abs(x.result.pnl)<=0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:(grossWins>0?Infinity:null),averagePnl=sellResults.length?f.realized/sellResults.length:null;
  const daily={};completed.forEach(t=>{const d=daily[t.date]||{date:t.date,buyCount:0,sellCount:0,buyTurnover:0,sellTurnover:0,pnl:0};if(t.side==='BUY'){d.buyCount++;d.buyTurnover+=t.amount}else{d.sellCount++;d.sellTurnover+=t.amount;d.pnl+=f.sales[t.id]?.pnl||0}daily[t.date]=d});
  const days=Object.values(daily).sort((a,b)=>a.date.localeCompare(b.date)),cumulative=[];let running=0;days.forEach(d=>{running+=d.pnl;cumulative.push({...d,cumulative:running,capital:prefs.startingCapital>0?prefs.startingCapital+running:0,roi:prefs.startingCapital>0?running/prefs.startingCapital*100:0,label:d.date})});
  const monthlyMap={};days.forEach(d=>{const month=(d.date||'').slice(0,7)||'Unknown';monthlyMap[month]=(monthlyMap[month]||0)+d.pnl});const months=Object.entries(monthlyMap).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,pnl])=>({date,label:date,pnl}));
@@ -223,7 +223,7 @@ function renderPerformanceAnalytics(f){
  const kpis=[
   ['REALIZED ROI',roi===null?'Set capital':roi.toFixed(2)+'%','Realized P&amp;L ÷ starting capital',roi===null?'':roi>=0?'green':'red'],
   ['ESTIMATED ROI',estimatedRoi===null?'Add mark rate':estimatedRoi.toFixed(2)+'%','Includes estimated unrealized inventory P&amp;L',estimatedRoi===null?'':estimatedRoi>=0?'green':'red'],
-  ['WIN RATE',winRate===null?'—':winRate.toFixed(1)+'%',wins.length+' wins / '+losses.length+' losses',''],
+  ['WIN RATE',winRate===null?'—':winRate.toFixed(1)+'%',wins.length+' wins / '+losses.length+' losses / '+breakeven.length+' breakeven',''],
   ['PROFIT FACTOR',profitFactor===null?'—':Number.isFinite(profitFactor)?profitFactor.toFixed(2):'∞','Gross wins ÷ absolute gross losses',''],
   ['AVERAGE P&amp;L / SELL',averagePnl===null?'—':money(averagePnl),sellResults.length+' matched SELL orders',''],
   ['BEST / WORST DAY',best===null?'—':money(best)+' / '+money(worst),'Daily realized P&amp;L',''],

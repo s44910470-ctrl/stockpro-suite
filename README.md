@@ -1,5 +1,23 @@
 # OTC Desk — P2P Profit Calculator
 
+## AI Trade Coach (on-device analysis)
+
+- Analyses saved browser trades over 30 days, 90 days or all history using the same FIFO engine as the dashboard.
+- Reports realized P&L, win rate, profit factor, expectancy, fees, daily drawdown, unmatched SELL quantity, holding time and pending-order age.
+- Generates evidence-backed process-review suggestions for cost-basis gaps, repeated losses, fee share, loss concentration, losing streaks and ageing inventory.
+- Timing and weekday patterns require at least two matched SELLs per group. Historical correlation does not prove causation or predict future results.
+- Optional setup/review notes are checked for recurring themes such as FOMO/late entry, stop-loss issues, news/volatility, setup confirmation, execution mistakes and risk sizing. Keyword matches are review prompts, not proof of cause.
+- Ask Your Data answers common questions about win rate, best/worst trades, fees, timing, holding time, inventory, pending orders, drawdown and suggestions. The report can be copied.
+- Privacy: this first version runs in the browser. It does not send trades to an AI provider or make cloud API calls.
+- Model limitation: it is an explainable rule-based analyst, not a connected generative AI/LLM. A real LLM requires a secure server-side endpoint and separately configured provider key. Never place that secret in this public static website.
+- Educational journal review only; not a trading signal or financial advice.
+
+## Trade setup / review notes
+
+- Every BUY/SELL can include an optional 500-character note.
+- Notes are saved with trades, included in JSON/CSV, searchable in the journal and shown in mobile history and the selected-day calendar.
+- Existing trades without notes remain valid.
+
 ## 59-pass whole-site improvement register
 
 This register records the 59 distinct workspace enhancements now included across the full OTC Desk site.

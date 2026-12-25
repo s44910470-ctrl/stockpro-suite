@@ -917,15 +917,16 @@ function save(){
 function setSide(v){side=v;$('buyBtn').className=v==='BUY'?'active buy':'';$('sellBtn').className=v==='SELL'?'active sell':'';$('buyBtn').setAttribute('aria-pressed',String(v==='BUY'));$('sellBtn').setAttribute('aria-pressed',String(v==='SELL'));$('saveTrade').textContent=($('editId').value?'Update ':'Add ')+v+' trade';updateTradePreview()}
 
 function updateTradePreview(){
- const amount=Math.max(0,n($('amount').value)),rate=Math.max(0,n($('rate').value)),fee=Math.max(0,n($('fee').value)),quantity=amount>0&&rate>0?amount/rate:0;
+ const frame=fifo(),amount=Math.max(0,n($('amount').value)),rate=Math.max(0,n($('rate').value)),fee=Math.max(0,n($('fee').value)),quantity=amount>0&&rate>0?amount/rate:0;
  const cash=side==='BUY'?amount+fee:Math.max(0,amount-fee),effective=quantity>0?cash/quantity:0,after=side==='BUY'?frame.inventory+quantity:Math.max(0,frame.inventory-Math.min(quantity,frame.inventory));
- const frame=fifo(),sellExcess=side==='SELL'&&quantity>frame.inventory+1e-8;
+ const sellExcess=side==='SELL'&&quantity>frame.inventory+1e-8,feeExceeds=side==='SELL'&&amount>0&&fee>amount;
  $('previewCash').textContent=money(cash);$('previewCash').className=side==='BUY'?'red':'green';
  $('previewRate').textContent=effective?money(effective):'—';
  $('previewInventory').textContent=qty(frame.inventory)+' USDT';
- $('previewInventory').className=sellExcess?'red':'';$('previewFee').textContent=amount>0?(fee/amount*100).toFixed(2)+'%':'0.00%';$('previewAfter').textContent=qty(after)+' USDT';
- $('previewNote').textContent=!(amount>0&&rate>0)?'Enter amount and rate to see a live trade preview.':side==='BUY'?'Estimated BUY cash outflow including fee. New USDT will be added to FIFO inventory.':sellExcess?'Warning: this SELL exceeds available recorded inventory by '+qty(quantity-frame.inventory)+' USDT. Unmatched quantity will not receive a FIFO cost.':'Estimated SELL cash received after fee. Actual realized P&L will use FIFO lots.';
- $('tradePreview').classList.toggle('preview-warning',sellExcess);
+ $('previewInventory').className=sellExcess?'red':'';
+ $('previewFee').textContent=amount>0?(fee/amount*100).toFixed(2)+'%':'0.00%';$('previewAfter').textContent=qty(after)+' USDT';
+ $('previewNote').textContent=feeExceeds?'Warning: SELL fee is greater than the INR amount. Reduce the fee before saving.':!(amount>0&&rate>0)?'Enter amount and rate to see a live trade preview.':side==='BUY'?'Estimated BUY cash outflow including fee. New USDT will be added to FIFO inventory.':sellExcess?'Warning: this SELL exceeds available recorded inventory by '+qty(quantity-frame.inventory)+' USDT. Unmatched quantity will not receive a FIFO cost.':'Estimated SELL cash received after fee. Actual realized P&L will use FIFO lots.';
+ $('tradePreview').classList.toggle('preview-warning',sellExcess||feeExceeds);
 }
 function saveTradeDraft(){
  if($('editId').value)return;

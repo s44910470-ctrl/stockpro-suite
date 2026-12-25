@@ -953,6 +953,7 @@ function renderPerformanceAnalytics(f){
 
 function visibleTrades(){
  const q=$('tradeSearch').value.trim().toLowerCase(),sideFilter=$('tradeSideFilter').value,sort=$('tradeSort').value,statusFilter=$('tradeStatusFilter').value,from=$('tradeDateFrom').value,to=$('tradeDateTo').value;
+ if(from&&to&&from>to)return [];
  const rows=trades.filter(t=>{
   if(sideFilter!=='ALL'&&t.side!==sideFilter)return false;
   if(statusFilter!=='ALL'&&String(t.status||'Completed')!==statusFilter)return false;
@@ -1171,6 +1172,7 @@ function applyTheme(theme){
 function toggleTheme(){applyTheme(currentTheme==='dark'?'light':'dark')}
 function importBackupFile(event){
  const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(file.size>15*1024*1024){message('Backup is larger than 15 MB. Nothing was imported.');event.target.value='';return}
  const reader=new FileReader();
  reader.onload=()=>{
   let payload;try{payload=JSON.parse(String(reader.result||''))}catch{message('That file is not valid JSON.');event.target.value='';return}
@@ -1184,7 +1186,7 @@ function importBackupFile(event){
   }));
   const fresh=incoming.filter(t=>!existing.has(t.id));
   if(!fresh.length){message('No new trades found. Existing records were left unchanged.');event.target.value='';return}
-  const before=trades.slice();trades=trades.concat(fresh);
+  const before=trades.slice();trades=trades.concat(fresh);journalPage=1;
   try{save();render();message(fresh.length+' new trades merged. Existing trades and settings were preserved.')}
   catch(err){trades=before;render();message('Import failed: '+err.message)}
   event.target.value='';
@@ -1266,7 +1268,7 @@ function render(){
  const filteredTrades=visibleTrades(),totalPages=Math.max(1,Math.ceil(filteredTrades.length/journalPageSize));journalPage=Math.min(journalPage,totalPages);
  const fromIndex=(journalPage-1)*journalPageSize,sorted=filteredTrades.slice(fromIndex,fromIndex+journalPageSize);
  $('tradeCount').textContent=filteredTrades.length===trades.length?trades.length+' TRADES':filteredTrades.length+' / '+trades.length+' MATCHED';
- $('historyResult').textContent=filteredTrades.length===trades.length?'Showing all saved trades.':'Showing '+filteredTrades.length+' matching trades from '+trades.length+' saved records.';
+ const invalidDateRange=$('tradeDateFrom').value&&$('tradeDateTo').value&&$('tradeDateFrom').value>$('tradeDateTo').value;$('historyResult').textContent=invalidDateRange?'From date cannot be after To date.':(filteredTrades.length===trades.length?'Showing all saved trades.':'Showing '+filteredTrades.length+' matching trades from '+trades.length+' saved records.');
  $('journalPageInfo').textContent=filteredTrades.length?'Page '+journalPage+' of '+totalPages+' · rows '+(fromIndex+1)+'–'+Math.min(fromIndex+journalPageSize,filteredTrades.length):'No matching trades';
  $('journalPrev').disabled=journalPage<=1;$('journalNext').disabled=journalPage>=totalPages;
  $('tradeRows').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<tr><td>'+esc(t.date)+'<br>'+esc(t.time)+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></td><td><span class="badge '+String(t.status||'Completed').toLowerCase()+'">'+esc(t.status||'Completed')+'</span></td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</td><td><div class="row-actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></td></tr>'}).join('');
@@ -1279,7 +1281,7 @@ function commit(e){e.preventDefault();const amount=Number($('amount').value),rat
  const t={id:$('editId').value||'trade-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:$('tradeDate').value,time:$('tradeTime').value,side,amount,rate,qty:amount/rate,fee,status:$('tradeStatus').value||'Completed',reference:$('reference').value.trim()};
  if(!t.date||!t.time){message('Enter date and time.');return}if(t.reference&&trades.some(x=>x.id!==t.id&&x.reference.toLowerCase()===t.reference.toLowerCase())){message('This Order ID is already recorded.');return}
  const before=trades.slice(),i=trades.findIndex(x=>x.id===t.id);if(i<0)trades.push(t);else trades[i]=t;
- try{save();render();reset();message('Trade saved. FIFO P&L recalculated.')}catch(err){trades=before;render();message('Save failed: '+err.message)}
+ try{journalPage=1;save();render();reset();message('Trade saved. FIFO P&L recalculated.')}catch(err){trades=before;render();message('Save failed: '+err.message)}
 }
 function saveInventory(){const q=$('openingQty').value===''?0:Number($('openingQty').value),r=$('openingRate').value===''?0:Number($('openingRate').value),mark=$('markRate').value===''?0:Number($('markRate').value),capital=$('startingCapital').value===''?0:Number($('startingCapital').value);if(!Number.isFinite(q)||q<0||!Number.isFinite(r)||r<0||!Number.isFinite(mark)||mark<0||!Number.isFinite(capital)||capital<0){message('Enter valid non-negative inventory, mark and starting capital.');return}if(q>0&&r<=0){message('Enter the average cost for starting inventory.');return}
  const old={...prefs};prefs={...prefs,openingQty:q,openingRate:r,markRate:mark,startingCapital:capital};try{save();render();message('Inventory and starting capital saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}}

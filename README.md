@@ -81,6 +81,13 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Only days with completed trade activity are drawn as data points. The chart caption reports how many active trade days are present in the chosen calendar window.
 - Headline KPI cards remain lifetime totals; the selector changes the chart window, not the lifetime KPIs.
 
+## Advanced journal outcome filters
+
+- Isolate profitable matched SELLs, losing matched SELLs, partial/unmatched SELLs or fully matched SELLs.
+- Filter unusual or legacy statuses with **Other statuses**.
+- Sort the journal by highest or lowest realized FIFO P&L, in addition to date and INR amount.
+- Backup import deduplicates both IDs already saved in the browser and repeated IDs within the same imported file.
+
 ## Theme and backup safety
 
 - Light/dark theme preference is stored separately in the current browser and does not alter trade records.

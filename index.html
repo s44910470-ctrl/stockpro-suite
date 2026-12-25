@@ -380,11 +380,254 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
  .heat-cell,.heatmap-day-detail,.heatmap-nav-btn,.heatmap-today-btn{transition:none!important;animation:none!important}
 }
 
+
+/* WHOLE-SITE COMMAND CENTER DESIGN SYSTEM */
+:root{--app-bg:#080d18;--surface:#111d2e;--surface-2:#14243a;--surface-3:#0b1727;--stroke:#2a3b56;--stroke-soft:#ffffff12;--accent:#a98cff;--accent2:#62d9e8;--accent3:#ef8ac8;--text:#edf2fa;--muted:#8d9fb7;--success:#45d5ad;--danger:#fa879b}
+html{scroll-behavior:smooth;scroll-padding-top:142px}
+body{background:radial-gradient(ellipse at 80% -20%,#304b793b 0,transparent 39%),radial-gradient(ellipse at 10% 45%,#553b8730 0,transparent 40%),linear-gradient(145deg,#080d18,#0a1423 46%,#0b1220);color:var(--text)}
+body::before{opacity:.9}
+.shell{width:min(1440px,calc(100% - 44px));padding:18px 0 58px}
+.topbar{top:4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 13px;margin-bottom:9px;border:1px solid #ffffff13;border-radius:15px;background:#091422dd;backdrop-filter:blur(24px) saturate(160%);box-shadow:0 13px 34px #0005}
+.brand{text-decoration:none;min-width:0}
+.brand strong{font-size:13px;letter-spacing:2px}.brand small{font-size:8px;letter-spacing:1.45px;color:#8fa2ba}
+.mark{background:linear-gradient(140deg,#d7c7ff,#8366d7 65%,#58c4d6);color:#111827;border-radius:12px;box-shadow:0 0 0 4px #a98cff13,0 10px 27px #8a65e844}
+.topbar-center{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#9cacc1;font-size:8px;font-weight:900;letter-spacing:1px}
+.topbar-center i{height:13px;width:1px;background:#40516a;margin:0 3px}
+.topbar-center span:last-child{color:#c4d0df;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.topbar-status-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#49d7ae;box-shadow:0 0 12px #49d7ae;animation:softPulse 2.5s ease-in-out infinite}
+.topbar-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px}
+.topbar-actions .btn{min-height:36px;padding:8px 11px;font-size:9px}
+.icon-btn{width:36px;height:36px;border:1px solid #394a67;border-radius:10px;background:#15233a;color:#ddd2ff;font-size:16px;cursor:pointer;transition:all .22s ease}
+.icon-btn:hover{transform:translateY(-2px) rotate(12deg);border-color:#ad94f0;box-shadow:0 8px 22px #a98cff24}
+.topbar-secondary{background:#101d30;border-color:#34435d}
+.topbar .primary{background:linear-gradient(115deg,#b49aff,#8068dd 60%,#4e9fae);color:#101522;border:0;box-shadow:0 7px 22px #9878ed28}
+.quick-nav{top:67px;display:flex;gap:4px;padding:7px 9px;border:1px solid #ffffff12;border-radius:13px;background:#0b1727df;backdrop-filter:blur(22px) saturate(145%);box-shadow:0 9px 26px #0003}
+.quick-nav a,.quick-nav button{padding:8px 10px;color:#a7b6ca;border-radius:8px}
+.quick-nav a:hover,.quick-nav button:hover,.quick-nav a:focus-visible{background:#282341;border-color:#7d67af;color:#e7ddff}
+.quick-nav .focus-toggle{margin-left:auto;background:#1a2135;border-color:#3b4b68;color:#d3c8ff}
+.hero{padding:27px 2px 19px;align-items:center;min-height:146px}
+.hero-main{max-width:760px}
+.kicker{color:#bda6ff;letter-spacing:2px}
+.hero h1{margin:8px 0 7px;font-size:clamp(29px,4.2vw,46px);font-weight:900;letter-spacing:-1.6px;line-height:1.08}
+.hero .subtitle{max-width:740px;color:#9babc0;font-size:12px;line-height:1.7}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.hero-tags span{padding:6px 9px;border:1px solid #3a4360;border-radius:99px;background:#141f33;color:#bcb0e4;font-size:8px;font-weight:850;letter-spacing:.35px}
+.hero-status-card{width:min(300px,34%);padding:14px 15px;border:1px solid #394565;border-radius:13px;background:radial-gradient(circle at 100% 0,#7352a62a,transparent 52%),linear-gradient(140deg,#16243a,#0e192a);box-shadow:0 14px 35px #0004,inset 0 1px #ffffff0d}
+.hero-status-top{display:flex;align-items:center;gap:7px;color:#9daec2;font-size:8px;font-weight:900;letter-spacing:1.1px}
+.hero-status-card>strong{display:block;margin-top:12px;color:#e9e1ff;font-size:19px;font-weight:850;letter-spacing:-.3px}
+.hero-status-card>small{display:block;margin-top:5px;color:#8fa2bb;font-size:9px;line-height:1.5}
+.hero-status-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid #ffffff12;color:#8fa6ba;font-size:7px;font-weight:850;letter-spacing:.55px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.stat{position:relative;overflow:hidden;padding:17px;border:1px solid #31435f;border-radius:15px;background:linear-gradient(145deg,#182b43ed,#101c2fee 75%);box-shadow:0 13px 34px #0003,inset 0 1px #ffffff0a}
+.stat::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:linear-gradient(90deg,transparent,#b59cff9b,transparent)}
+.stat .label{color:#9baec4;font-size:8px;letter-spacing:1.15px}
+.stat .value{font-size:clamp(21px,2.35vw,29px);font-weight:900;letter-spacing:-.8px}
+.stat .muted{font-size:9px;color:#7f94aa}
+.panel,.goal-panel,.today-panel{border-radius:16px;border-color:#2b3e59;background:linear-gradient(145deg,#14243aee,#0e1a2bed 86%);box-shadow:0 16px 42px #0003,inset 0 1px #ffffff08}
+.panel{padding:19px}
+.head h2{font-size:14px;font-weight:850;letter-spacing:.1px}
+.head p{font-size:9px;color:#8599b1;line-height:1.55}
+.count{background:#1d2b42;border:1px solid #3a4b66;color:#c3cce0;border-radius:99px;padding:6px 9px;font-size:8px;letter-spacing:.7px}
+.grid{grid-template-columns:minmax(310px,.92fr) minmax(0,1.08fr);gap:14px}
+.grid>.panel{box-shadow:0 16px 42px #0004,inset 0 1px #ffffff08}
+.side{border-color:#364764;background:#0a1525}
+.side button{padding:12px;font-size:10px}
+.side .active.buy{background:linear-gradient(120deg,#114d45,#14392f);color:#74efc4;box-shadow:inset 0 0 0 1px #45d5ad3c,0 5px 20px #32cb9a1a}
+.side .active.sell{background:linear-gradient(120deg,#562838,#3c202e);color:#ff9dad;box-shadow:inset 0 0 0 1px #ef8a9e44,0 5px 20px #eb63831a}
+.field label{font-size:9px;letter-spacing:.2px;color:#a4b5c8}
+.field input,.history-tools input,.history-tools select,.field select{border:1px solid #334b67;background:linear-gradient(145deg,#0a1626,#0d1c2f);border-radius:9px;color:#eef4fa}
+.field input,.field select{height:45px}
+.field input:focus,.field select:focus,.history-tools input:focus,.history-tools select:focus{border-color:#a98cff;box-shadow:0 0 0 3px #a98cff21,0 0 22px #8e71e11a}
+.field input[readonly]{background:#112b3c;color:#75d9e8;border-color:#305c70}
+.qty{padding:14px 15px;border-radius:12px;border-color:#326078;background:linear-gradient(125deg,#0e3345,#13283c);box-shadow:inset 0 1px #ffffff09}
+.qty strong{font-size:22px;color:#8ce9e8}
+.btn{border-radius:9px;border-color:#3c506c;background:#172941;color:#dce7f3}
+.btn.primary{background:linear-gradient(115deg,#b8a1ff,#7e69dc 62%,#4e9fae);color:#111a2c;border:0}
+.actions .btn{min-height:43px}
+.amount-presets{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.amount-presets span{margin-right:3px;color:#849bb2;font-size:7px;font-weight:900;letter-spacing:.9px}
+.amount-presets button{padding:6px 8px;border:1px solid #354a66;border-radius:7px;background:#14233a;color:#b9c8dc;font-size:8px;font-weight:850;cursor:pointer;transition:all .18s ease}
+.amount-presets button:hover{border-color:#a98cff;background:#27213f;color:#e9dfff;transform:translateY(-2px)}
+.field select{width:100%;padding:0 10px;font:inherit;font-size:12px}
+.today-panel{margin:0 0 14px;padding:16px 17px;border:1px solid #2d405d;background:linear-gradient(120deg,#14243a,#101b2e);box-shadow:0 12px 35px #0003}
+.today-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.today-heading h2{margin:5px 0 4px;font-size:14px}.today-heading p{margin:0;color:#859ab2;font-size:9px}
+.today-date{padding:6px 9px;border:1px solid #394b66;border-radius:8px;background:#0d192a;color:#becce0;font-size:8px;font-weight:850;white-space:nowrap}
+.today-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.today-card{min-width:0;padding:11px 12px;border:1px solid #2e435f;border-radius:10px;background:linear-gradient(145deg,#192c44,#111e31);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.today-card small{display:block;color:#8fa5bd;font-size:7px;font-weight:900;letter-spacing:.9px}
+.today-card b{display:block;margin-top:7px;color:#eaf1f8;font-size:clamp(15px,1.7vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.today-card em{display:block;margin-top:4px;color:#7f95ab;font-size:8px;font-style:normal}
+.today-card:hover{transform:translateY(-3px);border-color:#8d77bf;box-shadow:0 10px 24px #0003}
+.goal-panel{margin-bottom:14px}
+.summary-panel,.daily-panel,.analytics-panel,.insights-panel,.heatmap-panel,.history{margin-top:14px}
+.summary-stat,.daily-stat,.analytics-kpi,.chart-card,.insight-card,.goal-metric{border-radius:11px}
+.analytics-panel .analytics-kpis{gap:10px}
+.analytics-kpi{padding:13px;border-color:#32445f;background:linear-gradient(145deg,#1a2b42,#111e30)}
+.analytics-kpi small{font-size:7px;letter-spacing:1px}
+.analytics-kpi b{font-size:clamp(16px,1.65vw,22px);font-weight:900}
+.analytics-main-head{align-items:flex-start}
+.analytics-head-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.range-switch{display:flex;gap:3px;padding:3px;border:1px solid #394b65;border-radius:9px;background:#0b1728}
+.range-switch button{min-width:34px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:#8fa2b8;font-size:8px;font-weight:900;cursor:pointer;transition:all .18s ease}
+.range-switch button:hover{color:#eee5ff;background:#211c38}
+.range-switch button.active{background:linear-gradient(120deg,#a68af4,#7061d0);color:#11172a;box-shadow:0 3px 12px #9e7aff38}
+.chart-card{border-color:#30445f;background:linear-gradient(145deg,#172a42,#0e1a2b)}
+.chart-head h3{font-size:11px;font-weight:850}
+.chart-head p{font-size:8px}
+.chart-tag{background:#18283f;border-color:#41536e;color:#c5cde0}
+.chart-canvas{min-height:235px}
+.chart-canvas svg{min-height:210px}
+.daily-chart,.daily-stat,.summary-stat{border-color:#2d425e}
+.daily-stat{background:linear-gradient(145deg,#182a41,#101d2e)}
+.summary-stat{background:linear-gradient(145deg,#182a41,#101d2e)}
+.status-chip{background:#111f32;border-color:#354966;color:#b7c5d7}
+.table-wrap,.summary-scroll,.daily-table,.heat-day-table-wrap{border-color:#30445e;border-radius:10px}
+th{background:#172940;color:#9bacc0}
+td{border-top-color:#263951}
+tr:hover td{background:#1c2c42}
+.badge{letter-spacing:.35px}
+.badge.pending{background:#443719;color:#f3d58d}
+.badge.cancelled{background:#3b2330;color:#ed9aac}
+.badge.completed{background:#133a34;color:#80e4c2}
+.history-tools input,.history-tools select{height:41px}
+.history-result{color:#8ba1b8;font-size:8px}
+.heatmap-day-detail{border-color:#344964;background:linear-gradient(145deg,#162941,#101c2d)}
+.insight-card{border-color:#344863;background:linear-gradient(145deg,#1a2b44,#111d30)}
+.insight-narrative{border-color:#4a4770;background:linear-gradient(110deg,#192a43,#241e3c)}
+.footer{color:#768ba4;letter-spacing:1.3px}
+.toast{border-color:#a991ed;background:linear-gradient(100deg,#ddd0ff,#97dfe5);color:#15182a}
+@media(hover:hover) and (pointer:fine){
+ .panel:hover,.stat:hover,.goal-panel:hover{border-color:#455b7b}
+ .chart-card:hover{transform:translateY(-3px);box-shadow:0 19px 38px #0005,0 0 25px #9073d91a}
+}
+@media(max-width:1050px){
+ .shell{width:min(100% - 30px,1100px)}
+ .topbar{grid-template-columns:1fr auto}
+ .topbar-center{display:none}
+ .quick-nav{top:62px}
+ .topbar-actions{grid-column:2}
+ .today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ .shell{width:calc(100% - 22px);padding-top:10px}
+ .topbar{grid-template-columns:1fr;gap:8px}
+ .topbar-actions{grid-column:1;justify-content:flex-start;flex-wrap:wrap}
+ .quick-nav{top:108px}
+ .quick-nav .focus-toggle{margin-left:0}
+ .hero{align-items:flex-start}
+ .hero-status-card{width:230px}
+ .grid{grid-template-columns:1fr}
+ .analytics-main-head{display:grid;grid-template-columns:1fr;gap:9px}
+ .analytics-head-tools{justify-content:space-between}
+ .analytics-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .topbar{top:1px;padding:9px;border-radius:12px}
+ .topbar-actions{gap:5px}
+ .topbar-actions .btn{padding:8px 9px;font-size:8px;min-height:32px}
+ .icon-btn{width:32px;height:32px}
+ .quick-nav{top:105px}
+ .quick-nav a{font-size:8px;padding:7px 8px}
+ .hero{display:grid;grid-template-columns:1fr;gap:13px;padding:21px 1px 15px}
+ .hero h1{font-size:29px}
+ .hero-status-card{width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:12px}
+ .stat .value{font-size:19px}
+ .today-panel{padding:12px}
+ .today-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .today-card{padding:9px}
+ .today-card b{font-size:15px}
+ .today-heading{align-items:flex-start}
+ .today-heading p{max-width:220px;line-height:1.5}
+ .panel{padding:13px}
+ .analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chart-canvas{min-height:190px}
+ .chart-canvas svg{min-height:180px}
+ .history-tools{grid-template-columns:1fr 1fr}
+ .history-tools input{grid-column:1/-1}
+ .history-tools .btn{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ .today-card,.amount-presets button,.icon-btn{transition:none!important}
+ .today-card:hover,.amount-presets button:hover,.icon-btn:hover{transform:none}
+}
+body.theme-light{
+ --app-bg:#edf2f8;--surface:#fff;--surface-2:#f3f6fb;--surface-3:#f7f9fc;--stroke:#d6dfeb;--text:#172438;--muted:#60758c;
+ background:radial-gradient(ellipse at 85% -10%,#d2c6f355,transparent 40%),linear-gradient(145deg,#edf2f8,#e8eef7);
+ color:#172438
+}
+body.theme-light .topbar,body.theme-light .quick-nav{background:#ffffffdd;border-color:#d9e2ed;box-shadow:0 10px 30px #18304a12}
+body.theme-light .brand strong,body.theme-light .hero h1,body.theme-light .head h2,body.theme-light .today-heading h2{color:#172438}
+body.theme-light .topbar-center,body.theme-light .quick-nav a{color:#52677f}
+body.theme-light .hero .subtitle,body.theme-light .head p,body.theme-light .today-heading p{color:#62778e}
+body.theme-light .panel,body.theme-light .goal-panel,body.theme-light .today-panel,body.theme-light .stat,body.theme-light .chart-card,body.theme-light .insight-card,body.theme-light .summary-stat,body.theme-light .analytics-kpi,body.theme-light .daily-stat{background:linear-gradient(145deg,#fff,#f2f6fb);border-color:#d5deea;box-shadow:0 10px 28px #1936530c}
+body.theme-light .stat .label,body.theme-light .analytics-kpi small,body.theme-light .summary-stat small,body.theme-light .today-card small,body.theme-light .insight-card small{color:#637991}
+body.theme-light .stat .value,body.theme-light .summary-stat b,body.theme-light .analytics-kpi b,body.theme-light .today-card b,body.theme-light .insight-card b{color:#14243a}
+body.theme-light .muted,body.theme-light .analytics-kpi em,body.theme-light .summary-stat em,body.theme-light .today-card em,body.theme-light .insight-card em{color:#72869a}
+body.theme-light .field input,body.theme-light .field select,body.theme-light .history-tools input,body.theme-light .history-tools select{background:#fff;color:#172438;border-color:#cdd9e7}
+body.theme-light .btn,body.theme-light .topbar-secondary{background:#eef3fa;color:#293d56;border-color:#ccd8e5}
+body.theme-light .topbar .primary{background:linear-gradient(120deg,#b6a3fa,#83c9d5);color:#182139}
+body.theme-light .count,body.theme-light .status-chip,body.theme-light .chart-tag,body.theme-light .today-date{background:#eef3f9;color:#51667f;border-color:#d4dfeb}
+body.theme-light th{background:#e9eff7;color:#536a82}
+body.theme-light td{color:#243851;border-top-color:#e1e8f0}
+body.theme-light tr:hover td{background:#f0f5fa}
+body.theme-light .heatmap-scroll,body.theme-light .heatmap-day-detail{background:#f6f9fc;border-color:#d4dfeb}
+body.theme-light .heatmap-chip{background:#edf2f8;border-color:#d3deea;color:#50667e}
+body.theme-light .heat-day-head h3,body.theme-light .heat-day-trades-title strong{color:#1b2b41}
+body.theme-light .heat-day-metric{background:#fff;border-color:#d9e2ed}
+body.theme-light .heat-day-metric small{color:#657b93}
+body.theme-light .heat-day-metric b{color:#182b42}
+body.theme-light .heat-day-table th{background:#e7eef7}
+body.theme-light .heat-day-table td{color:#293e56}
+body.theme-light .goal-panel{background:radial-gradient(ellipse at 85% 0,#ded0ff,transparent 38%),linear-gradient(135deg,#fff,#eef2fa)}
+body.theme-light .goal-copy h2,body.theme-light .goal-ring-inner strong{color:#1e2c46}
+body.theme-light .goal-copy p,body.theme-light .goal-note{color:#647991}
+body.theme-light .goal-metric{background:linear-gradient(145deg,#fff,#f0f4fb);border-color:#d6ddeb}
+body.theme-light .goal-metric small,body.theme-light .goal-metric em{color:#62758d}
+body.theme-light .goal-metric b{color:#152741}
+body.theme-light .goal-ring-inner{background:#eef2fb;border-color:#c3b4e9}
+body.theme-light .goal-ring-inner small{color:#756b95}
+body.theme-light .range-switch{background:#edf2f8;border-color:#d0dbe8}
+body.theme-light .range-switch button{color:#61778f}
+body.theme-light .range-switch button.active{background:linear-gradient(120deg,#b6a3fa,#83c9d5);color:#172438}
+body.theme-light .insight-narrative{background:linear-gradient(110deg,#edf2fa,#f0eaff);color:#52667f;border-color:#d4d9ed}
+body.theme-light .insight-narrative strong{color:#6654a5}
+body.theme-light .empty,body.theme-light .chart-empty-note{color:#6d8197}
+body.theme-light .history-result{color:#637990}
+body.theme-light .local{background:#e8f7f3;color:#237e68;border-color:#b5e3d7}
+body.theme-light .topbar-status-dot{background:#24ae89}
+body.theme-light .hero-tags span{background:#f0edfb;color:#6656a1;border-color:#d7d0f0}
+body.theme-light .hero-status-card{background:linear-gradient(140deg,#fff,#eef2f9);border-color:#d5deeb}
+body.theme-light .hero-status-card>strong{color:#51417f}
+body.theme-light .hero-status-card>small,body.theme-light .hero-status-top,body.theme-light .hero-status-bottom{color:#697f96}
+body.theme-light .amount-presets button{background:#eff3fa;color:#52677e;border-color:#d3deea}
+body.theme-light .qty{background:#e5f5f6;border-color:#b5dbdf}
+body.theme-light .qty span{color:#527789}
+body.theme-light .qty strong{color:#167f88}
+body.theme-light .daily-table,body.theme-light .table-wrap,body.theme-light .summary-scroll{border-color:#d3deea}
+
 </style></head>
 <body><div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="ambient-fx" id="ambientFx" aria-hidden="true"></div><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div class="shell">
-<header class="topbar"><div class="brand"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P PROFIT CALCULATOR</small></div></div><button class="btn" id="csvBtn" type="button">Export CSV</button><button class="btn" id="backupBtn" type="button">Export JSON</button></header>
-<nav class="quick-nav" aria-label="Dashboard navigation"><span class="quick-label">QUICK JUMP</span><a href="#goalPanel">✦ Mission</a><a href="#tradeEntrySection">＋ Trade</a><a href="#summarySection">▦ Summary</a><a href="#analyticsSection">◌ Analytics</a><a href="#insightsSection">✧ Insights</a><a href="#heatmapSection">▥ Calendar</a><a href="#journalSection">☷ Journal</a><button class="focus-toggle" id="focusModeBtn" type="button">◉ Focus mode</button></nav>
-<section class="hero"><div><div class="kicker">INR ↔ USDT · SIMPLE FIFO ACCOUNTING</div><h1>Know your real P2P profit.</h1><p class="subtitle">Enter INR amount and rate. USDT quantity calculates automatically. Profit updates from completed BUY and SELL trades.</p></div><div class="local">● SAVED ON THIS DEVICE</div></section>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="OTC Desk home"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P TRADING COMMAND CENTER</small></div></a>
+ <div class="topbar-center"><span class="topbar-status-dot"></span><span>LOCAL WORKSPACE</span><i></i><span id="headerDate">—</span></div>
+ <div class="topbar-actions">
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">☼</button>
+  <button class="btn topbar-secondary" id="importBtn" type="button">Import JSON</button>
+  <button class="btn topbar-secondary" id="csvBtn" type="button">Export CSV</button>
+  <button class="btn primary" id="backupBtn" type="button">Backup ↓</button>
+  <input id="backupFile" type="file" accept=".json,application/json" hidden>
+ </div>
+</header>
+<nav class="quick-nav" aria-label="Dashboard navigation"><span class="quick-label">WORKSPACE</span><a href="#overviewSection">⌂ Overview</a><a href="#goalPanel">✦ Mission</a><a href="#tradeEntrySection">＋ Trade desk</a><a href="#summarySection">▦ Summary</a><a href="#dailySection">⌁ Daily P&amp;L</a><a href="#analyticsSection">◌ Analytics</a><a href="#insightsSection">✧ Insights</a><a href="#heatmapSection">▥ Calendar</a><a href="#journalSection">☷ Journal</a><button class="focus-toggle" id="focusModeBtn" type="button">◉ Focus mode</button></nav>
+<section class="hero dashboard-hero" id="overviewSection">
+ <div class="hero-main"><div class="kicker">INR ↔ USDT · P2P OPERATIONS</div><h1>Your trading command center.</h1><p class="subtitle">Track every order, manage inventory, understand realized FIFO performance and keep your profit mission in view.</p>
+  <div class="hero-tags"><span>✦ FIFO accounting</span><span>◈ Local-first data</span><span>⌁ Performance intelligence</span></div>
+ </div>
+ <div class="hero-status-card"><div class="hero-status-top"><span class="topbar-status-dot"></span> WORKSPACE STATUS</div><strong id="heroToday">—</strong><small id="heroTradePulse">Loading your trade activity…</small><div class="hero-status-bottom"><span>● SAVED ON THIS DEVICE</span><span id="heroCompletedCount">0 COMPLETED</span></div></div>
+</section>
 
 <section class="panel goal-panel" id="goalPanel">
  <div class="goal-content">
@@ -424,6 +667,17 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
 <article class="stat"><div class="label">AVERAGE INVENTORY COST</div><div class="value" id="avgCost">—</div><div class="muted">INR per USDT</div></article>
 <article class="stat"><div class="label">UNMATCHED SELL QTY</div><div class="value" id="unmatched">0.0000</div><div class="muted">SELL quantity without recorded BUY cost</div></article>
 </section>
+
+<section class="today-panel" id="todaySnapshot">
+ <div class="today-heading"><div><span class="kicker">YOUR ACTIVITY</span><h2>Today at a glance</h2><p>Live snapshot from trades saved on this device.</p></div><span class="today-date" id="todaySnapshotDate">—</span></div>
+ <div class="today-grid">
+  <article class="today-card"><small>ORDERS TODAY</small><b id="todayOrders">0</b><em id="todayOrderSplit">0 BUY · 0 SELL</em></article>
+  <article class="today-card"><small>COMPLETED TURNOVER</small><b id="todayTurnover">₹0.00</b><em>Completed BUY + SELL</em></article>
+  <article class="today-card"><small>REALIZED P&amp;L</small><b id="todayPnl">₹0.00</b><em>FIFO · SELL date</em></article>
+  <article class="today-card"><small>PENDING / CANCELLED</small><b id="todayPending">0</b><em id="todayPendingHint">No pending orders</em></article>
+ </div>
+</section>
+
 <section class="panel summary-panel" id="summarySection">
  <div class="head"><div><h2>Complete trading summary</h2><p>All transactions and completed-trade cashflow · fees included.</p></div><span class="count" id="summaryStatus">0 COMPLETED</span></div>
  <div class="summary-grid" id="summaryGrid"></div>
@@ -442,7 +696,9 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
 <div class="field"><label for="fee">Fee (₹)</label><input id="fee" type="number" min="0" step="0.01" value="0"><span class="hint">BUY fee adds to cost. SELL fee reduces proceeds.</span></div>
 <div class="field"><label for="tradeDate">Date</label><input id="tradeDate" type="date" required></div>
 <div class="field"><label for="tradeTime">Time</label><input id="tradeTime" type="time" step="1" required></div>
-<div class="field"><label for="reference">Order ID (optional)</label><input id="reference" type="text" maxlength="80" placeholder="Exchange order ID"></div></div>
+<div class="field"><label for="reference">Order ID (optional)</label><input id="reference" type="text" maxlength="80" placeholder="Exchange order ID"></div>
+<div class="field"><label for="tradeStatus">Order status</label><select id="tradeStatus"><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Cancelled">Cancelled</option></select></div></div>
+<div class="amount-presets" aria-label="Quick INR amount presets"><span>QUICK AMOUNT</span><button type="button" data-amount="1000">₹1K</button><button type="button" data-amount="2500">₹2.5K</button><button type="button" data-amount="5000">₹5K</button><button type="button" data-amount="10000">₹10K</button><button type="button" data-amount="25000">₹25K</button></div>
 <div class="qty"><span>USDT QUANTITY · AUTO</span><strong id="qty">0.000000</strong></div>
 <div class="actions"><button class="btn primary" id="saveTrade" type="submit">Add BUY trade</button><button class="btn" id="cancelEdit" type="button" hidden>Cancel edit</button></div></form>
 <div class="note"><strong>Profit method:</strong> BUY trades create USDT inventory. SELL trades match the oldest available BUY trades (FIFO). Only matched quantity contributes to realized P&amp;L.</div>
@@ -465,7 +721,8 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
 <div class="hint daily-hint">Daily P&amp;L is realized only on matched SELL quantity. Unmatched SELL quantity is shown separately and is not assigned an estimated cost.</div>
 </section>
 <section class="panel analytics-panel" id="analyticsSection">
- <div class="head"><div><h2>Performance analytics</h2><p>Capital, ROI, trading activity and profitability trends from completed trades.</p></div><span class="count">LIVE ANALYTICS</span></div>
+ <div class="head analytics-main-head"><div><h2>Performance analytics</h2><p>Capital, ROI, trading activity and profitability trends from completed trades.</p></div><div class="analytics-head-tools"><span class="count">LIFETIME KPIs</span><div class="range-switch" role="group" aria-label="Chart date range"><button type="button" data-chart-range="7">7D</button><button type="button" data-chart-range="30" class="active">30D</button><button type="button" data-chart-range="90">90D</button><button type="button" data-chart-range="all">ALL</button></div></div></div>
+ <div class="chart-range-caption" id="chartRangeCaption">Last 30 days · trade activity</div>
  <div class="analytics-kpis" id="performanceKpis"></div>
  <div class="analytics-grid">
   <article class="chart-card wide"><div class="chart-head"><div><h3>Capital growth</h3><p>Starting capital + cumulative realized P&amp;L · INR</p></div><span class="chart-tag" id="capitalGrowthNow">Set starting capital</span></div><div class="chart-canvas" id="capitalGrowthChart"></div><div class="chart-foot">Estimated capital path only. Deposits, withdrawals and external cash balances are not tracked.</div></article>
@@ -508,7 +765,7 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
 </div>
 <div class="history-result" id="historyResult" aria-live="polite">Showing all saved trades.</div>
 
-<div class="table-wrap"><table><thead><tr><th>DATE / TIME</th><th>TYPE</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>FIFO P&amp;L</th><th>ACTION</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>DATE / TIME</th><th>TYPE</th><th>STATUS</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>FIFO P&amp;L</th><th>ACTION</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
 <div class="mobile" id="mobileTrades"></div><div class="empty" id="emptyState">No trades yet. Add your first BUY or SELL above.</div></section>
 <footer class="footer">OTC DESK · LOCAL-FIRST · INR / USDT</footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -516,7 +773,7 @@ button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2
 const $=id=>document.getElementById(id),STATE='otc-p2p-simple-v1',LEGACY='otc-desk-state-v5',P2P='otc-desk-p2p-v4-plain',OLD='otc-desk-p2p-v3',SET='otc-desk-settings-v4',OLDSET='otc-desk-p2p-v3-settings';
 const n=v=>Number.isFinite(Number(v))?Number(v):0,money=v=>'₹'+n(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),qty=v=>n(v).toLocaleString('en-IN',{minimumFractionDigits:4,maximumFractionDigits:6}),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),clock=()=>{const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')};
-let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false ,heatmapMonths=6,heatmapShift=0,selectedHeatmapDate='';
+let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false,heatmapMonths=6,heatmapShift=0,selectedHeatmapDate='',analyticsRange='30',currentTheme='dark';
 function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 function message(v){$('toast').textContent=v;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2500)}
 function load(){
@@ -612,13 +869,14 @@ function saveGoalSettings(){
  try{save();render();message('Profit mission settings saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}
 }
 
+
 function renderPerformanceAnalytics(f){
  const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),breakeven=sellResults.filter(x=>Math.abs(x.result.pnl)<=0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:(grossWins>0?Infinity:null),averagePnl=sellResults.length?f.realized/sellResults.length:null;
  const daily={};completed.forEach(t=>{const d=daily[t.date]||{date:t.date,buyCount:0,sellCount:0,buyTurnover:0,sellTurnover:0,pnl:0};if(t.side==='BUY'){d.buyCount++;d.buyTurnover+=t.amount}else{d.sellCount++;d.sellTurnover+=t.amount;d.pnl+=f.sales[t.id]?.pnl||0}daily[t.date]=d});
  const days=Object.values(daily).sort((a,b)=>a.date.localeCompare(b.date)),cumulative=[];let running=0;days.forEach(d=>{running+=d.pnl;cumulative.push({...d,cumulative:running,capital:prefs.startingCapital>0?prefs.startingCapital+running:0,roi:prefs.startingCapital>0?running/prefs.startingCapital*100:0,label:d.date})});
  const monthlyMap={};days.forEach(d=>{const month=(d.date||'').slice(0,7)||'Unknown';monthlyMap[month]=(monthlyMap[month]||0)+d.pnl});const months=Object.entries(monthlyMap).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,pnl])=>({date,label:date,pnl}));
  let peak=0,maxDrawdown=0;cumulative.forEach(d=>{peak=Math.max(peak,d.cumulative);maxDrawdown=Math.max(maxDrawdown,peak-d.cumulative)});
- const dayPnl=days.map(d=>d.pnl),best=dayPnl.length?Math.max(...dayPnl):null,worst=dayPnl.length?Math.min(...dayPnl):null,roi=prefs.startingCapital>0?f.realized/prefs.startingCapital*100:null,estimatedRoi=prefs.startingCapital>0&&f.total!==null?f.total/prefs.startingCapital*100:null,totalBuyQty=buys.reduce((a,t)=>a+t.qty,0),totalSellQty=sells.reduce((a,t)=>a+t.qty,0),totalFees=completed.reduce((a,t)=>a+t.fee,0),turnover=completed.reduce((a,t)=>a+t.amount,0);
+ const dayPnl=days.map(d=>d.pnl),best=dayPnl.length?Math.max(...dayPnl):null,worst=dayPnl.length?Math.min(...dayPnl):null,roi=prefs.startingCapital>0?f.realized/prefs.startingCapital*100:null,estimatedRoi=prefs.startingCapital>0&&f.total!==null?f.total/prefs.startingCapital*100:null,totalBuyQty=buys.reduce((a,t)=>a+t.qty,0),totalSellQty=sells.reduce((a,t)=>a+t.qty,0),turnover=completed.reduce((a,t)=>a+t.amount,0);
  const kpis=[
   ['REALIZED ROI',roi===null?'Set capital':roi.toFixed(2)+'%','Realized P&amp;L ÷ starting capital',roi===null?'':roi>=0?'green':'red'],
   ['ESTIMATED ROI',estimatedRoi===null?'Add mark rate':estimatedRoi.toFixed(2)+'%','Includes estimated unrealized inventory P&amp;L',estimatedRoi===null?'':estimatedRoi>=0?'green':'red'],
@@ -632,13 +890,20 @@ function renderPerformanceAnalytics(f){
  $('performanceKpis').innerHTML=kpis.map(x=>'<article class="analytics-kpi"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
  $('capitalGrowthNow').textContent=prefs.startingCapital>0?money(prefs.startingCapital+f.realized)+' current estimate':'Set starting capital';
  $('roiNow').textContent=roi===null?'Set capital':roi.toFixed(2)+'% realized';
- const recent=cumulative.slice(-14),capitalBase={date:'Start',label:'Start',capital:prefs.startingCapital,cumulative:0,roi:0},capitalSeries=prefs.startingCapital>0?[capitalBase,...cumulative.slice(-13)]:recent;
- if(prefs.startingCapital>0)svgLineChart(capitalSeries,'capitalGrowthChart','capital','#d8b879',money,false);else $('capitalGrowthChart').innerHTML='<div class="chart-empty-note">Enter your starting capital in the Profit &amp; inventory panel to activate this graph.</div>';
- if(prefs.startingCapital>0)svgLineChart([capitalBase,...cumulative.slice(-13)],'roiChart','roi','#69cde2',v=>v.toFixed(2)+'%');else $('roiChart').innerHTML='<div class="chart-empty-note">ROI is not calculated until starting capital is entered.</div>';
- svgGroupedBars(days.slice(-14),'tradeCountChart','buyCount','sellCount','BUY','SELL','#39c99b','#f07888',v=>String(Math.round(v)));
- svgLineChart(recent,'cumulativePnlChart','cumulative','#69cde2',money);
- svgGroupedBars(days.slice(-14),'turnoverChart','buyTurnover','sellTurnover','BUY INR','SELL INR','#39c99b','#d8b879',v=>money(v));
- svgSignedBars(months.slice(-12),'monthlyPnlChart','pnl',money);
+ document.querySelectorAll('[data-chart-range]').forEach(b=>b.classList.toggle('active',b.dataset.chartRange===analyticsRange));
+ const limit=analyticsRange==='all'?days.length:Math.max(1,Number(analyticsRange)||30),startIndex=Math.max(0,days.length-limit),windowDays=days.slice(startIndex),windowCumulative=cumulative.slice(startIndex),priorCumulative=startIndex>0?cumulative[startIndex-1].cumulative:0;
+ const capitalBase={date:'Start',label:analyticsRange==='all'?'Start':'Period start',capital:prefs.startingCapital+priorCumulative,cumulative:priorCumulative,roi:prefs.startingCapital>0?priorCumulative/prefs.startingCapital*100:0};
+ const capitalSeries=prefs.startingCapital>0?[capitalBase,...windowCumulative]:windowCumulative;
+ const pnlSeries=analyticsRange==='all'?windowCumulative:[{date:'Period start',label:'Start',cumulative:priorCumulative},...windowCumulative];
+ if(prefs.startingCapital>0)svgLineChart(capitalSeries,'capitalGrowthChart','capital','#b69aff',money,false);else $('capitalGrowthChart').innerHTML='<div class="chart-empty-note">Enter your starting capital in the Profit &amp; inventory panel to activate this graph.</div>';
+ if(prefs.startingCapital>0)svgLineChart(capitalSeries,'roiChart','roi','#62d9e8',v=>v.toFixed(2)+'%');else $('roiChart').innerHTML='<div class="chart-empty-note">ROI is not calculated until starting capital is entered.</div>';
+ svgGroupedBars(windowDays,'tradeCountChart','buyCount','sellCount','BUY','SELL','#45d5ad','#fa879b',v=>String(Math.round(v)));
+ svgLineChart(pnlSeries,'cumulativePnlChart','cumulative','#62d9e8',money);
+ svgGroupedBars(windowDays,'turnoverChart','buyTurnover','sellTurnover','BUY INR','SELL INR','#45d5ad','#b69aff',v=>money(v));
+ const monthWindow={};windowDays.forEach(d=>{const key=(d.date||'').slice(0,7)||'Unknown';monthWindow[key]=(monthWindow[key]||0)+d.pnl});
+ const visibleMonths=Object.entries(monthWindow).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,pnl])=>({date,label:date,pnl}));
+ svgSignedBars(visibleMonths,'monthlyPnlChart','pnl',money);
+ $('chartRangeCaption').textContent=analyticsRange==='all'?'All available history':'Last '+analyticsRange+' days · '+windowDays.length+' active trade days';
 }
 
 function visibleTrades(){
@@ -824,6 +1089,57 @@ function initMegaMotion(){
  });
 }
 
+
+function renderTodaySnapshot(f){
+ const date=today(),rows=trades.filter(t=>t.date===date),done=rows.filter(t=>t.status==='Completed'),buys=done.filter(t=>t.side==='BUY'),sells=done.filter(t=>t.side==='SELL');
+ const buyValue=buys.reduce((a,t)=>a+t.amount,0),sellValue=sells.reduce((a,t)=>a+t.amount,0),fees=done.reduce((a,t)=>a+t.fee,0);
+ const pnl=sells.reduce((a,t)=>a+(f.sales[t.id]?.pnl||0),0);
+ const pending=rows.filter(t=>String(t.status).toLowerCase()==='pending').length,cancelled=rows.filter(t=>String(t.status).toLowerCase()==='cancelled').length;
+ $('todaySnapshotDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ $('todayOrders').textContent=rows.length;
+ $('todayOrderSplit').textContent=rows.filter(t=>t.side==='BUY').length+' BUY · '+rows.filter(t=>t.side==='SELL').length+' SELL';
+ $('todayTurnover').textContent=money(buyValue+sellValue);
+ $('todayPnl').textContent=money(pnl);$('todayPnl').className=pnl>=0?'green':'red';
+ $('todayPending').textContent=String(pending+cancelled);
+ $('todayPendingHint').textContent=pending+' pending · '+cancelled+' cancelled';
+ $('headerDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+ $('heroToday').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ $('heroCompletedCount').textContent=done.length+' COMPLETED';
+ $('heroTradePulse').textContent=rows.length?rows.length+' order records today · '+money(pnl)+' realized P&L':'No orders recorded today · ready for your next trade';
+}
+function applyTheme(theme){
+ currentTheme=theme==='light'?'light':'dark';
+ document.body.classList.toggle('theme-light',currentTheme==='light');
+ $('themeBtn').textContent=currentTheme==='light'?'☾':'☼';
+ $('themeBtn').title=currentTheme==='light'?'Switch to dark mode':'Switch to light mode';
+ $('themeBtn').setAttribute('aria-label',$('themeBtn').title);
+ try{localStorage.setItem('otc-desk-theme-v1',currentTheme)}catch{}
+}
+function toggleTheme(){applyTheme(currentTheme==='dark'?'light':'dark')}
+function importBackupFile(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  let payload;try{payload=JSON.parse(String(reader.result||''))}catch{message('That file is not valid JSON.');event.target.value='';return}
+  if(!payload||!Array.isArray(payload.trades)){message('Backup must contain a trades array.');event.target.value='';return}
+  const valid=payload.trades.every(t=>t&&['BUY','SELL'].includes(String(t.side||'').toUpperCase())&&n(t.amount)>0&&n(t.rate)>0&&n(t.qty)>=0&&t.date);
+  if(!valid){message('Backup contains an invalid trade. Nothing was imported.');event.target.value='';return}
+  const existing=new Set(trades.map(t=>String(t.id))),incoming=payload.trades.map((t,i)=>({
+   id:String(t.id||'import-'+Date.now()+'-'+i),date:String(t.date),time:String(t.time||'00:00:00'),
+   side:String(t.side).toUpperCase(),amount:n(t.amount),rate:n(t.rate),qty:n(t.qty)||(n(t.rate)>0?n(t.amount)/n(t.rate):0),
+   fee:Math.max(0,n(t.fee)),status:String(t.status||'Completed'),reference:String(t.reference||t.orderId||'')
+  }));
+  const fresh=incoming.filter(t=>!existing.has(t.id));
+  if(!fresh.length){message('No new trades found. Existing records were left unchanged.');event.target.value='';return}
+  const before=trades.slice();trades=trades.concat(fresh);
+  try{save();render();message(fresh.length+' new trades merged. Existing trades and settings were preserved.')}
+  catch(err){trades=before;render();message('Import failed: '+err.message)}
+  event.target.value='';
+ };
+ reader.onerror=()=>{message('Could not read the selected backup file.');event.target.value=''};
+ reader.readAsText(file);
+}
+
 function renderDailyPnl(f){
  const groups={};
  for(const t of trades){
@@ -891,25 +1207,25 @@ function renderTradingSummary(f){
 }
 function buyersSellers(buyCount,sellCount){return buyCount+' BUY · '+sellCount+' SELL'}
 function render(){
- const f=fifo();renderProfitGoal(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);renderTradingInsights(f);renderPnlHeatmap(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
+ const f=fifo();renderProfitGoal(f);renderTodaySnapshot(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);renderTradingInsights(f);renderPnlHeatmap(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
  $('markRate').value=prefs.markRate||'';$('startingCapital').value=prefs.startingCapital||'';$('openingQty').value=prefs.openingQty||'';$('openingRate').value=prefs.openingRate||'';$('unrealized').value=f.unrealized===null?'Set a manual rate':money(f.unrealized);$('totalPnl').value=f.total===null?'Realized: '+money(f.realized):money(f.total);
  $('inventoryWarning').hidden=f.unmatched<=1e-8;$('inventoryWarning').textContent=f.unmatched>1e-8?'Warning: '+qty(f.unmatched)+' USDT of SELL quantity has no recorded BUY cost. Enter your starting inventory and average cost if you already owned this USDT.':'';
  const sorted=visibleTrades();$('tradeCount').textContent=sorted.length===trades.length?trades.length+' TRADES':sorted.length+' / '+trades.length+' SHOWN';$('historyResult').textContent=sorted.length===trades.length?'Showing all saved trades.':'Showing '+sorted.length+' of '+trades.length+' trades after filters.';
- $('tradeRows').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<tr><td>'+esc(t.date)+'<br>'+esc(t.time)+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</td><td><div class="row-actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></td></tr>'}).join('');
- $('mobileTrades').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<article class="trade"><div class="trade-top"><b>'+esc(t.date)+' · '+esc(t.time)+'</b><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></div><div class="trade-grid"><div class="trade-cell"><small>INR AMOUNT</small><b>'+money(t.amount)+'</b></div><div class="trade-cell"><small>RATE / USDT</small><b>'+money(t.rate)+'</b></div><div class="trade-cell"><small>USDT QTY</small><b>'+qty(t.qty)+'</b></div><div class="trade-cell"><small>FEE</small><b>'+money(t.fee)+'</b></div></div><div class="trade-foot"><span>FIFO P&amp;L</span><b class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</b></div><div class="trade-foot"><span>Order ID</span><b>'+esc(t.reference||'—')+'</b></div><div class="actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></article>'}).join('');
+ $('tradeRows').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<tr><td>'+esc(t.date)+'<br>'+esc(t.time)+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span></td><td><span class="badge '+String(t.status||'Completed').toLowerCase()+'">'+esc(t.status||'Completed')+'</span></td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</td><td><div class="row-actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></td></tr>'}).join('');
+ $('mobileTrades').innerHTML=sorted.map(t=>{const x=f.sales[t.id],p=x?(x.unmatched>1e-8?'Partial · ':'')+money(x.pnl):'—';return '<article class="trade"><div class="trade-top"><b>'+esc(t.date)+' · '+esc(t.time)+'</b><span><span class="badge '+t.side.toLowerCase()+'">'+t.side+'</span> <span class="badge '+String(t.status||'Completed').toLowerCase()+'">'+esc(t.status||'Completed')+'</span></span></div><div class="trade-grid"><div class="trade-cell"><small>INR AMOUNT</small><b>'+money(t.amount)+'</b></div><div class="trade-cell"><small>RATE / USDT</small><b>'+money(t.rate)+'</b></div><div class="trade-cell"><small>USDT QTY</small><b>'+qty(t.qty)+'</b></div><div class="trade-cell"><small>FEE</small><b>'+money(t.fee)+'</b></div></div><div class="trade-foot"><span>FIFO P&amp;L</span><b class="'+(x?(x.pnl>=0?'green':'red'):'')+'">'+p+'</b></div><div class="trade-foot"><span>Order ID</span><b>'+esc(t.reference||'—')+'</b></div><div class="actions"><button class="small" data-action="edit" data-id="'+esc(t.id)+'">Edit</button><button class="small delete" data-action="delete" data-id="'+esc(t.id)+'">Delete</button></div></article>'}).join('');
  $('emptyState').hidden=sorted.length>0;$('emptyState').textContent=trades.length?'No trades match the current search or filters.':'No trades yet. Add your first BUY or SELL above.';
  observeMotion();animateMetrics();
 }
-function reset(){ $('tradeForm').reset();$('editId').value='';$('fee').value='0';$('tradeDate').value=today();$('tradeTime').value=clock();$('reference').value='';$('formTitle').textContent='Add P2P trade';$('cancelEdit').hidden=true;setSide('BUY');calcQty()}
+function reset(){ $('tradeForm').reset();$('editId').value='';$('fee').value='0';$('tradeDate').value=today();$('tradeTime').value=clock();$('reference').value='';$('tradeStatus').value='Completed';$('formTitle').textContent='Add P2P trade';$('cancelEdit').hidden=true;setSide('BUY');calcQty()}
 function commit(e){e.preventDefault();const amount=Number($('amount').value),rate=Number($('rate').value),fee=$('fee').value===''?0:Number($('fee').value);if(!(amount>0&&Number.isFinite(amount))){message('Enter an INR amount greater than zero.');return}if(!(rate>0&&Number.isFinite(rate))){message('Rate must be greater than zero.');return}if(!(fee>=0&&Number.isFinite(fee))){message('Fee cannot be negative.');return}
- const t={id:$('editId').value||'trade-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:$('tradeDate').value,time:$('tradeTime').value,side,amount,rate,qty:amount/rate,fee,status:'Completed',reference:$('reference').value.trim()};
+ const t={id:$('editId').value||'trade-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:$('tradeDate').value,time:$('tradeTime').value,side,amount,rate,qty:amount/rate,fee,status:$('tradeStatus').value||'Completed',reference:$('reference').value.trim()};
  if(!t.date||!t.time){message('Enter date and time.');return}if(t.reference&&trades.some(x=>x.id!==t.id&&x.reference.toLowerCase()===t.reference.toLowerCase())){message('This Order ID is already recorded.');return}
  const before=trades.slice(),i=trades.findIndex(x=>x.id===t.id);if(i<0)trades.push(t);else trades[i]=t;
  try{save();render();reset();message('Trade saved. FIFO P&L recalculated.')}catch(err){trades=before;render();message('Save failed: '+err.message)}
 }
 function saveInventory(){const q=$('openingQty').value===''?0:Number($('openingQty').value),r=$('openingRate').value===''?0:Number($('openingRate').value),mark=$('markRate').value===''?0:Number($('markRate').value),capital=$('startingCapital').value===''?0:Number($('startingCapital').value);if(!Number.isFinite(q)||q<0||!Number.isFinite(r)||r<0||!Number.isFinite(mark)||mark<0||!Number.isFinite(capital)||capital<0){message('Enter valid non-negative inventory, mark and starting capital.');return}if(q>0&&r<=0){message('Enter the average cost for starting inventory.');return}
  const old={...prefs};prefs={...prefs,openingQty:q,openingRate:r,markRate:mark,startingCapital:capital};try{save();render();message('Inventory and starting capital saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}}
-function edit(id){const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('amount').value=t.amount;$('rate').value=t.rate;$('fee').value=t.fee;$('tradeDate').value=t.date;$('tradeTime').value=t.time;$('reference').value=t.reference||'';$('formTitle').textContent='Edit P2P trade';$('cancelEdit').hidden=false;setSide(t.side);calcQty();window.scrollTo({top:0,behavior:'smooth'})}
+function edit(id){const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('amount').value=t.amount;$('rate').value=t.rate;$('fee').value=t.fee;$('tradeDate').value=t.date;$('tradeTime').value=t.time;$('reference').value=t.reference||'';$('tradeStatus').value=t.status||'Completed';$('formTitle').textContent='Edit P2P trade';$('cancelEdit').hidden=false;setSide(t.side);calcQty();window.scrollTo({top:0,behavior:'smooth'})}
 function remove(id){const t=trades.find(x=>x.id===id);if(!t||!confirm('Delete this '+t.side+' trade? FIFO P&L will recalculate.'))return;const before=trades.slice();trades=trades.filter(x=>x.id!==id);try{save();render();message('Trade deleted.')}catch(err){trades=before;render();message('Delete failed: '+err.message)}}
 function exportCsv(){
  const fields=['date','time','side','amount','rate','qty','fee','status','reference'];
@@ -945,7 +1261,7 @@ function animateMetrics(){
  });
 }
 
-function init(){load();initMotion();initMegaMotion();reset();render();$('heatmapPrev').addEventListener('click',()=>{heatmapShift++;renderPnlHeatmap(fifo())});$('heatmapNext').addEventListener('click',()=>{heatmapShift=Math.max(0,heatmapShift-1);renderPnlHeatmap(fifo())});$('heatmapToday').addEventListener('click',()=>{heatmapShift=0;selectedHeatmapDate=heatDate(new Date());renderPnlHeatmap(fifo())});$('heatmapMonthsSelect').addEventListener('change',e=>{heatmapMonths=Math.max(3,Math.min(12,Number(e.target.value)||6));heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('click',e=>{const cell=e.target.closest('[data-heat-date]');if(!cell)return;selectedHeatmapDate=cell.dataset.heatDate;renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('keydown',e=>{
+function init(){load();initMotion();initMegaMotion();applyTheme(localStorage.getItem('otc-desk-theme-v1')||'dark');reset();render();$('heatmapPrev').addEventListener('click',()=>{heatmapShift++;renderPnlHeatmap(fifo())});$('heatmapNext').addEventListener('click',()=>{heatmapShift=Math.max(0,heatmapShift-1);renderPnlHeatmap(fifo())});$('heatmapToday').addEventListener('click',()=>{heatmapShift=0;selectedHeatmapDate=heatDate(new Date());renderPnlHeatmap(fifo())});$('heatmapMonthsSelect').addEventListener('change',e=>{heatmapMonths=Math.max(3,Math.min(12,Number(e.target.value)||6));heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('click',e=>{const cell=e.target.closest('[data-heat-date]');if(!cell)return;selectedHeatmapDate=cell.dataset.heatDate;renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('keydown',e=>{
  const cell=e.target.closest('[data-heat-date]');if(!cell)return;
  const current=new Date(cell.dataset.heatDate+'T00:00:00'),dayOffset=(current.getDay()+6)%7;
  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-dayOffset,End:6-dayOffset}[e.key];
@@ -953,6 +1269,6 @@ function init(){load();initMotion();initMegaMotion();reset();render();$('heatmap
  e.preventDefault();current.setDate(current.getDate()+delta);
  const next=$('heatmapGrid').querySelector('[data-heat-date="'+heatDate(current)+'"]');
  if(next){next.focus();next.click()}
- });$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+ });$('themeBtn').addEventListener('click',toggleTheme);$('importBtn').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',importBackupFile);document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;calcQty();$('amount').focus()}));document.querySelectorAll('[data-chart-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.chartRange;renderPerformanceAnalytics(fifo())}));$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

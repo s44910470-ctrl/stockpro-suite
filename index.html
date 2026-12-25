@@ -149,10 +149,112 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
  .motion-ready .motion-reveal{opacity:1;transform:none}
 }
 
+
+/* Zuperior-inspired portal treatment: dark glass, violet orbit light, animated goal mission */
+.goal-panel{position:relative;overflow:hidden;margin:0 0 14px;padding:22px;border:1px solid #41345f;border-radius:18px;background:radial-gradient(ellipse at 88% 8%,#7846c533 0,transparent 33%),radial-gradient(ellipse at 8% 110%,#2354a522 0,transparent 42%),linear-gradient(135deg,#15152a,#101b2a 60%,#17142b);box-shadow:0 18px 54px #0005,inset 0 1px #ffffff0b}
+.goal-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;background-image:linear-gradient(#9d83ff14 1px,transparent 1px),linear-gradient(90deg,#9d83ff14 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(115deg,#000,transparent 75%)}
+.goal-panel::after{content:"";position:absolute;inset:-45%;pointer-events:none;background:radial-gradient(circle at var(--spot-x,75%) var(--spot-y,30%),#b18cff1d,transparent 25%);opacity:.8;transition:opacity .3s}
+.goal-content{position:relative;z-index:1}
+.goal-top{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:center}
+.goal-kicker{display:inline-flex;align-items:center;gap:7px;color:#c4a8ff;font-size:9px;font-weight:900;letter-spacing:2.1px}
+.goal-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#b28bff;box-shadow:0 0 12px #b28bff;animation:goalPulse 1.8s ease-in-out infinite}
+.goal-copy h2{margin:9px 0 7px;font-size:clamp(20px,3vw,30px);letter-spacing:-.7px}
+.goal-copy h2 strong{color:#d8bcff;text-shadow:0 0 24px #9f68ff55}
+.goal-copy p{max-width:610px;margin:0;color:#a6afc5;font-size:11px;line-height:1.65}
+.goal-mini-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.goal-mini-chip{padding:7px 10px;border:1px solid #4a4169;border-radius:99px;background:#211d39;color:#c8bedf;font-size:9px;font-weight:750}
+.goal-orb-shell{position:relative;display:grid;place-items:center;min-height:190px}
+.goal-ring{--goal-angle:0deg;position:relative;z-index:1;width:160px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -90deg,#b68cff 0deg,#7d60f7 var(--goal-angle),#30284b var(--goal-angle),#30284b 360deg);box-shadow:0 0 28px #9568ff30,0 0 70px #8054dc13;transition:background 1.2s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.goal-ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #b89cff36;animation:orbitRotate 16s linear infinite}
+.goal-ring::after{content:"";position:absolute;inset:-17px;border-radius:50%;border:1px dashed #b89cff35;animation:orbitRotate 28s linear infinite reverse}
+.goal-ring-inner{width:132px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 25%,#292448,#111827 72%);border:1px solid #6b5a8d;box-shadow:inset 0 0 30px #0008}
+.goal-ring-inner strong{color:#f0e8ff;font-size:28px;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #ac83ff66}
+.goal-ring-inner small{margin-top:3px;color:#aa9cc7;font-size:8px;font-weight:900;letter-spacing:1.8px}
+.goal-orbit-dot{position:absolute;top:21px;right:35px;width:9px;height:9px;border-radius:50%;background:#f1c9ff;box-shadow:0 0 9px #d8aaff,0 0 24px #9c6fff;animation:orbitBob 4s ease-in-out infinite}
+.goal-track-wrap{position:relative;margin:8px 0 0}
+.goal-track{position:relative;height:10px;overflow:hidden;border-radius:99px;background:#28233f;border:1px solid #4b416a;box-shadow:inset 0 2px 5px #0006}
+.goal-track-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#7d5af2,#b58aff 55%,#6ed7e7);box-shadow:0 0 18px #a47aff88;transition:width 1.15s cubic-bezier(.2,.8,.2,1)}
+.goal-milestones{display:flex;justify-content:space-between;margin-top:7px;color:#8f88a9;font-size:8px;font-weight:800}
+.goal-milestones span{transition:color .35s ease,text-shadow .35s ease}
+.goal-milestones span.is-done{color:#d4baff;text-shadow:0 0 12px #a980ff88}
+.goal-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:17px}
+.goal-metric{position:relative;min-width:0;padding:12px;border:1px solid #3b3557;border-radius:11px;background:linear-gradient(145deg,#211e37d9,#141d2bd9);box-shadow:inset 0 1px #ffffff08;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.goal-metric small{display:block;color:#aaa1c3;font-size:8px;font-weight:900;letter-spacing:.8px}
+.goal-metric b{display:block;margin-top:7px;color:#f2edf9;font-size:clamp(15px,1.8vw,21px);font-weight:900;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.goal-metric em{display:block;margin-top:4px;color:#827b9b;font-size:8px;font-style:normal}
+.goal-metric.is-highlight{border-color:#66528d;background:linear-gradient(145deg,#30234e,#1a2033)}
+.goal-metric.is-highlight b{color:#d8bcff}
+.goal-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:15px;padding-top:14px;border-top:1px solid #3b3455}
+.goal-settings-copy{grid-column:1/-1;color:#a99ec4;font-size:9px;font-weight:800;letter-spacing:.65px}
+.goal-settings .field label{color:#afa6c5}
+.goal-settings .field input{border-color:#494064;background:#111728}
+.goal-settings .field input:focus{border-color:#a68af5;box-shadow:0 0 0 3px #a68af51b}
+.goal-settings .btn{min-height:42px;border-color:#8069b4;background:linear-gradient(110deg,#a987f7,#7156d6);color:#fff}
+.goal-note{margin:11px 0 0;color:#9288aa;font-size:9px;line-height:1.55}
+.goal-hit{animation:goalCompleteFlash 1.2s ease both}
+@keyframes goalPulse{0%,100%{opacity:1;box-shadow:0 0 12px #b28bff}50%{opacity:.55;box-shadow:0 0 3px #b28bff}}
+@keyframes orbitRotate{to{transform:rotate(360deg)}}
+@keyframes orbitBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(12px) scale(1.25)}}
+@keyframes goalCompleteFlash{0%{box-shadow:0 18px 54px #0005}35%{box-shadow:0 0 0 1px #d7b7ff,0 0 65px #a579ff66}100%{box-shadow:0 18px 54px #0005}}
+@media(hover:hover) and (pointer:fine){
+ .goal-metric:hover{transform:translateY(-4px);border-color:#8870bc;box-shadow:0 12px 30px #0005,0 0 22px #9d79ff19}
+ .goal-panel:hover{border-color:#68558f}
+}
+@media(max-width:850px){.goal-top{grid-template-columns:minmax(0,1fr) 175px}.goal-ring{width:140px}.goal-ring-inner{width:116px}.goal-orb-shell{min-height:160px}.goal-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .goal-panel{padding:14px;border-radius:14px}
+ .goal-top{grid-template-columns:minmax(0,1fr) 108px;gap:6px}
+ .goal-copy h2{font-size:21px}.goal-copy p{font-size:10px}
+ .goal-orb-shell{min-height:116px}.goal-ring{width:94px}.goal-ring::before{inset:-5px}.goal-ring::after{inset:-10px}
+ .goal-ring-inner{width:78px}.goal-ring-inner strong{font-size:19px}.goal-ring-inner small{font-size:6px;letter-spacing:1px}
+ .goal-orbit-dot{top:10px;right:10px;width:7px;height:7px}
+ .goal-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+ .goal-metric{padding:10px}.goal-metric b{font-size:16px}
+ .goal-settings{grid-template-columns:1fr 1fr}
+ .goal-settings .btn{grid-column:1/-1;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .goal-kicker::before,.goal-ring::before,.goal-ring::after,.goal-orbit-dot{animation:none!important}
+ .goal-track-fill,.goal-ring,.goal-metric{transition:none!important}
+}
+
 </style></head>
 <body><div class="shell">
 <header class="topbar"><div class="brand"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P PROFIT CALCULATOR</small></div></div><button class="btn" id="csvBtn" type="button">Export CSV</button><button class="btn" id="backupBtn" type="button">Export JSON</button></header>
 <section class="hero"><div><div class="kicker">INR ↔ USDT · SIMPLE FIFO ACCOUNTING</div><h1>Know your real P2P profit.</h1><p class="subtitle">Enter INR amount and rate. USDT quantity calculates automatically. Profit updates from completed BUY and SELL trades.</p></div><div class="local">● SAVED ON THIS DEVICE</div></section>
+
+<section class="panel goal-panel" id="goalPanel">
+ <div class="goal-content">
+  <div class="goal-top">
+   <div class="goal-copy">
+    <span class="goal-kicker">PROFIT MISSION · LIVE TRACKER</span>
+    <h2>₹<strong id="goalTargetLabel">5,100</strong> profit target</h2>
+    <p id="goalStatus">Track realized FIFO profit, completed cycles and your estimated route to the goal.</p>
+    <div class="goal-mini-row"><span class="goal-mini-chip" id="goalCycleAverage">Avg. profit / cycle: —</span><span class="goal-mini-chip" id="goalCycleBasis">Cycle estimate: waiting for data</span></div>
+   </div>
+   <div class="goal-orb-shell"><div class="goal-ring" id="goalRing" style="--goal-angle:0deg"><div class="goal-ring-inner"><strong id="goalPercent">0.0%</strong><small>COMPLETE</small></div></div><i class="goal-orbit-dot"></i></div>
+  </div>
+  <div class="goal-track-wrap">
+   <div class="goal-track"><span class="goal-track-fill" id="goalTrackFill"></span></div>
+   <div class="goal-milestones" id="goalMilestones"><span data-level="25">25%</span><span data-level="50">50%</span><span data-level="75">75%</span><span data-level="100">100%</span></div>
+  </div>
+  <div class="goal-metrics">
+   <article class="goal-metric is-highlight"><small>PROFIT ACHIEVED</small><b id="goalAchieved">₹0.00</b><em>Realized FIFO P&amp;L</em></article>
+   <article class="goal-metric"><small>PROFIT LEFT</small><b id="goalRemaining">₹5,100.00</b><em>To reach your target</em></article>
+   <article class="goal-metric"><small>CYCLES COMPLETED</small><b id="goalCyclesDone">0</b><em>Fully matched SELL orders</em></article>
+   <article class="goal-metric"><small>CYCLES LEFT</small><b id="goalCyclesLeft">—</b><em>Estimated from average profit</em></article>
+   <article class="goal-metric"><small>TOTAL EST. CYCLES</small><b id="goalCyclesTotal">—</b><em>Completed + projected left</em></article>
+  </div>
+  <div class="goal-settings">
+   <div class="goal-settings-copy">MISSION SETTINGS · CHANGE YOUR TARGET OR EXPECTED PROFIT PER CYCLE</div>
+   <div class="field"><label for="goalTargetInput">Profit target (₹)</label><input id="goalTargetInput" type="number" min="0.01" step="0.01" value="5100"></div>
+   <div class="field"><label for="goalCycleInput">Expected profit / cycle (₹)</label><input id="goalCycleInput" type="number" min="0" step="0.01" placeholder="Auto from your history"></div>
+   <button class="btn" id="saveGoal" type="button">Save mission</button>
+  </div>
+  <p class="goal-note" id="goalNote">A cycle is counted when a completed SELL order is fully matched to recorded BUY inventory using FIFO. Remaining cycles are projections, not guarantees. Leave expected profit per cycle blank to use your recorded average.</p>
+ </div>
+</section>
+
 <section class="stats">
 <article class="stat"><div class="label">REALIZED PROFIT / LOSS</div><div class="value" id="realized">₹0.00</div><div class="muted">FIFO matched SELL trades · fees included</div></article>
 <article class="stat"><div class="label">USDT INVENTORY</div><div class="value" id="inventory">0.0000</div><div class="muted" id="inventoryCost">Known cost: ₹0.00</div></article>
@@ -221,7 +323,7 @@ body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none
 const $=id=>document.getElementById(id),STATE='otc-p2p-simple-v1',LEGACY='otc-desk-state-v5',P2P='otc-desk-p2p-v4-plain',OLD='otc-desk-p2p-v3',SET='otc-desk-settings-v4',OLDSET='otc-desk-p2p-v3-settings';
 const n=v=>Number.isFinite(Number(v))?Number(v):0,money=v=>'₹'+n(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),qty=v=>n(v).toLocaleString('en-IN',{minimumFractionDigits:4,maximumFractionDigits:6}),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),clock=()=>{const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')};
-let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0},side='BUY',toastTimer;
+let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false;
 function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 function message(v){$('toast').textContent=v;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2500)}
 function load(){
@@ -229,11 +331,12 @@ function load(){
  const source=simple&&Array.isArray(simple.trades)?simple.trades:(legacy&&Array.isArray(legacy.orders)?legacy.orders:Array.isArray(oldOrders)?oldOrders:[]);
  trades=source.map((t,i)=>({id:String(t.id||'migrated-'+i),date:String(t.date||today()),time:String(t.time||'00:00:00'),side:String(t.side||'BUY').toUpperCase()==='SELL'?'SELL':'BUY',amount:n(t.amount),rate:n(t.rate),qty:n(t.qty)||(n(t.rate)>0?n(t.amount)/n(t.rate):0),fee:t.fee===''||t.fee==null?0:Math.max(0,n(t.fee)),status:String(t.status||'Completed'),reference:String(t.orderId||t.reference||'')}));
  const settings=legacy?.settings||read(SET,read(OLDSET,{}));
- prefs=simple?{openingQty:n(simple.prefs?.openingQty),openingRate:n(simple.prefs?.openingRate),markRate:n(simple.prefs?.markRate),startingCapital:n(simple.prefs?.startingCapital)}:{openingQty:n(settings.openingQty),openingRate:n(settings.openingRate),markRate:n(settings.marketRate),startingCapital:n(settings.startingCapital??settings.capital)};
+ const prefSource=simple?.prefs||settings;
+ prefs={openingQty:n(prefSource.openingQty),openingRate:n(prefSource.openingRate),markRate:n(prefSource.markRate??prefSource.marketRate),startingCapital:n(prefSource.startingCapital??prefSource.capital),targetProfit:n(prefSource.targetProfit??settings.targetProfit)||5100,cycleProfit:Math.max(0,n(prefSource.cycleProfit??settings.cycleProfit))};
 }
 function save(){
  const snap={version:1,savedAt:new Date().toISOString(),trades,prefs},old=read(LEGACY,{}),orders=trades.map(t=>({id:t.id,date:t.date,time:t.time,side:t.side,amount:t.amount,rate:t.rate,qty:t.qty,fee:t.fee,status:t.status,orderId:t.reference,method:'',trader:'',utr:'',note:''}));
- const full={...(old&&typeof old==='object'?old:{}),version:5,savedAt:snap.savedAt,orders,settings:{...(old?.settings||{}),openingQty:prefs.openingQty,openingRate:prefs.openingRate,marketRate:prefs.markRate,startingCapital:prefs.startingCapital}};
+ const full={...(old&&typeof old==='object'?old:{}),version:5,savedAt:snap.savedAt,orders,settings:{...(old?.settings||{}),openingQty:prefs.openingQty,openingRate:prefs.openingRate,marketRate:prefs.markRate,startingCapital:prefs.startingCapital,targetProfit:prefs.targetProfit,cycleProfit:prefs.cycleProfit}};
  const writes=[[STATE,JSON.stringify(snap)],[LEGACY,JSON.stringify(full)],[P2P,JSON.stringify(orders)]],before=writes.map(([key])=>{try{return localStorage.getItem(key)}catch{return null}}),done=[];
  try{for(let i=0;i<writes.length;i++){localStorage.setItem(writes[i][0],writes[i][1]);done.push(i)}}
  catch(error){for(const i of done.reverse()){try{if(before[i]===null)localStorage.removeItem(writes[i][0]);else localStorage.setItem(writes[i][0],before[i])}catch{}}throw new Error('Could not save to browser storage. Your previous records were kept. '+(error.message||''))}
@@ -275,6 +378,46 @@ function svgSignedBars(rows,targetId,key,formatter){
  let bars='',labels='';rows.forEach((r,i)=>{const v=n(r[key]),cx=left+groupW*(i+.5),yy=y(v),topY=Math.min(yy,zero),h=Math.max(2,Math.abs(zero-yy));bars+='<rect x="'+(cx-barW/2)+'" y="'+topY+'" width="'+barW+'" height="'+h+'" rx="3" fill="'+(v>=0?'#39c99b':'#f07888')+'"><title>'+esc(r.label||r.date)+': '+esc(formatter(v))+'</title></rect>';if(rows.length<=12||i%Math.ceil(rows.length/8)===0||i===rows.length-1)labels+='<text x="'+cx+'" y="'+(height-12)+'" text-anchor="middle" fill="#8299ad" font-size="10">'+esc(String(r.label||r.date).slice(5))+'</text>'});
  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Profit and loss bar chart">'+grid+bars+labels+'</svg>';
 }
+
+function renderProfitGoal(f){
+ const target=Math.max(0.01,n(prefs.targetProfit)||5100);
+ const cycleTrades=trades.filter(t=>t.status==='Completed'&&t.side==='SELL'&&f.sales[t.id]&&f.sales[t.id].matched>1e-8&&f.sales[t.id].unmatched<=1e-8);
+ const cyclesCompleted=cycleTrades.length;
+ const recordedCycleProfit=cyclesCompleted?cycleTrades.reduce((sum,t)=>sum+f.sales[t.id].pnl,0)/cyclesCompleted:0;
+ const expectedCycleProfit=n(prefs.cycleProfit)>0?n(prefs.cycleProfit):recordedCycleProfit;
+ const profitLeft=Math.max(0,target-f.realized);
+ const rawPercent=f.realized/target*100,visualPercent=Math.min(100,Math.max(0,rawPercent));
+ const cyclesLeft=profitLeft<=0?0:(expectedCycleProfit>0.005?Math.ceil(profitLeft/expectedCycleProfit):null);
+ const totalCycles=cyclesLeft===null?null:cyclesCompleted+cyclesLeft;
+ const reached=f.realized>=target;
+ $('goalTargetLabel').textContent=target.toLocaleString('en-IN',{maximumFractionDigits:2});
+ $('goalTargetInput').value=target;
+ $('goalCycleInput').value=prefs.cycleProfit||'';
+ $('goalAchieved').textContent=money(f.realized);
+ $('goalRemaining').textContent=money(profitLeft);
+ $('goalCyclesDone').textContent=String(cyclesCompleted);
+ $('goalCyclesLeft').textContent=cyclesLeft===null?'—':String(cyclesLeft);
+ $('goalCyclesTotal').textContent=totalCycles===null?'—':String(totalCycles);
+ $('goalPercent').textContent=(Math.max(0,rawPercent)).toFixed(1)+'%';
+ $('goalRing').style.setProperty('--goal-angle',(visualPercent*3.6)+'deg');
+ $('goalTrackFill').style.width=visualPercent+'%';
+ $('goalStatus').textContent=reached?'MISSION COMPLETE — your realized FIFO profit has reached the target.':f.realized<0?'Your realized P&L is negative. Recover the loss and then build toward the profit target.':money(profitLeft)+' remaining to reach your profit target.';
+ $('goalCycleAverage').textContent='Avg. profit / cycle: '+(expectedCycleProfit>0?money(expectedCycleProfit):'—');
+ $('goalCycleBasis').textContent=prefs.cycleProfit>0?'Custom cycle estimate':'Based on matched SELL history';
+ $('goalNote').textContent='A cycle is counted when a completed SELL order is fully matched to recorded BUY inventory using FIFO. '+(prefs.cycleProfit>0?'Cycle estimate uses your custom expected profit per cycle.':'Cycle estimate uses the average realized P&L of your fully matched SELL orders.')+' Remaining cycles are projections, not guarantees. A blank expected-profit field uses your recorded average.';
+ document.querySelectorAll('#goalMilestones [data-level]').forEach(el=>el.classList.toggle('is-done',rawPercent>=Number(el.dataset.level)));
+ $('goalPanel').classList.toggle('is-achieved',reached);
+ if(reached&&!goalReachedBefore){$('goalPanel').classList.remove('goal-hit');void $('goalPanel').offsetWidth;$('goalPanel').classList.add('goal-hit')}
+ goalReachedBefore=reached;
+}
+function saveGoalSettings(){
+ const target=$('goalTargetInput').value===''?0:Number($('goalTargetInput').value),cycle=$('goalCycleInput').value===''?0:Number($('goalCycleInput').value);
+ if(!Number.isFinite(target)||target<=0){message('Profit target must be greater than zero.');return}
+ if(!Number.isFinite(cycle)||cycle<0){message('Expected cycle profit cannot be negative.');return}
+ const old={...prefs};prefs={...prefs,targetProfit:target,cycleProfit:cycle};
+ try{save();render();message('Profit mission settings saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}
+}
+
 function renderPerformanceAnalytics(f){
  const completed=trades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL'),sellResults=sells.map(t=>({trade:t,result:f.sales[t.id]})).filter(x=>x.result&&x.result.matched>1e-8),wins=sellResults.filter(x=>x.result.pnl>0.005),losses=sellResults.filter(x=>x.result.pnl< -0.005),breakeven=sellResults.filter(x=>Math.abs(x.result.pnl)<=0.005),grossWins=wins.reduce((a,x)=>a+x.result.pnl,0),grossLoss=Math.abs(losses.reduce((a,x)=>a+x.result.pnl,0)),winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossWins/grossLoss:(grossWins>0?Infinity:null),averagePnl=sellResults.length?f.realized/sellResults.length:null;
  const daily={};completed.forEach(t=>{const d=daily[t.date]||{date:t.date,buyCount:0,sellCount:0,buyTurnover:0,sellTurnover:0,pnl:0};if(t.side==='BUY'){d.buyCount++;d.buyTurnover+=t.amount}else{d.sellCount++;d.sellTurnover+=t.amount;d.pnl+=f.sales[t.id]?.pnl||0}daily[t.date]=d});
@@ -370,7 +513,7 @@ function renderTradingSummary(f){
 }
 function buyersSellers(buyCount,sellCount){return buyCount+' BUY · '+sellCount+' SELL'}
 function render(){
- const f=fifo();renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
+ const f=fifo();renderProfitGoal(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
  $('markRate').value=prefs.markRate||'';$('startingCapital').value=prefs.startingCapital||'';$('openingQty').value=prefs.openingQty||'';$('openingRate').value=prefs.openingRate||'';$('unrealized').value=f.unrealized===null?'Set a manual rate':money(f.unrealized);$('totalPnl').value=f.total===null?'Realized: '+money(f.realized):money(f.total);
  $('inventoryWarning').hidden=f.unmatched<=1e-8;$('inventoryWarning').textContent=f.unmatched>1e-8?'Warning: '+qty(f.unmatched)+' USDT of SELL quantity has no recorded BUY cost. Enter your starting inventory and average cost if you already owned this USDT.':'';
  const sorted=trades.slice().sort((a,b)=>(b.date+' '+b.time).localeCompare(a.date+' '+a.time));$('tradeCount').textContent=trades.length+' TRADES';
@@ -387,7 +530,7 @@ function commit(e){e.preventDefault();const amount=Number($('amount').value),rat
  try{save();render();reset();message('Trade saved. FIFO P&L recalculated.')}catch(err){trades=before;render();message('Save failed: '+err.message)}
 }
 function saveInventory(){const q=$('openingQty').value===''?0:Number($('openingQty').value),r=$('openingRate').value===''?0:Number($('openingRate').value),mark=$('markRate').value===''?0:Number($('markRate').value),capital=$('startingCapital').value===''?0:Number($('startingCapital').value);if(!Number.isFinite(q)||q<0||!Number.isFinite(r)||r<0||!Number.isFinite(mark)||mark<0||!Number.isFinite(capital)||capital<0){message('Enter valid non-negative inventory, mark and starting capital.');return}if(q>0&&r<=0){message('Enter the average cost for starting inventory.');return}
- const old={...prefs};prefs={openingQty:q,openingRate:r,markRate:mark,startingCapital:capital};try{save();render();message('Inventory and starting capital saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}}
+ const old={...prefs};prefs={...prefs,openingQty:q,openingRate:r,markRate:mark,startingCapital:capital};try{save();render();message('Inventory and starting capital saved.')}catch(err){prefs=old;render();message('Save failed: '+err.message)}}
 function edit(id){const t=trades.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('amount').value=t.amount;$('rate').value=t.rate;$('fee').value=t.fee;$('tradeDate').value=t.date;$('tradeTime').value=t.time;$('reference').value=t.reference||'';$('formTitle').textContent='Edit P2P trade';$('cancelEdit').hidden=false;setSide(t.side);calcQty();window.scrollTo({top:0,behavior:'smooth'})}
 function remove(id){const t=trades.find(x=>x.id===id);if(!t||!confirm('Delete this '+t.side+' trade? FIFO P&L will recalculate.'))return;const before=trades.slice();trades=trades.filter(x=>x.id!==id);try{save();render();message('Trade deleted.')}catch(err){trades=before;render();message('Delete failed: '+err.message)}}
 function exportCsv(){
@@ -424,6 +567,6 @@ function animateMetrics(){
  });
 }
 
-function init(){load();initMotion();reset();render();$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+function init(){load();initMotion();reset();render();$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

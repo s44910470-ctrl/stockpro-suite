@@ -743,6 +743,95 @@ body.theme-light .fifo-lots-scroll td{border-top-color:#e0e7ef}
 .daily-table .small,.summary-scroll .small{padding:5px 7px;font-size:8px;white-space:nowrap}
 .daily-table td:last-child,.summary-scroll td:last-child{white-space:nowrap}
 
+
+/* Local Trade Coach */
+.coach-panel{position:relative;overflow:hidden;border-color:#4a416c;background:radial-gradient(ellipse at 95% 0,#7657a329,transparent 37%),linear-gradient(145deg,#172740f5,#0e1a2c 82%)}
+.coach-panel::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#b89cff,transparent);opacity:.75}
+.coach-head{align-items:flex-start}
+.coach-kicker{display:block;margin-bottom:5px;color:#bba4ff;font-size:8px;font-weight:950;letter-spacing:1.5px}
+.coach-head h2{font-size:18px;letter-spacing:-.35px}
+.coach-head p{max-width:620px;line-height:1.6}
+.coach-live-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #315a55;border-radius:99px;background:#112b2c;color:#87e4ca;font-size:7px;font-weight:950;letter-spacing:.75px;white-space:nowrap}
+.coach-live-pill i{width:6px;height:6px;border-radius:50%;background:#54d9b1;box-shadow:0 0 10px #54d9b1}
+.coach-toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:10px;border:1px solid #344664;border-radius:10px;background:#0e1b2d}
+.coach-toolbar label{display:flex;flex-direction:column;gap:5px;color:#8fa5bc;font-size:7px;font-weight:950;letter-spacing:.8px}
+.coach-toolbar select{height:34px;min-width:145px;padding:0 9px;border:1px solid #3a4e6c;border-radius:7px;background:#172740;color:#e2ecf5;font:inherit;font-size:9px}
+.coach-toolbar>span{flex:1;color:#849ab1;font-size:8px}
+.coach-toolbar-actions{display:flex;gap:6px;margin-left:auto}
+.coach-toolbar-actions .btn{padding:8px 10px;font-size:8px}
+.coach-executive{position:relative;display:flex;align-items:center;gap:13px;margin:12px 0;padding:16px;border:1px solid #574a7d;border-radius:12px;background:radial-gradient(circle at 0 50%,#9b78f32a,transparent 42%),linear-gradient(115deg,#1b2945,#201e3e 70%,#162c3d);overflow:hidden}
+.coach-orb{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #bba3ff73;border-radius:13px;background:linear-gradient(145deg,#9e84f2,#5f5aa9);color:#121a2b;font-size:22px;box-shadow:0 0 28px #9479e54d;animation:coachFloat 4s ease-in-out infinite}
+.coach-exec-copy{min-width:0}
+.coach-exec-copy small{display:block;color:#c6b3ff;font-size:7px;font-weight:950;letter-spacing:1px}
+.coach-exec-copy strong{display:block;margin-top:4px;color:#f0ecff;font-size:17px;letter-spacing:-.3px}
+.coach-exec-copy p{margin:5px 0 0;color:#a6b5ca;font-size:9px;line-height:1.55}
+.coach-exec-period{margin-left:auto;padding:6px 8px;border:1px solid #ffffff21;border-radius:7px;color:#c8c2e4;font-size:7px;font-weight:900;white-space:nowrap}
+.coach-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.coach-metric{min-width:0;padding:11px;border:1px solid #30445f;border-radius:10px;background:linear-gradient(145deg,#1a2b43,#111d30)}
+.coach-metric small{display:block;color:#8ea4bb;font-size:7px;font-weight:900;letter-spacing:.7px}
+.coach-metric b{display:block;margin-top:7px;color:#e8f0f6;font-size:clamp(13px,1.6vw,18px);font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.coach-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:15px 0 9px}
+.coach-section-title small{color:#b9a4f5;font-size:7px;font-weight:950;letter-spacing:1.1px}
+.coach-section-title h3{margin:4px 0 0;color:#e5edf6;font-size:12px}
+.coach-section-title>span{color:#8196ad;font-size:7px;font-weight:850;letter-spacing:.45px}
+.coach-recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.coach-rec{min-width:0;padding:12px;border:1px solid #344a65;border-radius:10px;background:linear-gradient(145deg,#192b42,#111e30);animation:coachReveal .4s both;animation-delay:var(--coach-delay,0s)}
+.coach-rec.risk{border-color:#895365;background:linear-gradient(145deg,#35202e,#211c2a)}
+.coach-rec.caution{border-color:#79613c;background:linear-gradient(145deg,#2f2a20,#1d2230)}
+.coach-rec.positive{border-color:#386e60}
+.coach-rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coach-rec-top span{padding:4px 6px;border:1px solid #ffffff1a;border-radius:5px;color:#c1b0f8;font-size:6px;font-weight:950;letter-spacing:.7px}
+.coach-rec.risk .coach-rec-top span{color:#ffabb8;background:#542c3c}
+.coach-rec.caution .coach-rec-top span{color:#f0d28f;background:#514127}
+.coach-rec.positive .coach-rec-top span{color:#8be3c4;background:#143b36}
+.coach-rec-top small{color:#71889f;font-size:8px}
+.coach-rec h4{margin:9px 0 5px;color:#eaf1f8;font-size:10px;font-weight:900;line-height:1.45}
+.coach-rec p{margin:0;color:#a0b0c2;font-size:8px;line-height:1.65}
+.coach-proof,.coach-action{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff12;color:#91a6bb;font-size:8px;line-height:1.55}
+.coach-proof b{color:#c6b2f6}.coach-action b{color:#83dcca}
+.coach-empty{grid-column:1/-1;padding:17px;border:1px dashed #405473;border-radius:10px;color:#91a5ba;font-size:9px;text-align:center}
+.coach-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.coach-pattern{padding:10px;border:1px solid #30445d;border-radius:9px;background:#122138;min-width:0}
+.coach-pattern small{display:block;color:#8ba3b8;font-size:7px;font-weight:950;letter-spacing:.75px}
+.coach-pattern b{display:block;margin-top:6px;color:#e4edf6;font-size:10px;overflow-wrap:anywhere}
+.coach-pattern em{display:block;margin-top:4px;color:#8198ad;font-size:8px;font-style:normal}
+.coach-pattern-title{margin-top:20px}
+.coach-ask{margin-top:17px;padding:14px;border:1px solid #46527a;border-radius:12px;background:radial-gradient(ellipse at 100% 0,#8d74d52a,transparent 45%),#111f33}
+.coach-ask h3{margin:4px 0;color:#e9e5fb;font-size:12px}
+.coach-ask>div:first-child>small{color:#b8a4f5;font-size:7px;font-weight:950;letter-spacing:1px}
+.coach-ask p{margin:0;color:#8fa4ba;font-size:8px;line-height:1.5}
+.coach-ask-row{display:flex;gap:7px;margin-top:12px}
+.coach-ask-row input{flex:1;min-width:0;height:39px;padding:0 10px;border:1px solid #3b4e6d;border-radius:8px;background:#091728;color:#eff4fb;font:inherit;font-size:10px}
+.coach-ask-row .btn{white-space:nowrap}
+.coach-answer{margin-top:9px;padding:10px;border:1px solid #344764;border-radius:8px;background:#0b192a;color:#b8c7d8;font-size:9px;line-height:1.65;min-height:38px}
+.coach-disclaimer{margin:11px 0 0;color:#71879d;font-size:7px;line-height:1.6}
+@keyframes coachFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(7deg)}}
+@keyframes coachReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-patterns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.coach-head{display:grid;grid-template-columns:1fr}.coach-live-pill{justify-self:start}.coach-toolbar{align-items:stretch}.coach-toolbar>span{flex-basis:100%}.coach-toolbar-actions{margin-left:0}.coach-executive{align-items:flex-start}.coach-exec-period{display:none}.coach-recommendations{grid-template-columns:1fr}.coach-patterns{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-ask-row{flex-direction:column}.coach-ask-row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.coach-orb{animation:none}.coach-rec{animation:none}}
+body.theme-light .coach-panel{background:radial-gradient(ellipse at 95% 0,#dfd5ff90,transparent 37%),linear-gradient(145deg,#fff,#f0f4fa);border-color:#d5cfee}
+body.theme-light .coach-head h2,body.theme-light .coach-section-title h3,body.theme-light .coach-ask h3{color:#172b43}
+body.theme-light .coach-head p,body.theme-light .coach-updated,body.theme-light .coach-toolbar>span{color:#647a92}
+body.theme-light .coach-toolbar,body.theme-light .coach-ask{background:#f0f3fa;border-color:#d4d9ea}
+body.theme-light .coach-toolbar select,body.theme-light .coach-ask-row input{background:#fff;color:#243951;border-color:#ccd8e6}
+body.theme-light .coach-executive{background:linear-gradient(115deg,#f0edff,#e7edf8 70%,#e5f4f4);border-color:#d3c9f1}
+body.theme-light .coach-exec-copy strong,body.theme-light .coach-pattern b{color:#1d3048}
+body.theme-light .coach-exec-copy p,body.theme-light .coach-pattern em{color:#687d94}
+body.theme-light .coach-metric,body.theme-light .coach-pattern{background:linear-gradient(145deg,#fff,#f0f4fa);border-color:#d6dfeb}
+body.theme-light .coach-metric small,body.theme-light .coach-pattern small{color:#627a91}
+body.theme-light .coach-metric b{color:#1b2e46}
+body.theme-light .coach-rec{background:linear-gradient(145deg,#fff,#f1f4fa);border-color:#d8e0eb}
+body.theme-light .coach-rec.risk{background:#fff3f4;border-color:#eac3cb}
+body.theme-light .coach-rec.caution{background:#fff9ea;border-color:#ead6a9}
+body.theme-light .coach-rec h4{color:#20354d}
+body.theme-light .coach-rec p,body.theme-light .coach-proof,body.theme-light .coach-action{color:#60758c}
+body.theme-light .coach-proof b{color:#6657a4}
+body.theme-light .coach-action b{color:#197b67}
+body.theme-light .coach-answer{background:#fff;color:#425a73;border-color:#d1dce9}
+body.theme-light .coach-section-title>span,body.theme-light .coach-disclaimer{color:#697f96}
+@media print{.coach-toolbar,.coach-ask-row{display:none!important}.coach-panel{break-inside:auto}.coach-rec,.coach-pattern{break-inside:avoid}}
+
 </style></head>
 <body><a class="skip-link" href="#tradeEntrySection">Skip to trade desk</a><div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="ambient-fx" id="ambientFx" aria-hidden="true"></div><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div class="shell">
 <header class="topbar">
@@ -757,7 +846,7 @@ body.theme-light .fifo-lots-scroll td{border-top-color:#e0e7ef}
   <input id="backupFile" type="file" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="quick-nav" aria-label="Dashboard navigation"><span class="quick-label">WORKSPACE</span><a href="#overviewSection">⌂ Overview</a><a href="#goalPanel">✦ Mission</a><a href="#tradeEntrySection">＋ Trade desk</a><a href="#summarySection">▦ Summary</a><a href="#dailySection">⌁ Daily P&amp;L</a><a href="#analyticsSection">◌ Analytics</a><a href="#insightsSection">✧ Insights</a><a href="#heatmapSection">▥ Calendar</a><a href="#journalSection">☷ Journal</a><button class="focus-toggle" id="focusModeBtn" type="button">◉ Focus mode</button></nav>
+<nav class="quick-nav" aria-label="Dashboard navigation"><span class="quick-label">WORKSPACE</span><a href="#overviewSection">⌂ Overview</a><a href="#goalPanel">✦ Mission</a><a href="#tradeEntrySection">＋ Trade desk</a><a href="#summarySection">▦ Summary</a><a href="#dailySection">⌁ Daily P&amp;L</a><a href="#analyticsSection">◌ Analytics</a><a href="#insightsSection">✧ Insights</a><a href="#coachSection">✦ AI Coach</a><a href="#heatmapSection">▥ Calendar</a><a href="#journalSection">☷ Journal</a><button class="focus-toggle" id="focusModeBtn" type="button">◉ Focus mode</button></nav>
 <section class="hero dashboard-hero" id="overviewSection">
  <div class="hero-main"><div class="kicker">INR ↔ USDT · P2P OPERATIONS</div><h1>Your trading command center.</h1><p class="subtitle">Track every order, manage inventory, understand realized FIFO performance and keep your profit mission in view.</p>
   <div class="hero-tags"><span>✦ FIFO accounting</span><span>◈ Local-first data</span><span>⌁ Performance intelligence</span></div>
@@ -878,6 +967,31 @@ body.theme-light .fifo-lots-scroll td{border-top-color:#e0e7ef}
  <div class="insight-cards" id="insightCards"></div>
  <div class="insight-narrative" id="insightNarrative">Add completed trades to unlock your performance observations.</div>
 </section>
+<section class="panel coach-panel" id="coachSection">
+ <div class="head coach-head">
+  <div><span class="coach-kicker">PERSONAL TRADING INTELLIGENCE</span><h2>AI Trade Coach</h2><p>Analyses your completed trades, FIFO outcomes, fees, timing and inventory to produce evidence-backed process suggestions.</p></div>
+  <span class="coach-live-pill"><i></i> PRIVATE · ON-DEVICE</span>
+ </div>
+ <div class="coach-toolbar">
+  <label for="coachRange">ANALYSIS WINDOW
+   <select id="coachRange"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all" selected>All history</option></select>
+  </label>
+  <span id="coachUpdated">Analysis updates when your trade data changes.</span>
+  <div class="coach-toolbar-actions"><button class="btn" id="coachRunBtn" type="button">↻ Analyse data</button><button class="btn" id="coachCopyBtn" type="button">Copy report</button></div>
+ </div>
+ <div class="coach-executive" id="coachExecutive" aria-live="polite"><div class="coach-orb">✦</div><div><small>YOUR TRADING SNAPSHOT</small><strong>Ready to analyse your saved trades.</strong><p>Add or import completed trades, then run the coach.</p></div></div>
+ <div class="coach-metrics" id="coachMetrics"></div>
+ <div class="coach-section-title"><div><small>PERSONALISED ACTION PLAN</small><h3>Suggestions based on your data</h3></div><span id="coachSuggestionCount">0 suggestions</span></div>
+ <div class="coach-recommendations" id="coachRecommendations"><div class="coach-empty">Your recommendations will appear here after analysis.</div></div>
+ <div class="coach-section-title coach-pattern-title"><div><small>TRADE-BY-TRADE PATTERNS</small><h3>What your history shows</h3></div><span>HISTORICAL · NOT PREDICTIVE</span></div>
+ <div class="coach-patterns" id="coachPatterns"></div>
+ <div class="coach-ask">
+  <div><small>ASK YOUR DATA</small><h3>Have a question about your trading?</h3><p>Ask about your profit, losses, fees, best hour, holding time, inventory or drawdown.</p></div>
+  <div class="coach-ask-row"><input id="coachQuestion" type="search" maxlength="180" placeholder="e.g. What is my biggest loss and why?" aria-label="Ask a question about your trade data"><button class="btn primary" id="coachAskBtn" type="button">Ask coach ↗</button></div>
+  <div class="coach-answer" id="coachAnswer" role="status" aria-live="polite">Your answers are calculated from the trade records stored in this browser.</div>
+ </div>
+ <p class="coach-disclaimer">This is an on-device rule-based analysis engine, not a connected generative AI model. Your trade records are not sent to an AI provider. Suggestions describe historical patterns and possible process checks; they do not predict prices or guarantee results.</p>
+</section>
 <section class="panel heatmap-panel" id="heatmapSection">
  <div class="head heatmap-head"><div><h2>P&amp;L activity calendar</h2><p>Interactive daily realized FIFO results. Select any day to inspect every trade.</p></div><span class="count" id="heatmapRange">LAST 6 MONTHS</span></div>
  <div class="heatmap-toolbar">
@@ -918,7 +1032,7 @@ const $=id=>document.getElementById(id),STATE='otc-p2p-simple-v1',LEGACY='otc-de
 const n=v=>Number.isFinite(Number(v))?Number(v):0,money=v=>'₹'+n(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),qty=v=>n(v).toLocaleString('en-IN',{minimumFractionDigits:4,maximumFractionDigits:6}),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),clock=()=>{const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')};
 function statusClass(status){const value=String(status||'Completed').toLowerCase();return ['completed','pending','cancelled'].includes(value)?value:'other'}
-let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false,heatmapMonths=6,heatmapShift=0,selectedHeatmapDate='',analyticsRange='30',currentTheme='dark',journalPage=1,journalPageSize=25;
+let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false,heatmapMonths=6,heatmapShift=0,selectedHeatmapDate='',analyticsRange='30',currentTheme='dark',journalPage=1,journalPageSize=25,coachRange='all',coachAnalysisCache=null,coachAnswerText='';
 function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 function message(v){$('toast').textContent=v;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2500)}
 function load(){
@@ -1171,6 +1285,124 @@ function changeJournalPage(delta){
  const total=Math.max(1,Math.ceil(visibleTrades().length/journalPageSize));
  journalPage=Math.min(total,Math.max(1,journalPage+delta));render();
 }
+
+function getCoachAnalysis(f){
+ const end=today(),cutoff=new Date(end+'T00:00:00');
+ if(coachRange!=='all')cutoff.setDate(cutoff.getDate()-(Number(coachRange)-1));
+ const from=coachRange==='all'?'0000-01-01':heatDate(cutoff);
+ const rows=trades.filter(t=>String(t.date)>=from&&String(t.date)<=end);
+ const completed=rows.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL');
+ const sellResults=sells.map(t=>({trade:t,...(f.sales[t.id]||{})})).filter(x=>x.matched>1e-8);
+ const wins=sellResults.filter(x=>x.pnl>0.005),losses=sellResults.filter(x=>x.pnl< -0.005),flat=sellResults.filter(x=>Math.abs(x.pnl)<=0.005);
+ const realized=sellResults.reduce((sum,x)=>sum+x.pnl,0),grossProfit=wins.reduce((sum,x)=>sum+x.pnl,0),grossLoss=Math.abs(losses.reduce((sum,x)=>sum+x.pnl,0));
+ const fees=completed.reduce((sum,t)=>sum+t.fee,0),turnover=completed.reduce((sum,t)=>sum+t.amount,0);
+ const buyTurnover=buys.reduce((sum,t)=>sum+t.amount,0),sellTurnover=sells.reduce((sum,t)=>sum+t.amount,0);
+ const winRate=sellResults.length?wins.length/sellResults.length*100:null,profitFactor=grossLoss?grossProfit/grossLoss:(grossProfit?Infinity:null),expectancy=sellResults.length?realized/sellResults.length:null;
+ const avgWin=wins.length?grossProfit/wins.length:null,avgLoss=losses.length?-grossLoss/losses.length:null,avgTrade=completed.length?turnover/completed.length:null;
+ const best=sellResults.length?sellResults.reduce((a,b)=>b.pnl>a.pnl?b:a):null,worst=sellResults.length?sellResults.reduce((a,b)=>b.pnl<a.pnl?b:a):null;
+ const byHour={},byWeekday={},byDay={};
+ sellResults.forEach(x=>{
+  const hour=String(x.trade.time||'').slice(0,2);
+  if(/^\d{2}$/.test(hour)&&Number(hour)<24){const h=byHour[hour]||{count:0,pnl:0,wins:0};h.count++;h.pnl+=x.pnl;if(x.pnl>0)h.wins++;byHour[hour]=h}
+  const dayName=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(x.trade.date+'T00:00:00').getDay()];
+  const d=byWeekday[dayName]||{count:0,pnl:0};d.count++;d.pnl+=x.pnl;byWeekday[dayName]=d;
+  const day=byDay[x.trade.date]||{count:0,pnl:0};day.count++;day.pnl+=x.pnl;byDay[x.trade.date]=day;
+ });
+ const rankedHour=Object.entries(byHour).filter(([,v])=>v.count>=2).map(([hour,v])=>({hour,count:v.count,pnl:v.pnl,avg:v.pnl/v.count})).sort((a,b)=>b.avg-a.avg);
+ const rankedWeekday=Object.entries(byWeekday).filter(([,v])=>v.count>=2).map(([day,v])=>({day,count:v.count,pnl:v.pnl,avg:v.pnl/v.count})).sort((a,b)=>b.avg-a.avg);
+ const daily=Object.entries(byDay).sort((a,b)=>a[0].localeCompare(b[0]));let running=0,peak=0,maxDrawdown=0;
+ daily.forEach(([,d])=>{running+=d.pnl;peak=Math.max(peak,running);maxDrawdown=Math.max(maxDrawdown,peak-running)});
+ let streak=0,streakSign=0;for(let i=sellResults.length-1;i>=0;i--){const sign=Math.sign(sellResults[i].pnl);if(!sign)continue;if(!streakSign)streakSign=sign;if(sign!==streakSign)break;streak++}
+ const holdingQty=sellResults.reduce((sum,x)=>sum+(x.holdKnownQty||0),0),holdingMs=holdingQty?sellResults.reduce((sum,x)=>sum+(x.avgHoldMs||0)*(x.holdKnownQty||0),0)/holdingQty:null;
+ const avgHolding=holdingMs===null?null:holdingMs/3600000;
+ const matchedQty=sellResults.reduce((sum,x)=>sum+x.matched,0),unmatchedQty=sells.reduce((sum,t)=>sum+(f.sales[t.id]?.unmatched||0),0);
+ const pending=rows.filter(t=>t.status==='Pending'),cancelled=rows.filter(t=>t.status==='Cancelled'),other=rows.filter(t=>t.status!=='Completed'&&t.status!=='Pending'&&t.status!=='Cancelled');
+ const oldestPending=pending.length?Math.max(...pending.map(t=>Math.max(0,Math.floor((new Date(end+'T00:00:00')-new Date(t.date+'T00:00:00'))/86400000)))):0;
+ const feeRatio=turnover?fees/turnover*100:0,lossConcentration=grossLoss&&worst?Math.abs(worst.pnl)/grossLoss*100:0;
+ const openLots=(f.openLots||[]).filter(x=>x.qty>1e-8),oldestLotAge=openLots.filter(x=>x.date).reduce((max,x)=>Math.max(max,Math.max(0,Math.floor((new Date(end+'T00:00:00')-new Date(x.date+'T00:00:00'))/86400000))),0);
+ const sample=sellResults.length,confidence=sample>=30?'Larger sample':sample>=10?'Moderate sample':sample>=5?'Early sample':'Small sample';
+ const data={from,to:end,range:coachRange,rows,completed,buys,sells,sellResults,wins,losses,flat,realized,grossProfit,grossLoss,fees,turnover,buyTurnover,sellTurnover,winRate,profitFactor,expectancy,avgWin,avgLoss,avgTrade,best,worst,byHour,byWeekday,rankedHour,rankedWeekday,maxDrawdown,streak,streakSign,holdingQty,avgHolding,matchedQty,unmatchedQty,pending,cancelled,other,oldestPending,feeRatio,lossConcentration,openLots,oldestLotAge,confidence,inventory:f.inventory,inventoryCost:f.cost,unrealized:f.unrealized,roi:prefs.startingCapital>0?realized/prefs.startingCapital*100:null};
+ const recs=[];
+ const add=(level,title,detail,proof,action)=>recs.push({level,title,detail,proof,action});
+ if(!sample)add('info','Not enough matched SELL data yet','Record completed BUY and SELL orders with valid dates, fees and order details.','No matched SELL results in this analysis window.','Import or add your completed trades, then rerun the coach.');
+ else if(sample<10)add('caution','Keep conclusions provisional','There are too few matched SELLs to treat win rate, timing or expectancy as a stable pattern.',''+sample+' matched SELL results · '+confidence+'.','Collect a broader sample before changing your trading process based on this result.');
+ if(unmatchedQty>1e-8)add('risk','Some SELL quantity has no recorded cost basis','Part of your completed SELL quantity could not be matched to a recorded BUY lot. The corresponding profit is not fully measured.',''+qty(unmatchedQty)+' USDT unmatched in this period.','Check missing BUY records and opening inventory quantity/cost before relying on total P&L.');
+ if(losses.length>=3&&avgLoss!==null&&avgWin!==null&&Math.abs(avgLoss)>avgWin)add('risk','Average losing SELL is larger than average winning SELL','Your average loss currently outweighs the average win. A high win rate alone may not compensate for this.','Average win '+money(avgWin)+' vs average loss '+money(avgLoss)+'.','Review losing-trade notes, entry quality and whether your planned exit rules were followed.');
+ if(sample>=8&&expectancy!==null&&expectancy<0)add('risk','Negative realized expectancy','Across this window, the average realized result per matched SELL is below zero after recorded fees.','Expectancy '+money(expectancy)+' · '+sample+' matched SELLs.','Review the last losing trades and fees before considering any change in trade frequency or risk.');
+ if(feeRatio>=0.5&&turnover>0)add('caution','Fees are taking a noticeable share of turnover','Recorded fees are a meaningful portion of total completed INR turnover.','Fees '+money(fees)+' / turnover '+money(turnover)+' = '+feeRatio.toFixed(2)+'%.','Check fee entries and compare the all-in effective rate on each order.');
+ if(lossConcentration>=35&&sample>=5)add('caution','One losing trade dominates your losses','A single loss contributes a large share of all negative realized P&L in this window.','Largest loss '+money(worst.pnl)+' = '+lossConcentration.toFixed(1)+'% of gross losses.','Open that trade in the journal and review its size, execution and exit notes.');
+ if(streak>=3&&streakSign<0)add('risk','Recent losing streak detected','Several latest matched SELL outcomes are negative in sequence. This is a useful point to pause and review process rather than chase recovery.',''+streak+' consecutive negative matched SELL results.','Review the last few trades and follow your predefined loss limits; avoid revenge trading.');
+ if(oldestPending>=2)add('caution','Pending orders may need reconciliation','Some pending records are at least two days old. They do not affect FIFO P&L until marked Completed.','Oldest pending record: '+oldestPending+' days.','Check the exchange/bank record and update the status only after confirming the actual settlement.');
+ if(oldestLotAge>=30&&openLots.length)add('caution','Some inventory lots are ageing','Your open inventory contains dated BUY lots held for a long time. This is a capital-tracking observation, not a sell signal.','Oldest dated open lot: '+oldestLotAge+' days.','Review whether the recorded inventory and cost basis are still accurate.');
+ const weakHours=rankedHour.filter(x=>x.avg<0).sort((a,b)=>a.avg-b.avg);
+ if(weakHours.length)add('info','Review your weaker execution time window','At least one hour has a negative average result across multiple matched SELLs. Treat it as a review clue, not proof that the hour causes losses.','Weakest qualifying hour '+weakHours[0].hour+':00 · '+weakHours[0].count+' trades · avg '+money(weakHours[0].avg)+'.','Compare screenshots and setup quality for trades in this time window before drawing conclusions.');
+ const strongHours=rankedHour.filter(x=>x.avg>0).sort((a,b)=>b.avg-a.avg);
+ if(strongHours.length&&sample>=8)add('info','A positive time-window pattern is emerging','One hour has a positive average across multiple matched SELLs. Small samples can be noisy.','Best qualifying hour '+strongHours[0].hour+':00 · '+strongHours[0].count+' trades · avg '+money(strongHours[0].avg)+'.','Tag future setups and compare like-for-like trades before treating this as an edge.');
+ if(prefs.startingCapital<=0)add('info','Add starting capital for ROI analysis','Your P&L is available, but the coach cannot calculate a meaningful capital return without your starting-capital input.','Starting capital is not set.','Enter opening trading capital in Profit & Inventory; it is separate from turnover.');
+ if(!recs.length)add('positive','Your tracked process looks consistent in this sample','No major data-quality or loss-pattern flags were triggered by the current rule checks. This is not a guarantee of future performance.',''+sample+' matched SELL results · realized '+money(realized)+'.','Keep recording every completed order and review these metrics regularly.');
+ return{...data,recs};
+}
+function renderTradeCoach(f){
+ const a=getCoachAnalysis(f);coachAnalysisCache=a;
+ const rangeLabel=coachRange==='all'?'All saved history':'Last '+coachRange+' days';
+ const headline=a.sellResults.length?money(a.realized)+' realized across '+a.sellResults.length+' matched SELLs':'No matched SELL results yet';
+ const summary=a.sellResults.length?('Your '+rangeLabel.toLowerCase()+' contains '+a.completed.length+' completed orders and '+a.sellResults.length+' matched SELL outcomes. Win rate: '+(a.winRate===null?'—':a.winRate.toFixed(1)+'%')+'. The engine found '+a.recs.length+' items to review.'):('Your '+rangeLabel.toLowerCase()+' contains '+a.rows.length+' saved orders but no completed, cost-matched SELL result to evaluate.');
+ $('coachExecutive').innerHTML='<div class="coach-orb">✦</div><div class="coach-exec-copy"><small>YOUR TRADING SNAPSHOT · '+esc(a.confidence.toUpperCase())+'</small><strong>'+esc(headline)+'</strong><p>'+esc(summary)+'</p></div><span class="coach-exec-period">'+esc(rangeLabel.toUpperCase())+'</span>';
+ const metrics=[
+  ['REALIZED P&L',money(a.realized),a.realized>=0?'green':'red'],
+  ['MATCHED SELL WIN RATE',a.winRate===null?'—':a.winRate.toFixed(1)+'%',a.winRate===null?'':a.winRate>=50?'green':'red'],
+  ['PROFIT FACTOR',a.profitFactor===null?'—':Number.isFinite(a.profitFactor)?a.profitFactor.toFixed(2):'∞',''],
+  ['EXPECTANCY',a.expectancy===null?'—':money(a.expectancy),a.expectancy===null?'':a.expectancy>=0?'green':'red'],
+  ['FEES / TURNOVER',a.feeRatio.toFixed(2)+'%',''],
+  ['MAX DRAWDOWN',money(a.maxDrawdown),a.maxDrawdown>0?'red':''],
+  ['UNMATCHED SELL',qty(a.unmatchedQty)+' USDT',a.unmatchedQty>1e-8?'red':'green'],
+  ['WEIGHTED HOLD TIME',a.avgHolding===null?'—':(a.avgHolding>=24?(a.avgHolding/24).toFixed(1)+' days':a.avgHolding.toFixed(1)+' hours'),'']
+ ];
+ $('coachMetrics').innerHTML=metrics.map(x=>'<article class="coach-metric"><small>'+x[0]+'</small><b class="'+x[2]+'">'+x[1]+'</b></article>').join('');
+ $('coachSuggestionCount').textContent=a.recs.length+' suggestions';
+ $('coachRecommendations').innerHTML=a.recs.map((r,i)=>{
+  const label=r.level==='risk'?'REVIEW FIRST':r.level==='caution'?'CHECK':'OBSERVATION';
+  return '<article class="coach-rec '+r.level+'" style="--coach-delay:'+(i*.06)+'s"><div class="coach-rec-top"><span>'+label+'</span><small>#'+String(i+1).padStart(2,'0')+'</small></div><h4>'+esc(r.title)+'</h4><p>'+esc(r.detail)+'</p><div class="coach-proof"><b>Evidence</b> '+esc(r.proof)+'</div><div class="coach-action"><b>Suggested review</b> '+esc(r.action)+'</div></article>';
+ }).join('');
+ const topHour=a.rankedHour[0],weakHour=a.rankedHour.filter(x=>x.avg<0).sort((x,y)=>x.avg-y.avg)[0],topDay=a.rankedWeekday[0];
+ const patterns=[
+  ['BEST HOUR',topHour?topHour.hour+':00 · avg '+money(topHour.avg):'Not enough repeated times',topHour?topHour.count+' matched SELLs':'Requires at least 2 per hour'],
+  ['WEAKEST HOUR',weakHour?weakHour.hour+':00 · avg '+money(weakHour.avg):'No negative hour pattern','Historical grouping only'],
+  ['BEST WEEKDAY',topDay?topDay.day+' · avg '+money(topDay.avg):'Not enough repeated days',topDay?topDay.count+' matched SELLs':'Requires at least 2 per weekday'],
+  ['BIGGEST LOSS',a.worst&&a.worst.pnl<0?money(a.worst.pnl):'No loss recorded',a.worst?esc(a.worst.trade.date)+' · '+esc(a.worst.trade.reference||a.worst.trade.id):'Matched SELL sample'],
+  ['PENDING RECORDS',String(a.pending.length),a.oldestPending?a.oldestPending+' days oldest':'Pending excluded from realized P&L'],
+  ['OPEN FIFO LOTS',String(a.openLots.length),qty(a.inventory)+' USDT · '+money(a.inventoryCost)+' cost basis']
+ ];
+ $('coachPatterns').innerHTML=patterns.map(x=>'<article class="coach-pattern"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
+ $('coachUpdated').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+a.rows.length+' saved records checked';
+ if(coachAnswerText&&!$('coachAnswer').textContent) $('coachAnswer').textContent=coachAnswerText;
+ return a;
+}
+function answerTradeQuestion(){
+ const a=coachAnalysisCache||getCoachAnalysis(fifo()),q=$('coachQuestion').value.trim().toLowerCase();
+ if(!q){$('coachAnswer').textContent='Type a question, such as “What is my win rate?”, “What is my biggest loss?” or “How much did I pay in fees?”';return}
+ let answer='';
+ if(/win rate|winning rate|percentage win|how many win/.test(q))answer=a.winRate===null?'There are no matched SELL outcomes in this window.': 'Your matched SELL win rate is '+a.winRate.toFixed(2)+'% ('+a.wins.length+' wins from '+a.sellResults.length+' matched SELLs; '+a.losses.length+' losses and '+a.flat.length+' breakeven). Sample: '+a.confidence+'.';
+ else if(/biggest loss|worst loss|largest loss|worst trade/.test(q))answer=a.worst?'Your worst matched SELL was '+money(a.worst.pnl)+' on '+a.worst.trade.date+' ('+(a.worst.trade.reference||a.worst.trade.id)+'). FIFO matched '+qty(a.worst.matched)+' USDT at cost '+money(a.worst.cost)+' with net proceeds '+money(a.worst.proceeds)+'.':'No matched SELL loss is recorded in this window.';
+ else if(/best trade|biggest win|largest win|best sell/.test(q))answer=a.best?'Your best matched SELL was '+money(a.best.pnl)+' on '+a.best.trade.date+' ('+(a.best.trade.reference||a.best.trade.id)+'), matched '+qty(a.best.matched)+' USDT.':'No matched SELL win is recorded in this window.';
+ else if(/fee|charges|commission/.test(q))answer='Recorded fees total '+money(a.fees)+' across '+a.completed.length+' completed trades. That is '+a.feeRatio.toFixed(2)+'% of completed turnover ('+money(a.turnover)+'). BUY fees increase FIFO cost; SELL fees reduce proceeds.';
+ else if(/hour|time|timing|when.*trade/.test(q)){const h=a.rankedHour[0];answer=h?'Your best qualifying hour in this history is '+h.hour+':00–'+h.hour+':59, with '+h.count+' matched SELLs averaging '+money(h.avg)+'. It is a historical pattern, not a predictive signal.':'Not enough repeated SELL trades per hour to identify a timing pattern.'}
+ else if(/weekday|day of week|which day|best day/.test(q)){const d=a.rankedWeekday[0];answer=d?'Your best qualifying weekday is '+d.day+', averaging '+money(d.avg)+' over '+d.count+' matched SELLs.':'Not enough repeated trades per weekday to identify a pattern.'}
+ else if(/hold|holding|how long/.test(q))answer=a.avgHolding===null?'Holding time cannot be calculated yet because matched lots need dated BUY and SELL timestamps.':'Your quantity-weighted average BUY-to-SELL holding time is '+(a.avgHolding>=24?(a.avgHolding/24).toFixed(2)+' days':a.avgHolding.toFixed(2)+' hours')+', based on '+qty(a.holdingQty)+' USDT with known timestamps.';
+ else if(/inventory|usdt left|open lot|stock/.test(q))answer='Current FIFO inventory is '+qty(a.inventory)+' USDT, with known remaining cost basis '+money(a.inventoryCost)+' across '+a.openLots.length+' open lots. Unmatched SELL quantity in the selected window: '+qty(a.unmatchedQty)+' USDT.';
+ else if(/pending|unsettled/.test(q))answer='There are '+a.pending.length+' pending orders in this period ('+a.oldestPending+' days is the age of the oldest). Pending orders do not affect realized FIFO P&L until confirmed completed.';
+ else if(/drawdown|draw down|peak/.test(q))answer='Maximum peak-to-trough drawdown of cumulative realized daily P&L in this selected window is '+money(a.maxDrawdown)+'. This uses daily realized results and does not represent account-equity drawdown.';
+ else if(/profit|p&l|pnl|earned|loss|return|roi/.test(q))answer='Your realized FIFO P&L in '+(coachRange==='all'?'all saved history':'the last '+coachRange+' days')+' is '+money(a.realized)+'. Expectancy is '+(a.expectancy===null?'not available':money(a.expectancy)+' per matched SELL')+'. Starting-capital ROI: '+(prefs.startingCapital>0?(a.realized/prefs.startingCapital*100).toFixed(2)+'%':'not available — set starting capital')+'.';
+ else if(/how many|number of|count|trades/.test(q))answer='In this analysis window you have '+a.rows.length+' saved records, '+a.completed.length+' completed orders, '+a.pending.length+' pending, '+a.cancelled.length+' cancelled, and '+a.sellResults.length+' matched SELL outcomes.';
+ else answer='I can answer questions about profit/P&L, win rate, biggest loss, best trade, fees, best hour, weekday, holding time, FIFO inventory, pending orders and drawdown. Try asking one of those using your saved trade data.';
+ coachAnswerText=answer;$('coachAnswer').textContent=answer;
+}
+function copyCoachReport(){
+ const a=coachAnalysisCache||getCoachAnalysis(fifo()),lines=['OTC DESK · TRADE COACH REPORT','Window: '+(a.range==='all'?'All history':'Last '+a.range+' days'),'Saved records: '+a.rows.length,'Completed: '+a.completed.length,'Matched SELLs: '+a.sellResults.length,'Realized FIFO P&L: '+money(a.realized),'Win rate: '+(a.winRate===null?'n/a':a.winRate.toFixed(2)+'%'),'Profit factor: '+(a.profitFactor===null?'n/a':Number.isFinite(a.profitFactor)?a.profitFactor.toFixed(2):'Infinity'),'Expectancy: '+(a.expectancy===null?'n/a':money(a.expectancy)),'Fees: '+money(a.fees),'Fee / turnover: '+a.feeRatio.toFixed(2)+'%','Max daily drawdown: '+money(a.maxDrawdown),'Unmatched SELL: '+qty(a.unmatchedQty)+' USDT','','SUGGESTIONS',...a.recs.map((r,i)=>(i+1)+'. '+r.title+' — '+r.proof+' Suggested review: '+r.action)];
+ const text=lines.join('\n');
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>message('Trade Coach report copied.')).catch(()=>fallbackCopy(text));else fallbackCopy(text);
+}
+
 function renderTradingInsights(f){
  const completedSells=trades.filter(t=>t.status==='Completed'&&t.side==='SELL'&&f.sales[t.id]&&f.sales[t.id].matched>1e-8).map(t=>({trade:t,...f.sales[t.id]})).sort((a,b)=>(a.trade.date+' '+a.trade.time).localeCompare(b.trade.date+' '+b.trade.time));
  const wins=completedSells.filter(x=>x.pnl>.005),losses=completedSells.filter(x=>x.pnl<-.005),rate=completedSells.length?wins.length/completedSells.length*100:null;
@@ -1499,7 +1731,7 @@ function renderInventoryLots(f){
 }
 
 function render(){
- const f=fifo();renderProfitGoal(f);renderTodaySnapshot(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);renderTradingInsights(f);renderPnlHeatmap(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
+ const f=fifo();renderProfitGoal(f);renderTodaySnapshot(f);renderTradingSummary(f);renderDailyPnl(f);renderPerformanceAnalytics(f);renderTradingInsights(f);renderTradeCoach(f);renderPnlHeatmap(f);$('realized').textContent=money(f.realized);$('realized').className='value '+(f.realized>=0?'green':'red');$('inventory').textContent=qty(f.inventory)+' USDT';$('inventoryCost').textContent='Known cost: '+money(f.cost);$('avgCost').textContent=f.inventory?money(f.avg):'—';$('unmatched').textContent=qty(f.unmatched)+' USDT';$('unmatched').className='value '+(f.unmatched>1e-8?'gold':'green');
  $('markRate').value=prefs.markRate||'';$('startingCapital').value=prefs.startingCapital||'';$('openingQty').value=prefs.openingQty||'';$('openingRate').value=prefs.openingRate||'';$('unrealized').value=f.unrealized===null?'Set a manual rate':money(f.unrealized);$('totalPnl').value=f.total===null?'Realized: '+money(f.realized):money(f.total);
  $('inventoryWarning').hidden=f.unmatched<=1e-8;$('inventoryWarning').textContent=f.unmatched>1e-8?'Warning: '+qty(f.unmatched)+' USDT of SELL quantity has no recorded BUY cost. Enter your starting inventory and average cost if you already owned this USDT.':'';renderInventoryLots(f);
  const filteredTrades=visibleTrades(f),totalPages=Math.max(1,Math.ceil(filteredTrades.length/journalPageSize));journalPage=Math.min(journalPage,totalPages);
@@ -1613,6 +1845,6 @@ function init(){load();initMotion();initMegaMotion();applyTheme(localStorage.get
  e.preventDefault();current.setDate(current.getDate()+delta);
  const next=$('heatmapGrid').querySelector('[data-heat-date="'+heatDate(current)+'"]');
  if(next){next.focus();next.click()}
- });$('themeBtn').addEventListener('click',toggleTheme);$('printBtn').addEventListener('click',printReport);$('mobileTopBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));$('useLastTrade').addEventListener('click',useLastTrade);$('clearTradeFields').addEventListener('click',()=>{reset();clearTradeDraft();$('amount').focus()});$('exportFilteredBtn').addEventListener('click',exportFilteredCsv);document.querySelectorAll('[data-export-svg]').forEach(b=>b.addEventListener('click',()=>exportChartSvg(b.dataset.exportSvg)));['amount','rate','fee','tradeDate','tradeTime','reference','tradeStatus'].forEach(id=>$(id).addEventListener('input',saveTradeDraft));$('tradeStatus').addEventListener('change',saveTradeDraft);initActiveNavigation();$('importBtn').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',importBackupFile);document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;calcQty();saveTradeDraft();$('amount').focus()}));document.querySelectorAll('[data-journal-range]').forEach(b=>b.addEventListener('click',()=>setJournalRange(b.dataset.journalRange)));document.querySelectorAll('[data-chart-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.chartRange;renderPerformanceAnalytics(fifo())}));$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('fee').addEventListener('input',()=>{updateTradePreview();saveTradeDraft()});$('buyBtn').addEventListener('click',()=>{setSide('BUY');saveTradeDraft()});$('sellBtn').addEventListener('click',()=>{setSide('SELL');saveTradeDraft()});$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',updateJournalFilters);$('tradeSideFilter').addEventListener('change',updateJournalFilters);$('tradeStatusFilter').addEventListener('change',updateJournalFilters);$('tradeResultFilter').addEventListener('change',updateJournalFilters);$('tradeSort').addEventListener('change',updateJournalFilters);$('tradeDateFrom').addEventListener('change',updateJournalFilters);$('tradeDateTo').addEventListener('change',updateJournalFilters);$('journalPageSize').addEventListener('change',()=>{journalPageSize=Math.max(10,Math.min(100,Number($('journalPageSize').value)||25));journalPage=1;render()});$('journalPrev').addEventListener('click',()=>changeJournalPage(-1));$('journalNext').addEventListener('click',()=>changeJournalPage(1));$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeStatusFilter').value='ALL';$('tradeResultFilter').value='ALL';$('tradeSort').value='newest';$('tradeDateFrom').value='';$('tradeDateTo').value='';journalPage=1;render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;if(b.dataset.action==='edit')edit(b.dataset.id);else if(b.dataset.action==='copy')copyOrderId(b.dataset.id);else if(b.dataset.action==='view-day')viewTradeDate(b.dataset.date);else if(b.dataset.action==='delete')remove(b.dataset.id)})}
+ });$('themeBtn').addEventListener('click',toggleTheme);$('printBtn').addEventListener('click',printReport);$('mobileTopBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));$('useLastTrade').addEventListener('click',useLastTrade);$('clearTradeFields').addEventListener('click',()=>{reset();clearTradeDraft();$('amount').focus()});$('exportFilteredBtn').addEventListener('click',exportFilteredCsv);document.querySelectorAll('[data-export-svg]').forEach(b=>b.addEventListener('click',()=>exportChartSvg(b.dataset.exportSvg)));['amount','rate','fee','tradeDate','tradeTime','reference','tradeStatus'].forEach(id=>$(id).addEventListener('input',saveTradeDraft));$('tradeStatus').addEventListener('change',saveTradeDraft);initActiveNavigation();$('coachRange').addEventListener('change',e=>{coachRange=e.target.value;renderTradeCoach(fifo())});$('coachRunBtn').addEventListener('click',()=>{const a=renderTradeCoach(fifo());message('Trade Coach analysed '+a.rows.length+' records.')});$('coachAskBtn').addEventListener('click',answerTradeQuestion);$('coachQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();answerTradeQuestion()}});$('coachCopyBtn').addEventListener('click',copyCoachReport);$('importBtn').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',importBackupFile);document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.amount;calcQty();saveTradeDraft();$('amount').focus()}));document.querySelectorAll('[data-journal-range]').forEach(b=>b.addEventListener('click',()=>setJournalRange(b.dataset.journalRange)));document.querySelectorAll('[data-chart-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.chartRange;renderPerformanceAnalytics(fifo())}));$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('fee').addEventListener('input',()=>{updateTradePreview();saveTradeDraft()});$('buyBtn').addEventListener('click',()=>{setSide('BUY');saveTradeDraft()});$('sellBtn').addEventListener('click',()=>{setSide('SELL');saveTradeDraft()});$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',updateJournalFilters);$('tradeSideFilter').addEventListener('change',updateJournalFilters);$('tradeStatusFilter').addEventListener('change',updateJournalFilters);$('tradeResultFilter').addEventListener('change',updateJournalFilters);$('tradeSort').addEventListener('change',updateJournalFilters);$('tradeDateFrom').addEventListener('change',updateJournalFilters);$('tradeDateTo').addEventListener('change',updateJournalFilters);$('journalPageSize').addEventListener('change',()=>{journalPageSize=Math.max(10,Math.min(100,Number($('journalPageSize').value)||25));journalPage=1;render()});$('journalPrev').addEventListener('click',()=>changeJournalPage(-1));$('journalNext').addEventListener('click',()=>changeJournalPage(1));$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeStatusFilter').value='ALL';$('tradeResultFilter').value='ALL';$('tradeSort').value='newest';$('tradeDateFrom').value='';$('tradeDateTo').value='';journalPage=1;render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;if(b.dataset.action==='edit')edit(b.dataset.id);else if(b.dataset.action==='copy')copyOrderId(b.dataset.id);else if(b.dataset.action==='view-day')viewTradeDate(b.dataset.date);else if(b.dataset.action==='delete')remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

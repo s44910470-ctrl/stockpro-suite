@@ -12,6 +12,17 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Performance metrics include win rate on matched SELL trades, profit factor, average realized P&L per matched SELL, best/worst realized P&L day, maximum drawdown on cumulative realized P&L, and total turnover.
 - The charts use completed trades only. Pending/cancelled trades are excluded from trading performance calculations.
 
+## Full-site command center
+
+- A unified dark trading-terminal design across the top bar, hero, daily snapshot, profit mission, headline KPIs, trading form, inventory controls, summary, daily P&L, analytics, insights, interactive calendar and journal.
+- A top-level daily snapshot shows all saved orders, BUY/SELL split, completed turnover, realized FIFO P&L and pending/cancelled counts for the current local date.
+- A persistent light/dark theme toggle is stored separately in this browser. It does not affect trade calculations or other devices.
+- Quick INR amount presets (₹1,000, ₹2,500, ₹5,000, ₹10,000 and ₹25,000) fill the amount field.
+- Trade entry supports Completed, Pending and Cancelled statuses. Only Completed orders affect inventory and realized FIFO P&L; every status remains visible in the journal.
+- Performance charts can display 7-day, 30-day, 90-day or all available history. Lifetime KPI cards remain lifetime totals; the chart selector changes chart windows only.
+- JSON backup import merges unseen trade IDs with the existing history. Existing trades are not replaced and current app preferences remain unchanged. Exported JSON includes both trades and preferences.
+- CSV export continues to include the complete trade history and status field.
+
 ## Command-center experience
 
 - Animated ambient orbs, star particles, cursor spotlight, gradient headline, and top-of-page scroll progress.

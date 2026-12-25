@@ -1048,13 +1048,13 @@ function message(v){$('toast').textContent=v;$('toast').style.display='block';cl
 function load(){
  const simple=read(STATE,null),legacy=read(LEGACY,null),oldOrders=read(P2P,read(OLD,[]));
  const source=simple&&Array.isArray(simple.trades)?simple.trades:(legacy&&Array.isArray(legacy.orders)?legacy.orders:Array.isArray(oldOrders)?oldOrders:[]);
- trades=source.map((t,i)=>({id:String(t.id||'migrated-'+i),date:String(t.date||today()),time:String(t.time||'00:00:00'),side:String(t.side||'BUY').toUpperCase()==='SELL'?'SELL':'BUY',amount:n(t.amount),rate:n(t.rate),qty:n(t.qty)||(n(t.rate)>0?n(t.amount)/n(t.rate):0),fee:t.fee===''||t.fee==null?0:Math.max(0,n(t.fee)),status:String(t.status||'Completed'),reference:String(t.orderId||t.reference||'')}));
+ trades=source.map((t,i)=>({id:String(t.id||'migrated-'+i),date:String(t.date||today()),time:String(t.time||'00:00:00'),side:String(t.side||'BUY').toUpperCase()==='SELL'?'SELL':'BUY',amount:n(t.amount),rate:n(t.rate),qty:n(t.qty)||(n(t.rate)>0?n(t.amount)/n(t.rate):0),fee:t.fee===''||t.fee==null?0:Math.max(0,n(t.fee)),status:String(t.status||'Completed'),reference:String(t.orderId||t.reference||''),notes:String(t.notes||'').slice(0,500)}));
  const settings=legacy?.settings||read(SET,read(OLDSET,{}));
  const prefSource=simple?.prefs||settings;
  prefs={openingQty:n(prefSource.openingQty),openingRate:n(prefSource.openingRate),markRate:n(prefSource.markRate??prefSource.marketRate),startingCapital:n(prefSource.startingCapital??prefSource.capital),targetProfit:n(prefSource.targetProfit??settings.targetProfit)||5100,cycleProfit:Math.max(0,n(prefSource.cycleProfit??settings.cycleProfit))};
 }
 function save(){
- const snap={version:1,savedAt:new Date().toISOString(),trades,prefs},old=read(LEGACY,{}),orders=trades.map(t=>({id:t.id,date:t.date,time:t.time,side:t.side,amount:t.amount,rate:t.rate,qty:t.qty,fee:t.fee,status:t.status,orderId:t.reference,method:'',trader:'',utr:'',note:''}));
+ const snap={version:1,savedAt:new Date().toISOString(),trades,prefs},old=read(LEGACY,{}),orders=trades.map(t=>({id:t.id,date:t.date,time:t.time,side:t.side,amount:t.amount,rate:t.rate,qty:t.qty,fee:t.fee,status:t.status,orderId:t.reference,method:'',trader:'',utr:'',note:t.notes||''}));
  const full={...(old&&typeof old==='object'?old:{}),version:5,savedAt:snap.savedAt,orders,settings:{...(old?.settings||{}),openingQty:prefs.openingQty,openingRate:prefs.openingRate,marketRate:prefs.markRate,startingCapital:prefs.startingCapital,targetProfit:prefs.targetProfit,cycleProfit:prefs.cycleProfit}};
  const writes=[[STATE,JSON.stringify(snap)],[LEGACY,JSON.stringify(full)],[P2P,JSON.stringify(orders)]],before=writes.map(([key])=>{try{return localStorage.getItem(key)}catch{return null}}),done=[];
  try{for(let i=0;i<writes.length;i++){localStorage.setItem(writes[i][0],writes[i][1]);done.push(i)}}

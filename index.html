@@ -1303,6 +1303,7 @@ function getCoachAnalysis(f){
  const rows=trades.filter(t=>String(t.date)>=from&&String(t.date)<=end);
  const completed=rows.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL');
  const sellResults=sells.map(t=>({trade:t,...(f.sales[t.id]||{})})).filter(x=>x.matched>1e-8);
+ const wins=sellResults.filter(x=>x.pnl>0.005),losses=sellResults.filter(x=>x.pnl< -0.005),flat=sellResults.filter(x=>Math.abs(x.pnl)<=0.005);
  const noteRules=[
   {label:'FOMO / late entry',re:/\b(fomo|revenge|chase|late entry|late)\b/i},
   {label:'Stop-loss / exit issue',re:/\b(stop loss|stop-loss|sl hit|moved sl|no sl|exit early|exit late)\b/i},
@@ -1313,7 +1314,7 @@ function getCoachAnalysis(f){
  ];
  const notedLosses=losses.filter(x=>String(x.trade.notes||'').trim()),noteCoverage=sellResults.filter(x=>String(x.trade.notes||'').trim()).length;
  const notePatterns=noteRules.map(rule=>({label:rule.label,count:notedLosses.filter(x=>rule.re.test(x.trade.notes||'')).length})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count);
- const wins=sellResults.filter(x=>x.pnl>0.005),losses=sellResults.filter(x=>x.pnl< -0.005),flat=sellResults.filter(x=>Math.abs(x.pnl)<=0.005);
+
  const realized=sellResults.reduce((sum,x)=>sum+x.pnl,0),grossProfit=wins.reduce((sum,x)=>sum+x.pnl,0),grossLoss=Math.abs(losses.reduce((sum,x)=>sum+x.pnl,0));
  const fees=completed.reduce((sum,t)=>sum+t.fee,0),turnover=completed.reduce((sum,t)=>sum+t.amount,0);
  const buyTurnover=buys.reduce((sum,t)=>sum+t.amount,0),sellTurnover=sells.reduce((sum,t)=>sum+t.amount,0);

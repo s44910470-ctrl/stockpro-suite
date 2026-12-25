@@ -1238,11 +1238,11 @@ function renderHeatmapDayDetail(date,dayTrades,f){
   '</div>'+
   '<div class="heat-day-trades-title"><strong>All transactions on this date</strong><span>'+dayTrades.length+' records · '+buys.length+' BUY / '+sells.length+' SELL</span></div>'+
   (dayTrades.length?
-   '<div class="heat-day-table-wrap"><table class="heat-day-table"><thead><tr><th>TIME</th><th>SIDE</th><th>ORDER ID</th><th>STATUS</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>MATCHED QTY</th><th>FIFO COST</th><th>NET PROCEEDS</th><th>REALIZED P&amp;L</th></tr></thead><tbody>'+
+   '<div class="heat-day-table-wrap"><table class="heat-day-table"><thead><tr><th>TIME</th><th>SIDE</th><th>ORDER ID</th><th>STATUS</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>MATCHED QTY</th><th>FIFO SOURCE LOTS</th><th>FIFO COST</th><th>NET PROCEEDS</th><th>REALIZED P&amp;L</th></tr></thead><tbody>'+
    dayTrades.slice().sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(t=>{
     const x=t.side==='SELL'?f.sales[t.id]:null,done=t.status==='Completed';
     const pnl=x?money(x.pnl):'—',pnlClass=x?(x.pnl>=0?'green':'red'):'';
-    return '<tr><td>'+esc(t.time||'—')+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+esc(t.side)+'</span></td><td>'+esc(t.reference||'—')+'</td><td>'+esc(t.status||'Unknown')+'</td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td>'+(x?qty(x.matched):'—')+'</td><td>'+(x?money(x.cost):'—')+'</td><td>'+(x?money(x.proceeds):'—')+'</td><td class="'+pnlClass+'">'+pnl+(x&&x.unmatched>1e-8?' · partial':'')+'</td></tr>';
+    return '<tr><td>'+esc(t.time||'—')+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+esc(t.side)+'</span></td><td>'+esc(t.reference||'—')+'</td><td>'+esc(t.status||'Unknown')+'</td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td>'+(x?qty(x.matched):'—')+'</td><td>'+(x&&x.lotMatches?.length?x.lotMatches.map(l=>esc(l.reference||l.source)+': '+qty(l.qty)).join(' · '):'—')+'</td><td>'+(x?money(x.cost):'—')+'</td><td>'+(x?money(x.proceeds):'—')+'</td><td class="'+pnlClass+'">'+pnl+(x&&x.unmatched>1e-8?' · partial':'')+'</td></tr>';
    }).join('')+
    '</tbody></table></div>':
    '<div class="heat-day-empty">No transactions recorded on this date. Select another highlighted or empty day to inspect it.</div>')+

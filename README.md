@@ -2,6 +2,16 @@
 
 A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages app.
 
+## Performance analytics
+
+- Enter a starting capital value in the Profit & Inventory panel. It is saved locally and used for realized ROI.
+- Capital growth chart starts at the entered starting capital and adds cumulative realized FIFO P&L over time. It is an estimate, not a bank/exchange balance; deposits and withdrawals are not recorded.
+- Realized ROI = cumulative realized P&L / starting capital × 100.
+- Estimated ROI is also shown when a manual USDT mark rate is set; it includes estimated unrealized inventory P&L.
+- Daily completed BUY/SELL trade-count graph, cumulative realized P&L line, daily turnover graph, and monthly realized P&L bars.
+- Performance metrics include win rate on matched SELL trades, profit factor, average realized P&L per matched SELL, best/worst realized P&L day, maximum drawdown on cumulative realized P&L, and total turnover.
+- The charts use completed trades only. Pending/cancelled trades are excluded from trading performance calculations.
+
 ## Trading totals and transaction details
 
 The Trading Summary shows:

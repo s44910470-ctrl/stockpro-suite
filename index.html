@@ -315,6 +315,71 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .heat-cell,.insight-card,.btn{transition:none!important}
 }
 
+
+/* Interactive P&L calendar — month-aligned contribution grid and selected-day drilldown */
+.heatmap-panel{padding:17px}
+.heatmap-head{margin-bottom:13px}
+.heatmap-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.heatmap-nav{display:flex;align-items:center;gap:6px}
+.heatmap-nav-btn,.heatmap-today-btn{height:32px;padding:0 11px;border:1px solid #334b64;border-radius:8px;background:#101e2e;color:#cad7e5;font-size:10px;font-weight:850;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.heatmap-nav-btn{width:34px;padding:0;font-size:14px}
+.heatmap-nav-btn:hover:not(:disabled),.heatmap-today-btn:hover{transform:translateY(-2px);border-color:#a48bea;background:#241e3b;color:#eee6ff}
+.heatmap-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.heatmap-range-label{display:flex;align-items:center;gap:8px;color:#8198ae;font-size:8px;font-weight:900;letter-spacing:1px}
+.heatmap-range-label select{height:32px;padding:0 28px 0 10px;border:1px solid #344a61;border-radius:8px;background:#101e2e;color:#dce6f0;font:inherit;font-size:10px;letter-spacing:0}
+.heatmap-meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+.heatmap-chip{padding:7px 10px;border:1px solid #31465e;border-radius:99px;background:linear-gradient(135deg,#142337,#0e1929);color:#b2c2d4;font-size:9px;font-weight:800}
+.heatmap-chip strong{color:#eff4fa}
+.heatmap-scroll{overflow-x:auto;padding:12px 11px 13px;border:1px solid #2b4056;border-radius:12px;background:linear-gradient(145deg,#091725,#0d1a29);scrollbar-width:thin;scrollbar-color:#475875 #0d1a29}
+.heatmap-months{display:grid;grid-auto-flow:column;gap:4px;height:18px;margin:0 0 5px 34px;color:#879bb0;font-size:9px;min-width:max-content}
+.heatmap-months span{white-space:nowrap;align-self:center}
+.heatmap-body{display:flex;gap:8px;align-items:start}
+.heatmap-weekdays{display:grid;grid-template-rows:repeat(7,14px);gap:5px;width:24px;flex-shrink:0;color:#8095a8;font-size:8px;line-height:14px}
+.heatmap-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:5px;min-width:max-content}
+.heat-cell{appearance:none;display:block;width:14px;height:14px;padding:0;border-radius:4px;background:#18293b;border:1px solid #ffffff09;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;cursor:pointer}
+.heat-cell.blank{display:block;opacity:0;pointer-events:none;background:transparent;border-color:transparent}
+button.heat-cell:hover{z-index:3;transform:scale(1.3);border-color:#d7c9ff;box-shadow:0 0 12px #a98cff77}
+button.heat-cell:focus-visible{outline:2px solid #ddcfff;outline-offset:3px;z-index:4}
+button.heat-cell[aria-pressed="true"]{outline:2px solid #d9c8ff;outline-offset:2px;box-shadow:0 0 0 4px #a98cff26,0 0 18px #a98cff77;transform:scale(1.13)}
+.heat-cell.lvl-1{background:#174a49}.heat-cell.lvl-2{background:#1b786c}.heat-cell.lvl-3{background:#2cb394}.heat-cell.lvl-4{background:#8de1c6}
+.heat-cell.loss.lvl-1{background:#512a42}.heat-cell.loss.lvl-2{background:#873751}.heat-cell.loss.lvl-3{background:#c34c65}.heat-cell.loss.lvl-4{background:#fa8fa0}
+.heat-legend{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:10px 0 14px;color:#8196aa;font-size:8px}
+.heat-legend .heat-cell{display:inline-block;cursor:default;width:11px;height:11px}
+.heatmap-day-detail{padding:15px;border:1px solid #31465e;border-radius:12px;background:linear-gradient(145deg,#111f30,#0b1827);animation:heatDetailIn .3s ease both}
+@keyframes heatDetailIn{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.heat-day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.heat-day-head small{display:block;color:#8da3b8;font-size:8px;font-weight:900;letter-spacing:1px}
+.heat-day-head h3{margin:5px 0 0;color:#eaf1f8;font-size:15px}
+.heat-day-status{padding:6px 9px;border:1px solid #344a61;border-radius:99px;background:#17283b;color:#bac8d8;font-size:8px;font-weight:850;white-space:nowrap}
+.heat-day-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.heat-day-metric{min-width:0;padding:10px;border:1px solid #2d4359;border-radius:9px;background:#0c1928}
+.heat-day-metric small{display:block;color:#8299ad;font-size:8px;font-weight:850;letter-spacing:.5px}
+.heat-day-metric b{display:block;margin-top:6px;color:#e7eff6;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.heat-day-trades-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 0 8px}
+.heat-day-trades-title strong{font-size:10px;color:#d8e4ee}
+.heat-day-trades-title span{font-size:8px;color:#8299ad}
+.heat-day-table-wrap{overflow:auto;border:1px solid #2b4056;border-radius:9px}
+.heat-day-table{width:100%;min-width:900px;border-collapse:collapse}
+.heat-day-table th{padding:9px 8px;background:#142439;color:#8ea5b9;text-align:left;font-size:8px;letter-spacing:.6px}
+.heat-day-table td{padding:9px 8px;border-top:1px solid #1d3448;color:#d8e3ec;font-size:9px;white-space:nowrap}
+.heat-day-empty{padding:21px;text-align:center;color:#869bb0;font-size:10px;border:1px dashed #354b60;border-radius:9px}
+.heat-day-detail-note{margin:10px 0 0;color:#8095a9;font-size:8px;line-height:1.55}
+@media(max-width:650px){
+ .heatmap-panel{padding:12px}
+ .heatmap-toolbar{align-items:flex-start}
+ .heatmap-chip{font-size:8px;padding:6px 8px}
+ .heatmap-scroll{padding:10px 7px}
+ .heatmap-day-detail{padding:11px}
+ .heat-day-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heat-day-metric{padding:9px}
+ .heat-day-head h3{font-size:13px}
+ .heatmap-months{margin-left:29px}
+ .heatmap-weekdays{width:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .heat-cell,.heatmap-day-detail,.heatmap-nav-btn,.heatmap-today-btn{transition:none!important;animation:none!important}
+}
+
 </style></head>
 <body><div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="ambient-fx" id="ambientFx" aria-hidden="true"></div><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div class="shell">
 <header class="topbar"><div class="brand"><div class="mark">OTC</div><div><strong>OTC DESK</strong><small>P2P PROFIT CALCULATOR</small></div></div><button class="btn" id="csvBtn" type="button">Export CSV</button><button class="btn" id="backupBtn" type="button">Export JSON</button></header>
@@ -419,10 +484,18 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  <div class="insight-narrative" id="insightNarrative">Add completed trades to unlock your performance observations.</div>
 </section>
 <section class="panel heatmap-panel" id="heatmapSection">
- <div class="head"><div><h2>P&amp;L activity calendar</h2><p>Daily realized FIFO results across the last six months.</p></div><span class="count" id="heatmapRange">LAST 26 WEEKS</span></div>
+ <div class="head heatmap-head"><div><h2>P&amp;L activity calendar</h2><p>Interactive daily realized FIFO results. Select any day to inspect every trade.</p></div><span class="count" id="heatmapRange">LAST 6 MONTHS</span></div>
+ <div class="heatmap-toolbar">
+  <div class="heatmap-nav"><button class="heatmap-nav-btn" id="heatmapPrev" type="button" aria-label="Previous date range">←</button><button class="heatmap-today-btn" id="heatmapToday" type="button">Today</button><button class="heatmap-nav-btn" id="heatmapNext" type="button" aria-label="Next date range">→</button></div>
+  <label class="heatmap-range-label" for="heatmapMonthsSelect">RANGE <select id="heatmapMonthsSelect"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
+ </div>
  <div class="heatmap-meta" id="heatmapMeta"></div>
- <div class="heatmap-scroll"><div class="heatmap-months" id="heatmapMonths"></div><div class="heatmap-body"><div class="heatmap-weekdays"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="heatmap-grid" id="heatmapGrid"></div></div></div>
- <div class="heat-legend"><span>Less</span><i class="heat-cell"></i><i class="heat-cell lvl-1"></i><i class="heat-cell lvl-2"></i><i class="heat-cell lvl-3"></i><i class="heat-cell lvl-4"></i><i class="heat-cell loss lvl-3"></i><span>More / Loss</span></div>
+ <div class="heatmap-scroll" id="heatmapScroll">
+  <div class="heatmap-months" id="heatmapMonths"></div>
+  <div class="heatmap-body"><div class="heatmap-weekdays" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="heatmap-grid" id="heatmapGrid" role="group" aria-label="Daily profit and loss calendar"></div></div>
+ </div>
+ <div class="heat-legend"><span>No activity</span><i class="heat-cell"></i><span>Profit</span><i class="heat-cell lvl-1"></i><i class="heat-cell lvl-2"></i><i class="heat-cell lvl-3"></i><i class="heat-cell lvl-4"></i><span>Loss</span><i class="heat-cell loss lvl-1"></i><i class="heat-cell loss lvl-3"></i></div>
+ <div class="heatmap-day-detail" id="heatmapDayDetail" aria-live="polite"><div class="chart-empty-note">Select a date to inspect its trades.</div></div>
 </section>
 
 <section class="panel history" id="journalSection"><div class="head"><div><h2>Trade history</h2><p>Edit or delete a trade to recalculate FIFO P&amp;L.</p></div><span class="count" id="tradeCount">0 TRADES</span></div>
@@ -443,7 +516,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 const $=id=>document.getElementById(id),STATE='otc-p2p-simple-v1',LEGACY='otc-desk-state-v5',P2P='otc-desk-p2p-v4-plain',OLD='otc-desk-p2p-v3',SET='otc-desk-settings-v4',OLDSET='otc-desk-p2p-v3-settings';
 const n=v=>Number.isFinite(Number(v))?Number(v):0,money=v=>'₹'+n(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),qty=v=>n(v).toLocaleString('en-IN',{minimumFractionDigits:4,maximumFractionDigits:6}),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),clock=()=>{const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')};
-let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false;
+let trades=[],prefs={openingQty:0,openingRate:0,markRate:0,startingCapital:0,targetProfit:5100,cycleProfit:0},side='BUY',toastTimer,goalReachedBefore=false ,heatmapMonths=6,heatmapShift=0,selectedHeatmapDate='';
 function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 function message(v){$('toast').textContent=v;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2500)}
 function load(){
@@ -608,28 +681,109 @@ function renderTradingInsights(f){
  $('insightCards').innerHTML=cards.map((x,i)=>'<article class="insight-card" style="--card-delay:'+(i*.055)+'s"><small>'+x[0]+'</small><b class="'+(i===1&&rate!==null?(rate>=50?'green':'red'):'')+'">'+x[1]+'</b><em>'+x[2]+'</em></article>').join('');
  $('insightNarrative').innerHTML=completedSells.length?'<strong>Performance snapshot:</strong> '+completedSells.length+' matched SELL results produced a '+(rate===null?'not yet available':rate.toFixed(1)+'% win rate')+' and '+(avg===null?'no average yet':money(avg)+' average realized P&amp;L per SELL')+'. Best weekday by recorded results: '+(bestDay?bestDay[0]:'not enough data')+'. These are historical summaries, not predictions.':'Add completed SELL trades to unlock win rate, best/worst trade, weekday patterns and current streak.';
 }
-function renderPnlHeatmap(f){
- const totals={};trades.forEach(t=>{if(t.status!=='Completed'||t.side!=='SELL'||!f.sales[t.id])return;const date=t.date||'Unknown';totals[date]=(totals[date]||0)+f.sales[t.id].pnl});
- const now=new Date();now.setHours(0,0,0,0);const start=new Date(now);start.setDate(start.getDate()-181);
- const days=[],maxAbs=Math.max(1,...Object.values(totals).map(v=>Math.abs(v)));
- for(let i=0;i<182;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');days.push({date:iso,pnl:totals[iso]||0})}
- const offset=start.getDay(),padEnd=(7-((offset+days.length)%7))%7,cells=Array(offset).fill('<i class="heat-cell blank" aria-hidden="true"></i>');
- let profitable=0,losing=0,active=0;
- const monthMarks=[],lastMonth=-1;
- days.forEach((d,i)=>{
-  const date=new Date(d.date+'T00:00:00');
-  if(date.getDate()===1){const col=Math.floor((offset+i)/7);monthMarks.push('<span style="grid-column:'+(col+1)+'">'+date.toLocaleString('en-IN',{month:'short'})+'</span>')}
-  let cls='heat-cell',level=0;
-  if(Math.abs(d.pnl)>.005){active++;if(d.pnl>0)profitable++;else losing++;level=Math.max(1,Math.min(4,Math.ceil(Math.abs(d.pnl)/maxAbs*4)));cls+=' lvl-'+level+(d.pnl<0?' loss':'')}
-  cells.push('<i class="'+cls+'" style="--heat-delay:'+(Math.min(i,60)*.003)+'s" title="'+d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&amp;L')+'" aria-label="'+d.date+' '+money(d.pnl)+'"></i>');
- });
- for(let i=0;i<padEnd;i++)cells.push('<i class="heat-cell blank" aria-hidden="true"></i>');
- const months=Math.ceil((offset+days.length+padEnd)/7);
- $('heatmapGrid').innerHTML=cells.join('');
- $('heatmapMonths').style.gridTemplateColumns='repeat('+months+',13px)';
- $('heatmapMonths').innerHTML=monthMarks.join('');
- $('heatmapMeta').innerHTML='<span class="heatmap-chip">'+active+' active SELL days</span><span class="heatmap-chip">'+profitable+' profitable days</span><span class="heatmap-chip">'+losing+' loss days</span><span class="heatmap-chip">'+money(f.realized)+' lifetime realized P&amp;L</span>';
+
+function heatDate(d){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
+function heatFormatDate(iso,options){
+ const d=new Date(iso+'T00:00:00');
+ return d.toLocaleDateString('en-IN',options||{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function renderHeatmapDayDetail(date,dayTrades,f){
+ const completed=dayTrades.filter(t=>t.status==='Completed'),buys=completed.filter(t=>t.side==='BUY'),sells=completed.filter(t=>t.side==='SELL');
+ const sum=(rows,key)=>rows.reduce((v,t)=>v+n(t[key]),0);
+ const buyValue=sum(buys,'amount'),sellValue=sum(sells,'amount'),buyFees=sum(buys,'fee'),sellFees=sum(sells,'fee');
+ let realized=0,matched=0,cost=0,proceeds=0,matchedSells=0;
+ sells.forEach(t=>{const x=f.sales[t.id];if(x){realized+=x.pnl;matched+=x.matched;cost+=x.cost;proceeds+=x.proceeds;if(x.matched>1e-8)matchedSells++}});
+ const status=dayTrades.length?completed.length+' completed · '+(dayTrades.length-completed.length)+' pending/other':'No transactions';
+ const metric=(label,value,cls='')=>'<article class="heat-day-metric"><small>'+label+'</small><b class="'+cls+'">'+value+'</b></article>';
+ $('heatmapDayDetail').innerHTML=
+  '<div class="heat-day-head"><div><small>SELECTED DAY · DAILY BREAKDOWN</small><h3>'+esc(heatFormatDate(date))+'</h3></div><span class="heat-day-status">'+status+'</span></div>'+
+  '<div class="heat-day-metrics">'+
+   metric('REALIZED FIFO P&L',money(realized),realized>=0?'green':'red')+
+   metric('SELL ORDERS',String(sells.length),'')+
+   metric('MATCHED USDT',qty(matched)+' USDT','')+
+   metric('COMPLETED TURNOVER',money(buyValue+sellValue),'')+
+   metric('BUY SPEND + FEES',money(buyValue+buyFees),'')+
+   metric('SELL RECEIVED NET',money(sellValue-sellFees),'')+
+   metric('FIFO COST',money(cost),'')+
+   metric('MATCHED SELL COUNT',String(matchedSells),'')+
+  '</div>'+
+  '<div class="heat-day-trades-title"><strong>All transactions on this date</strong><span>'+dayTrades.length+' records · '+buys.length+' BUY / '+sells.length+' SELL</span></div>'+
+  (dayTrades.length?
+   '<div class="heat-day-table-wrap"><table class="heat-day-table"><thead><tr><th>TIME</th><th>SIDE</th><th>ORDER ID</th><th>STATUS</th><th>INR AMOUNT</th><th>RATE</th><th>USDT QTY</th><th>FEE</th><th>MATCHED QTY</th><th>FIFO COST</th><th>NET PROCEEDS</th><th>REALIZED P&amp;L</th></tr></thead><tbody>'+
+   dayTrades.slice().sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(t=>{
+    const x=t.side==='SELL'?f.sales[t.id]:null,done=t.status==='Completed';
+    const pnl=x?money(x.pnl):'—',pnlClass=x?(x.pnl>=0?'green':'red'):'';
+    return '<tr><td>'+esc(t.time||'—')+'</td><td><span class="badge '+t.side.toLowerCase()+'">'+esc(t.side)+'</span></td><td>'+esc(t.reference||'—')+'</td><td>'+esc(t.status||'Unknown')+'</td><td>'+money(t.amount)+'</td><td>'+money(t.rate)+'</td><td>'+qty(t.qty)+'</td><td>'+money(t.fee)+'</td><td>'+(x?qty(x.matched):'—')+'</td><td>'+(x?money(x.cost):'—')+'</td><td>'+(x?money(x.proceeds):'—')+'</td><td class="'+pnlClass+'">'+pnl+(x&&x.unmatched>1e-8?' · partial':'')+'</td></tr>';
+   }).join('')+
+   '</tbody></table></div>':
+   '<div class="heat-day-empty">No transactions recorded on this date. Select another highlighted or empty day to inspect it.</div>')+
+  '<p class="heat-day-detail-note">Only Completed trades affect financial totals. FIFO P&amp;L is shown for matched SELL quantity only. Pending trades remain listed but are excluded from turnover, cost, proceeds and realized P&amp;L.</p>';
+}
+function renderPnlHeatmap(f){
+ const totals={},byDate={};
+ trades.forEach(t=>{
+  const date=t.date||'Unknown';
+  (byDate[date]||(byDate[date]=[])).push(t);
+  if(t.status!=='Completed'||t.side!=='SELL'||!f.sales[t.id])return;
+  totals[date]=(totals[date]||0)+f.sales[t.id].pnl;
+ });
+ const now=new Date();now.setHours(0,0,0,0);
+ const endMonth=new Date(now.getFullYear(),now.getMonth()-heatmapShift+1,0);
+ const end=heatmapShift===0?now:endMonth;
+ const start=new Date(endMonth.getFullYear(),endMonth.getMonth()-(heatmapMonths-1),1);
+ const offset=(start.getDay()+6)%7;
+ const days=[];
+ for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const copy=new Date(d);days.push({date:heatDate(copy),pnl:totals[heatDate(copy)]||0,orders:(byDate[heatDate(copy)]||[]).length})}
+ const padEnd=(7-((offset+days.length)%7))%7,weeks=Math.ceil((offset+days.length+padEnd)/7);
+ const positiveMax=Math.max(0,...days.map(d=>Math.max(0,d.pnl))),negativeMax=Math.max(0,...days.map(d=>Math.max(0,-d.pnl)));
+ let active=0,profitable=0,losing=0,breakeven=0,rangePnl=0;
+ const monthLabels=[];
+ days.forEach((d,i)=>{
+  rangePnl+=d.pnl;
+  if(d.orders>0&&byDate[d.date].some(t=>t.side==='SELL'&&t.status==='Completed'&&f.sales[t.id]?.matched>1e-8))active++;
+  if(d.pnl>.005)profitable++;else if(d.pnl<-.005)losing++;else if(d.orders>0)breakeven++;
+  const dt=new Date(d.date+'T00:00:00');
+  if(dt.getDate()===1){const col=Math.floor((offset+i)/7)+1;monthLabels.push('<span style="grid-column:'+col+'">'+dt.toLocaleDateString('en-IN',{month:'short'})+'</span>')}
+ });
+ const padBefore=Array.from({length:offset},()=>'<i class="heat-cell blank" aria-hidden="true"></i>');
+ const cells=days.map((d,i)=>{
+  const dt=new Date(d.date+'T00:00:00'),row=(offset+i)%7+1,col=Math.floor((offset+i)/7)+1;
+  let cls='heat-cell',level=0;
+  if(d.pnl>.005){level=Math.max(1,Math.min(4,Math.ceil(d.pnl/(positiveMax||1)*4)));cls+=' lvl-'+level}
+  else if(d.pnl<-.005){level=Math.max(1,Math.min(4,Math.ceil(-d.pnl/(negativeMax||1)*4)));cls+=' loss lvl-'+level}
+  const activeDay=active>0&&d.orders>0&&byDate[d.date].some(t=>t.side==='SELL'&&t.status==='Completed'&&f.sales[t.id]?.matched>1e-8);
+  const selected=d.date===selectedHeatmapDate;
+  const title=d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&L')+' · '+d.orders+' saved transactions';
+  return '<button type="button" class="'+cls+'" data-heat-date="'+d.date+'" style="grid-column:'+col+';grid-row:'+row+';--heat-delay:'+(Math.min(i,60)*.003)+'s" title="'+esc(title)+'" aria-label="'+esc(title)+'" aria-pressed="'+(selected?'true':'false')+'"></button>';
+ });
+ const padAfter=Array.from({length:padEnd},()=>'<i class="heat-cell blank" aria-hidden="true"></i>');
+ const calendarDates=days.map(d=>d.date),currentSelected=selectedHeatmapDate&&calendarDates.includes(selectedHeatmapDate);
+ if(!currentSelected){
+  const activity=days.filter(d=>d.orders>0).slice(-1)[0];
+  selectedHeatmapDate=activity?activity.date:heatDate(now);
+ }
+ const activeDate=selectedHeatmapDate;
+ const selectedDayTrades=(byDate[activeDate]||[]).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ $('heatmapRange').textContent='LAST '+heatmapMonths+' MONTHS';
+ $('heatmapPrev').disabled=false;
+ $('heatmapNext').disabled=heatmapShift===0;
+ $('heatmapMonthsSelect').value=String(heatmapMonths);
+ $('heatmapMonths').style.gridTemplateColumns='repeat('+weeks+',14px)';
+ $('heatmapGrid').style.gridTemplateColumns='repeat('+weeks+',14px)';
+ $('heatmapMonths').innerHTML=monthLabels.join('');
+ $('heatmapGrid').innerHTML=padBefore.join('')+cells.join('')+padAfter.join('');
+ $('heatmapMeta').innerHTML=
+  '<span class="heatmap-chip"><strong>'+active+'</strong> active SELL days</span>'+
+  '<span class="heatmap-chip"><strong>'+profitable+'</strong> profitable days</span>'+
+  '<span class="heatmap-chip"><strong>'+losing+'</strong> loss days</span>'+
+  '<span class="heatmap-chip"><strong>'+breakeven+'</strong> flat/no-profit transaction days</span>'+
+  '<span class="heatmap-chip"><strong>'+money(rangePnl)+'</strong> range realized P&amp;L</span>'+
+  '<span class="heatmap-chip"><strong>'+money(f.realized)+'</strong> lifetime realized P&amp;L</span>';
+ renderHeatmapDayDetail(activeDate,selectedDayTrades,f);
+}
+
 function burstConfetti(){
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const colors=['#a98cff','#62d9e8','#ef8ac8','#f2d18b','#8de1c6'];
@@ -791,6 +945,6 @@ function animateMetrics(){
  });
 }
 
-function init(){load();initMotion();initMegaMotion();reset();render();$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+function init(){load();initMotion();initMegaMotion();reset();render();$('heatmapPrev').addEventListener('click',()=>{heatmapShift++;renderPnlHeatmap(fifo())});$('heatmapNext').addEventListener('click',()=>{heatmapShift=Math.max(0,heatmapShift-1);renderPnlHeatmap(fifo())});$('heatmapToday').addEventListener('click',()=>{heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapMonthsSelect').addEventListener('change',e=>{heatmapMonths=Math.max(3,Math.min(12,Number(e.target.value)||6));heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('click',e=>{const cell=e.target.closest('[data-heat-date]');if(!cell)return;selectedHeatmapDate=cell.dataset.heatDate;renderPnlHeatmap(fifo())});$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

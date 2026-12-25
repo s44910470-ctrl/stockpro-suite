@@ -1,5 +1,73 @@
 # OTC Desk — P2P Profit Calculator
 
+## 59-pass whole-site improvement register
+
+This register records the 59 distinct workspace enhancements now included across the full OTC Desk site.
+
+1. Unified trading command-center layout.
+2. Responsive dashboard hero and workspace status.
+3. Header date and local-workspace indicator.
+4. Persistent dark/light theme preference.
+5. Consistent dark-mode visual hierarchy.
+6. Readable light-mode card and badge contrast.
+7. Sticky quick-jump navigation.
+8. Active-section navigation highlighting.
+9. Keyboard-accessible skip-to-trade link.
+10. Scroll progress indicator.
+11. Back-to-top control.
+12. Floating ambient glow orbs.
+13. Animated background particles.
+14. Cursor spotlight on pointer devices.
+15. Scroll-reveal transitions for dashboard panels.
+16. Reduced-motion accessibility support.
+17. Focus Mode for trade entry.
+18. Shortcut guide and keyboard navigation.
+19. Mobile quick-action dock.
+20. Today's order/turnover/P&L snapshot.
+21. Editable ₹5,100 profit mission target.
+22. Animated target completion ring.
+23. Profit milestone progress markers.
+24. Completed/remaining/estimated cycle counters.
+25. Goal-completion celebration effect.
+26. Quick INR amount presets.
+27. Live USDT quantity preview.
+28. BUY outflow / SELL net-cash preview.
+29. Effective trade-rate preview.
+30. Fee-to-amount ratio preview.
+31. Available FIFO inventory preview.
+32. Oversell/unmatched-quantity warning.
+33. Projected post-trade inventory preview.
+34. Automatic local trade-draft saving.
+35. Recovery of an unfinished trade draft.
+36. Reuse-last-trade entry helper.
+37. One-click trade-form clear action.
+38. Completed/Pending/Cancelled trade statuses.
+39. Duplicate exchange-order reference validation.
+40. FIFO matched-cost accounting with fee treatment.
+41. Optional opening USDT inventory support.
+42. Manual mark-rate and unrealized-P&L estimate.
+43. Open FIFO inventory-lot ledger.
+44. BUY source/order-ID provenance per open lot.
+45. Remaining lot quantity and cost-basis display.
+46. Lot-age display for dated BUY lots.
+47. Weighted BUY-to-SELL holding-time analytics.
+48. Capital-growth chart from entered starting capital.
+49. Realized ROI calculation.
+50. Estimated ROI with manual inventory mark.
+51. Average winning and losing SELL metrics.
+52. Average realized-P&L expectancy.
+53. Win-rate and profit-factor analytics.
+54. Maximum drawdown tracking.
+55. 7D/30D/90D/1Y/all-history chart windows.
+56. SVG download controls for all six performance charts.
+57. Detailed all-trades CSV with FIFO match columns.
+58. Filtered-journal CSV export.
+59. Print-friendly report layout.
+
+The full site also includes the interactive P&L calendar, selected-day transaction drilldown, journal date/status/outcome filters, pagination, order-ID copy, and links from daily tables into the calendar.
+
+
+
 A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages app.
 
 ## Performance analytics
@@ -21,7 +89,7 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Trade entry supports Completed, Pending and Cancelled statuses. Only Completed orders affect inventory and realized FIFO P&L; every status remains visible in the journal.
 - Performance charts can display 7-day, 30-day, 90-day or all available history. Lifetime KPI cards remain lifetime totals; the chart selector changes chart windows only.
 - JSON backup import merges unseen trade IDs with the existing history. Existing trades are not replaced and current app preferences remain unchanged. Exported JSON includes both trades and preferences.
-- CSV export continues to include the complete trade history and status field.
+- Detailed CSV export includes every trade status plus FIFO matched quantity, unmatched quantity, FIFO cost, net proceeds and realized P&L. A separate filtered CSV export uses the current journal filters.
 
 ## Command-center experience
 
@@ -77,7 +145,7 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 
 ## Chart history windows
 
-- The chart selector supports 7, 30 and 90 calendar days, or all available history.
+- The chart selector supports 7, 30, 90 and 365 calendar days, or all available history.
 - Only days with completed trade activity are drawn as data points. The chart caption reports how many active trade days are present in the chosen calendar window.
 - Headline KPI cards remain lifetime totals; the selector changes the chart window, not the lifetime KPIs.
 
@@ -94,6 +162,27 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - JSON backup import merges trades whose IDs are not already present. Existing records and current settings are not overwritten.
 - JSON files larger than 15 MB are rejected before import. A valid import is merged into the existing browser data and recalculates FIFO.
 - CSV export includes all trade statuses.
+
+## FIFO inventory lots and holding time
+
+- The Profit & Inventory panel lists each currently open FIFO lot with its originating BUY date and order ID/source.
+- It shows remaining USDT, the BUY lot's all-in unit cost, remaining cost basis and age in days.
+- SELL results retain their matched-lot breakdown. Selected-day calendar details list the FIFO source lots consumed by each SELL.
+- Average holding time is weighted by matched USDT and computed only where both BUY and SELL timestamps are known. Opening inventory is shown with unknown age rather than an invented holding period.
+
+## Trade-entry preview and draft
+
+- The live preview shows quantity, cash impact, effective rate, fee ratio, current available inventory and estimated inventory after the trade.
+- A SELL larger than recorded inventory displays a warning; unmatched quantity does not receive a fabricated cost basis.
+- An unfinished new-trade form is saved to a separate local draft key and restored on the same browser. This draft is separate from the committed order history.
+- Reuse-last-trade copies the previous trade's input values while clearing its exchange order reference.
+
+## Journal and reporting refinements
+
+- Filtered journal results show total matches, completed count, BUY/SELL counts, turnover, realized FIFO P&L and pending count.
+- Quick date filters include Today, 7 days, 30 days and All. Daily summary and P&L tables link to the selected date in the activity calendar.
+- Order IDs can be copied, and the journal can be searched by its internal record ID.
+- Print report opens the browser's print dialog. Chart export downloads each SVG separately.
 
 ## Trading totals and transaction details
 

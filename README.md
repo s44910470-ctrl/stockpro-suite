@@ -79,6 +79,7 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Daily completed BUY/SELL trade-count graph, cumulative realized P&L line, daily turnover graph, and monthly realized P&L bars.
 - Performance metrics include win rate on matched SELL trades, profit factor, average realized P&L per matched SELL, best/worst realized P&L day, maximum drawdown on cumulative realized P&L, and total turnover.
 - The charts use completed trades only. Pending/cancelled trades are excluded from trading performance calculations.
+- Analytics also include average winning/losing SELL result, trade expectancy and weighted BUY-to-SELL holding time where timestamps are known.
 
 ## Full-site command center
 
@@ -106,7 +107,7 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Switch between 3, 6 and 12 calendar months, move backward/forward through ranges, or jump directly to today.
 - Every date is a keyboard-accessible button. Click a day to select it and reveal a transaction-level breakdown below the calendar.
 - Selected-day metrics include realized FIFO P&L, SELL order count, matched USDT, completed turnover, BUY spend including fees, net SELL receipts, FIFO cost and matched SELL count.
-- The selected-day ledger includes every saved BUY/SELL row and shows time, order ID, status, amount, rate, USDT quantity, fees, matched quantity, FIFO cost, net proceeds and realized P&L.
+- The selected-day ledger includes every saved BUY/SELL row and shows time, order ID, status, amount, rate, USDT quantity, fees, matched quantity, FIFO source BUY lots, FIFO cost, net proceeds and realized P&L.
 - Pending/cancelled/other statuses remain visible in the ledger and are excluded from completed financial totals.
 - Calendar summary chips show active matched-SELL days, profitable days, loss days, flat/no-profit transaction days, selected-range P&L and lifetime realized P&L.
 - Keyboard navigation on focused day cells: left/right moves one day, up/down moves one week, Home/End moves to the start/end of the displayed week.

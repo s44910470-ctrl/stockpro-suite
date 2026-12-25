@@ -747,7 +747,7 @@ function renderPnlHeatmap(f){
   const dt=new Date(d.date+'T00:00:00');
   if(dt.getDate()===1){const col=Math.floor((offset+i)/7)+1;monthLabels.push('<span style="grid-column:'+col+'">'+dt.toLocaleDateString('en-IN',{month:'short'})+'</span>')}
  });
- const padBefore=Array.from({length:offset},()=>'<i class="heat-cell blank" aria-hidden="true"></i>');
+ const padBefore=Array.from({length:offset},(_,i)=>'<i class="heat-cell blank" style="grid-column:1;grid-row:'+(i+1)+'" aria-hidden="true"></i>');
  const cells=days.map((d,i)=>{
   const dt=new Date(d.date+'T00:00:00'),row=(offset+i)%7+1,col=Math.floor((offset+i)/7)+1;
   let cls='heat-cell',level=0;
@@ -758,15 +758,15 @@ function renderPnlHeatmap(f){
   const title=d.date+' · '+(Math.abs(d.pnl)>.005?money(d.pnl):'No realized SELL P&L')+' · '+d.orders+' saved transactions';
   return '<button type="button" class="'+cls+'" data-heat-date="'+d.date+'" style="grid-column:'+col+';grid-row:'+row+';--heat-delay:'+(Math.min(i,60)*.003)+'s" title="'+esc(title)+'" aria-label="'+esc(title)+'" aria-pressed="'+(selected?'true':'false')+'"></button>';
  });
- const padAfter=Array.from({length:padEnd},()=>'<i class="heat-cell blank" aria-hidden="true"></i>');
+ const padAfter=Array.from({length:padEnd},(_,i)=>'<i class="heat-cell blank" style="grid-column:'+weeks+';grid-row:'+(((offset+days.length+i)%7)+1)+'" aria-hidden="true"></i>');
  const calendarDates=days.map(d=>d.date),currentSelected=selectedHeatmapDate&&calendarDates.includes(selectedHeatmapDate);
  if(!currentSelected){
   const activity=days.filter(d=>d.orders>0).slice(-1)[0];
-  selectedHeatmapDate=activity?activity.date:heatDate(now);
+  selectedHeatmapDate=activity?activity.date:heatDate(end);
  }
  const activeDate=selectedHeatmapDate;
  const selectedDayTrades=(byDate[activeDate]||[]).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''));
- $('heatmapRange').textContent='LAST '+heatmapMonths+' MONTHS';
+ $('heatmapRange').textContent=heatmapShift===0?'LAST '+heatmapMonths+' MONTHS':heatFormatDate(heatDate(start),{day:'numeric',month:'short',year:'numeric'})+' – '+heatFormatDate(heatDate(end),{day:'numeric',month:'short',year:'numeric'});
  $('heatmapPrev').disabled=false;
  $('heatmapNext').disabled=heatmapShift===0;
  $('heatmapMonthsSelect').value=String(heatmapMonths);
@@ -945,6 +945,6 @@ function animateMetrics(){
  });
 }
 
-function init(){load();initMotion();initMegaMotion();reset();render();$('heatmapPrev').addEventListener('click',()=>{heatmapShift++;renderPnlHeatmap(fifo())});$('heatmapNext').addEventListener('click',()=>{heatmapShift=Math.max(0,heatmapShift-1);renderPnlHeatmap(fifo())});$('heatmapToday').addEventListener('click',()=>{heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapMonthsSelect').addEventListener('change',e=>{heatmapMonths=Math.max(3,Math.min(12,Number(e.target.value)||6));heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('click',e=>{const cell=e.target.closest('[data-heat-date]');if(!cell)return;selectedHeatmapDate=cell.dataset.heatDate;renderPnlHeatmap(fifo())});$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
+function init(){load();initMotion();initMegaMotion();reset();render();$('heatmapPrev').addEventListener('click',()=>{heatmapShift++;renderPnlHeatmap(fifo())});$('heatmapNext').addEventListener('click',()=>{heatmapShift=Math.max(0,heatmapShift-1);renderPnlHeatmap(fifo())});$('heatmapToday').addEventListener('click',()=>{heatmapShift=0;selectedHeatmapDate=heatDate(new Date());renderPnlHeatmap(fifo())});$('heatmapMonthsSelect').addEventListener('change',e=>{heatmapMonths=Math.max(3,Math.min(12,Number(e.target.value)||6));heatmapShift=0;selectedHeatmapDate='';renderPnlHeatmap(fifo())});$('heatmapGrid').addEventListener('click',e=>{const cell=e.target.closest('[data-heat-date]');if(!cell)return;selectedHeatmapDate=cell.dataset.heatDate;renderPnlHeatmap(fifo())});$('amount').addEventListener('input',calcQty);$('rate').addEventListener('input',calcQty);$('buyBtn').addEventListener('click',()=>setSide('BUY'));$('sellBtn').addEventListener('click',()=>setSide('SELL'));$('tradeForm').addEventListener('submit',commit);$('cancelEdit').addEventListener('click',reset);$('saveInventory').addEventListener('click',saveInventory);$('saveGoal').addEventListener('click',saveGoalSettings);$('markRate').addEventListener('change',()=>{prefs.markRate=n($('markRate').value);saveInventory()});$('backupBtn').addEventListener('click',backup);$('csvBtn').addEventListener('click',exportCsv);$('tradeSearch').addEventListener('input',render);$('tradeSideFilter').addEventListener('change',render);$('tradeSort').addEventListener('change',render);$('clearTradeFilters').addEventListener('click',()=>{$('tradeSearch').value='';$('tradeSideFilter').value='ALL';$('tradeSort').value='newest';render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='edit'?edit(b.dataset.id):remove(b.dataset.id)})}
 document.addEventListener('DOMContentLoaded',init);
 </script></body></html>

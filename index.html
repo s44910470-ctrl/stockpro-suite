@@ -235,7 +235,7 @@ function renderPerformanceAnalytics(f){
  $('roiNow').textContent=roi===null?'Set capital':roi.toFixed(2)+'% realized';
  const recent=cumulative.slice(-14),capitalBase={date:'Start',label:'Start',capital:prefs.startingCapital,cumulative:0,roi:0},capitalSeries=prefs.startingCapital>0?[capitalBase,...cumulative.slice(-13)]:recent;
  if(prefs.startingCapital>0)svgLineChart(capitalSeries,'capitalGrowthChart','capital','#d8b879',money,false);else $('capitalGrowthChart').innerHTML='<div class="chart-empty-note">Enter your starting capital in the Profit &amp; inventory panel to activate this graph.</div>';
- if(prefs.startingCapital>0)svgLineChart(recent,'roiChart','roi','#69cde2',v=>v.toFixed(2)+'%');else $('roiChart').innerHTML='<div class="chart-empty-note">ROI is not calculated until starting capital is entered.</div>';
+ if(prefs.startingCapital>0)svgLineChart([capitalBase,...cumulative.slice(-13)],'roiChart','roi','#69cde2',v=>v.toFixed(2)+'%');else $('roiChart').innerHTML='<div class="chart-empty-note">ROI is not calculated until starting capital is entered.</div>';
  svgGroupedBars(days.slice(-14),'tradeCountChart','buyCount','sellCount','BUY','SELL','#39c99b','#f07888',v=>String(Math.round(v)));
  svgLineChart(recent,'cumulativePnlChart','cumulative','#69cde2',money);
  svgGroupedBars(days.slice(-14),'turnoverChart','buyTurnover','sellTurnover','BUY INR','SELL INR','#39c99b','#d8b879',v=>money(v));

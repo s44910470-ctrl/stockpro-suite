@@ -12,6 +12,28 @@ A simple, local-first INR/USDT P2P calculator hosted as a static GitHub Pages ap
 - Performance metrics include win rate on matched SELL trades, profit factor, average realized P&L per matched SELL, best/worst realized P&L day, maximum drawdown on cumulative realized P&L, and total turnover.
 - The charts use completed trades only. Pending/cancelled trades are excluded from trading performance calculations.
 
+## Command-center experience
+
+- Animated ambient orbs, star particles, cursor spotlight, gradient headline, and top-of-page scroll progress.
+- Sticky quick-jump navigation for Mission, Trade, Summary, Analytics, Insights, Calendar and Journal.
+- Focus Mode temporarily hides reporting panels to keep the trade-entry area clear; keyboard shortcut **N** jumps to trade entry.
+- Keyboard shortcut **/** focuses trade search; **Escape** exits Focus Mode.
+- Back-to-top control, animated chart area fills, reveal transitions, hover feedback and a goal-completion confetti effect.
+- Motion is reduced automatically when the operating system requests reduced motion.
+
+## Trading intelligence and P&L calendar
+
+- The Trading Intelligence section summarizes matched SELL results, win rate, largest realized win/loss, best weekday, best recorded SELL hour, average P&L per SELL and the latest non-zero result streak.
+- The P&L Activity Calendar shows daily realized FIFO SELL results for the last 182 days. Green cells indicate profitable days; pink/red cells indicate loss days.
+- These are calculations from the user's saved trade history. They are not AI predictions, live market data or financial advice.
+
+## Trade journal tools
+
+- Search by date, time, BUY/SELL side, INR amount, rate, USDT quantity, fee, order ID or status.
+- Filter to BUY only, SELL only or all sides.
+- Sort by newest, oldest, largest INR amount or smallest INR amount.
+- Clear filters to return to the full trade list.
+
 ## Profit target and cycle mission
 
 - The mission tracker starts with a default realized-profit target of ₹5,100; this can be changed in the dashboard.
